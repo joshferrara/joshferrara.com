@@ -4,9 +4,7 @@ import { getTopArtists, getRecentTracks } from '../lib/lastfm';
 
 export const prerender = true;
 
-const topArtistsMonth = await getTopArtists('1month', 10);
-const topArtistsYear = await getTopArtists('12month', 10);
-const recentTracks = await getRecentTracks(20);
+const [topArtistsMonth, topArtistsYear, recentTracks] = await Promise.all([getTopArtists('1month',10),getTopArtists('12month',10),getRecentTracks(20)]);
 const hasData = topArtistsMonth.length > 0 || recentTracks.length > 0;
 ---
 
@@ -16,7 +14,7 @@ const hasData = topArtistsMonth.length > 0 || recentTracks.length > 0;
 
   {!hasData ? (
     <div class="empty-state">
-      <p>Last.fm data isn't available yet. Set <code>LASTFM_API_KEY</code> and <code>LASTFM_USERNAME</code> environment variables to enable this page.</p>
+      <p>The listening shelf is temporarily unavailable. Visit my <a href="https://last.fm/user/joshferrara">Last.fm profile</a> for the latest.</p>
     </div>
   ) : (
     <>

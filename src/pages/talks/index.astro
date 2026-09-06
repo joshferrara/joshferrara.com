@@ -22,7 +22,7 @@ const talks = allTalks
         <article class="talk-item">
           <a href={`/talks/${talk.id}/`} class="talk-item__link">
             <time datetime={talk.data.date.toISOString()}>
-              {talk.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
+              {talk.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long' })}
             </time>
             <h3>{talk.data.title}</h3>
             {talk.data.event && <p class="talk-item__event">{talk.data.event}</p>}

@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { isDiscoverable } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prose from '../../components/Prose.astro';
 
@@ -17,12 +18,12 @@ const { city } = Astro.props;
 const { Content } = await render(city);
 ---
 
-<BaseLayout title={city.data.title} description={`City guide for ${city.data.title}`}>
+<BaseLayout noindex={!isDiscoverable(city)} title={city.data.title} description={`City guide for ${city.data.title}`}>
   <article>
     <header class="city-header">
       <h1>{city.data.title}</h1>
       {city.data.region && <p class="city-region">{city.data.region}{city.data.country ? `, ${city.data.country}` : ''}</p>}
-      {city.data.lastUpdated && <p class="city-updated">Last updated {city.data.lastUpdated.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}</p>}
+      {city.data.lastUpdated && <p class="city-updated">Last updated {city.data.lastUpdated.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long' })}</p>}
     </header>
     <Prose><Content /></Prose>
   </article>

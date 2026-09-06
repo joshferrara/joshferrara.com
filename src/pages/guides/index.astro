@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { isDiscoverable } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 
@@ -7,18 +8,18 @@ export const prerender = true;
 
 const allGuides = await getCollection('guides');
 const guides = allGuides
-  .filter((g) => !g.id.startsWith('_'))
+  .filter(isDiscoverable)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <BaseLayout title="Guides" description="How-to and reference content by Josh Ferrara.">
   <h1>Guides</h1>
-  <p class="page-description">How-to and reference content — packing lists, photo organization, and more.</p>
+  <p class="page-description">Useful notes to come back to — packing lists and my home server setup.</p>
 
   {guides.length === 0 ? (
     <p class="empty-state">No guides yet. Check back soon.</p>
   ) : (
-    <div class="guides-list">
+    <section class="guides-list"><h2 class="sr-only">All guides</h2>
       {guides.map((guide) => (
         <PostCard
           title={guide.data.title}
@@ -29,7 +30,7 @@ const guides = allGuides
           href={`/guides/${guide.id}/`}
         />
       ))}
-    </div>
+    </section>
   )}
 </BaseLayout>
 

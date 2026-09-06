@@ -31,7 +31,7 @@ const years = [...postsByYear.keys()].sort((a, b) => b - a);
         {postsByYear.get(year)!.map((post) => (
           <li>
             <time datetime={post.data.date.toISOString()}>
-              {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+              {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}
             </time>
             <a href={`/archive/${post.id}/`}>{post.data.title}</a>
           </li>

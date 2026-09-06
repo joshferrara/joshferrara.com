@@ -33,7 +33,7 @@ async function fetchLastfm(method: string, params: Record<string, string> = {}) 
   });
 
   try {
-    const res = await fetch(`${BASE}?${query}`);
+    const res = await fetch(`${BASE}?${query}`, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;
     return await res.json();
   } catch {
@@ -76,7 +76,7 @@ async function getArtistImage(name: string, lastfmImage: string): Promise<{ imag
 
   try {
     const res = await fetch(
-      `https://api.deezer.com/search/artist?q=${encodeURIComponent(name)}&limit=1`
+      `https://api.deezer.com/search/artist?q=${encodeURIComponent(name)}&limit=1`, { signal: AbortSignal.timeout(5000) }
     );
     if (!res.ok) return { image: fallbackImage, found: true };
     const data = await res.json();
@@ -134,7 +134,7 @@ async function getTrackImage(trackName: string, artistName: string, lastfmImage:
 
   try {
     const q = encodeURIComponent(`${artistName} ${trackName}`);
-    const res = await fetch(`https://api.deezer.com/search/track?q=${q}&limit=1`);
+    const res = await fetch(`https://api.deezer.com/search/track?q=${q}&limit=1`, { signal: AbortSignal.timeout(5000) });
     if (!res.ok) return fallbackImage;
     const data = await res.json();
     const match = data.data?.[0];

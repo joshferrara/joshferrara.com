@@ -1,535 +1,120 @@
 ---
-type MediaType = 'image' | 'video' | 'stream';
-
-interface MediaItem {
-  type?: MediaType;
-  src?: string;
-  alt?: string;
-  width?: number;
-  height?: number;
-  caption?: string;
-  poster?: string;
-  streamId?: string;
-}
-
-interface MediaGalleryManifest {
-  title?: string;
-  description?: string;
-  slug?: string;
-  items: MediaItem[];
-}
-
-interface Props {
-  gallery?: MediaGalleryManifest;
-  items?: MediaItem[];
-  title?: string;
-  description?: string;
-}
-
-const {
-  gallery,
-  items,
-  title = gallery?.title ?? 'Photos',
-  description = gallery?.description,
-} = Astro.props;
-
-const mediaItems = items ?? gallery?.items ?? [];
-const galleryId = `media-gallery-${(gallery?.slug ?? title).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-
-const getAspectRatio = (item: MediaItem) => {
-  if (item.width && item.height) return `${item.width} / ${item.height}`;
-  return item.type === 'video' ? '16 / 9' : '4 / 3';
-};
-
-const getLightboxSrc = (item: MediaItem) => {
-  if (item.type === 'stream' && item.streamId) return `https://iframe.videodelivery.net/${item.streamId}`;
-  return item.src ?? '';
-};
-
-const getCloudflareImageUrl = (src = '', options: string) => {
-  if (!src.startsWith('https://images.joshferrara.com/')) return src;
-
-  const sourcePath = src.replace('https://images.joshferrara.com/', '');
-  return `https://images.joshferrara.com/cdn-cgi/image/${options}/${sourcePath}`;
-};
-
-const getThumbnailSrc = (item: MediaItem, width = 480) =>
-  getCloudflareImageUrl(item.src, `width=${width},quality=72,format=auto`);
-
-const getThumbnailSrcset = (item: MediaItem) =>
-  [320, 480, 720]
-    .map((width) => `${getThumbnailSrc(item, width)} ${width}w`)
-    .join(', ');
+import { photoUrl } from '../lib/editorial';
+interface MediaItem { type?: 'image' | 'video' | 'stream'; src?: string; alt?: string; width?: number; height?: number; caption?: string; poster?: string; streamId?: string }
+interface Props { gallery?: { title?: string; description?: string; slug?: string; items: MediaItem[] }; items?: MediaItem[]; title?: string; description?: string }
+const { gallery, items, title = gallery?.title ?? 'Photos', description = gallery?.description } = Astro.props;
+const media = items ?? gallery?.items ?? [];
+const id = `gallery-${(gallery?.slug ?? title).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const photos = media.map((item, index) => ({ item, index })).filter(({item}) => !item.type || item.type === 'image');
+const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index}) => [6,8].includes(index)) : photos.slice(0, 2);
 ---
-
-{mediaItems.length > 0 && (
-  <span class="media-gallery" data-media-gallery id={galleryId}>
-    <button class="media-gallery__trigger" type="button" data-gallery-open>
-      Photos
-      <span class="sr-only"> for {title}, {mediaItems.length} items</span>
-    </button>
-
-    <dialog class="media-gallery__dialog" data-gallery-dialog aria-labelledby={`${galleryId}-title`}>
-      <div class="media-gallery__shell">
-        <header class="media-gallery__header">
-          <div>
-            <h2 id={`${galleryId}-title`}>{title}</h2>
-            <p>{mediaItems.length}{' '}{mediaItems.length === 1 ? 'photo' : 'photos'}</p>
-            {description && <p>{description}</p>}
-          </div>
-          <button class="media-gallery__icon-button" type="button" data-gallery-close aria-label="Close gallery">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </header>
-
-        <div class="media-gallery__grid" data-gallery-grid>
-          {mediaItems.map((item, index) => (
-            <button
-              class="media-gallery__thumb"
-              type="button"
-              data-lightbox-open
-              data-index={index}
-              aria-label={`Open ${title} item ${index + 1} of ${mediaItems.length}`}
-            >
-              {item.type === 'video' ? (
-                <video
-                  src={item.src}
-                  poster={item.poster}
-                  preload="metadata"
-                  muted
-                  playsinline
-                  style={`aspect-ratio: ${getAspectRatio(item)}`}
-                />
-              ) : item.type === 'stream' ? (
-                <span class="media-gallery__video-placeholder" style={`aspect-ratio: ${getAspectRatio(item)}`}>Video</span>
-              ) : (
-                <img
-                  src={getThumbnailSrc(item)}
-                  srcset={getThumbnailSrcset(item)}
-                  sizes="(max-width: 640px) 33vw, 180px"
-                  alt={item.alt ?? ''}
-                  width={item.width}
-                  height={item.height}
-                  loading="lazy"
-                  decoding="async"
-                  style={`aspect-ratio: ${getAspectRatio(item)}`}
-                />
-              )}
-            </button>
-          ))}
-        </div>
-
-        <div class="media-gallery__lightbox" data-lightbox hidden>
-          <button class="media-gallery__lightbox-backdrop" type="button" data-lightbox-close aria-label="Close photo" />
-          <div class="media-gallery__stage" data-lightbox-stage>
-            <button class="media-gallery__nav media-gallery__nav--prev" type="button" data-lightbox-prev aria-label="Previous photo">
-              <span aria-hidden="true">&lsaquo;</span>
-            </button>
-
-            <div class="media-gallery__viewer" data-lightbox-viewer>
-              {mediaItems.map((item, index) => (
-                <figure
-                  class="media-gallery__slide"
-                  data-lightbox-slide
-                  data-index={index}
-                  hidden={index !== 0}
-                >
-                  {item.type === 'video' ? (
-                    <video
-                      src={item.src}
-                      poster={item.poster}
-                      controls
-                      preload="metadata"
-                      playsinline
-                    />
-                  ) : item.type === 'stream' && item.streamId ? (
-                    <iframe
-                      src={getLightboxSrc(item)}
-                      loading="lazy"
-                      allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-                      allowfullscreen
-                      title={item.caption ?? title}
-                    />
-                  ) : (
-                    <img
-                      src={item.src}
-                      alt={item.alt ?? ''}
-                      width={item.width}
-                      height={item.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                  {item.caption && <figcaption>{item.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
-
-            <button class="media-gallery__nav media-gallery__nav--next" type="button" data-lightbox-next aria-label="Next photo">
-              <span aria-hidden="true">&rsaquo;</span>
-            </button>
-
-            <button class="media-gallery__icon-button media-gallery__lightbox-close" type="button" data-lightbox-close aria-label="Close photo">
-              <span aria-hidden="true">&times;</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </dialog>
-  </span>
-)}
-
+{media.length > 0 && <div class="gallery" data-gallery>
+  <div class="gallery-preview">
+    {previews.map(({item, index}) => <button type="button" data-view={index} aria-label={`View ${title}, photo ${index + 1}`}><img src={photoUrl(item.src ?? '', 720)} alt={item.alt ?? `${title}, photo ${index + 1}`} width="720" height="540" loading="lazy" decoding="async" /></button>)}
+  </div>
+  <button type="button" class="gallery-open text-link" data-open>See all {media.length} photos{media.some(i => i.type === 'video' || i.type === 'stream') ? ' & videos' : ''} <span aria-hidden="true">↗</span><span class="sr-only"> from {title}</span></button>
+  <dialog aria-labelledby={`${id}-title`} data-dialog>
+    <header><div><h2 id={`${id}-title`}>{title}</h2>{description && <p>{description}</p>}<p data-position aria-live="polite">{media.length} items</p></div><button type="button" data-close aria-label="Close gallery">×</button></header>
+    <div class="gallery-grid" data-grid>
+      {media.map((item, index) => <button type="button" data-view={index} aria-label={`View ${title}, item ${index + 1}`}>
+        {(!item.type || item.type === 'image') ? <img data-src={photoUrl(item.src ?? '', 360)} alt="" width="360" height="270" loading="lazy" /> : <span class="video-label">▶ Video</span>}
+      </button>)}
+    </div>
+    <div class="gallery-viewer" data-viewer hidden>
+      <div class="gallery-controls"><button type="button" data-back>← All photos</button><div><button type="button" data-prev aria-label="Previous item">←</button><button type="button" data-next aria-label="Next item">→</button></div></div>
+      {media.map((item, index) => <figure data-slide hidden>
+        {item.type === 'video' ? <video data-src={item.src} poster={item.poster} controls playsinline preload="none" /> : item.type === 'stream' ? <iframe data-src={`https://iframe.videodelivery.net/${item.streamId}`} title={item.caption ?? `${title}, video ${index + 1}`} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen /> : <img data-src={photoUrl(item.src ?? '', 1800)} alt={item.alt ?? `${title}, photo ${index + 1}`} width={item.width} height={item.height} />}
+        {item.caption && <figcaption>{item.caption}</figcaption>}
+      </figure>)}
+    </div>
+  </dialog>
+</div>}
 <script>
-  document.querySelectorAll('[data-media-gallery]').forEach((gallery) => {
-    const openButton = gallery.querySelector('[data-gallery-open]');
-    const dialog = gallery.querySelector('dialog[data-gallery-dialog]');
-    const closeButtons = gallery.querySelectorAll('[data-gallery-close]');
-    const lightbox = gallery.querySelector('[data-lightbox]');
-    const slides = Array.from(gallery.querySelectorAll('[data-lightbox-slide]'));
-    const thumbButtons = gallery.querySelectorAll('[data-lightbox-open]');
-    const prevButton = gallery.querySelector('[data-lightbox-prev]');
-    const nextButton = gallery.querySelector('[data-lightbox-next]');
-    const lightboxCloseButtons = gallery.querySelectorAll('[data-lightbox-close]');
-    const stage = gallery.querySelector('[data-lightbox-stage]');
-    let activeIndex = 0;
-    let touchStartX = 0;
-
-    if (!(dialog instanceof HTMLDialogElement) || !openButton || !lightbox) return;
-
-    const pauseMedia = () => {
-      gallery.querySelectorAll('video').forEach((video) => video.pause());
-      gallery.querySelectorAll('iframe').forEach((iframe) => {
-        iframe.src = iframe.src;
-      });
-    };
-
-    const showSlide = (index) => {
-      activeIndex = (index + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        slide.hidden = slideIndex !== activeIndex;
-      });
-    };
-
-    const openLightbox = (index) => {
-      showSlide(index);
-      lightbox.hidden = false;
-      document.documentElement.classList.add('has-media-lightbox');
-    };
-
-    const closeLightbox = () => {
-      lightbox.hidden = true;
-      document.documentElement.classList.remove('has-media-lightbox');
-      pauseMedia();
-    };
-
-    const closeDialog = () => {
-      closeLightbox();
-      dialog.close();
-      pauseMedia();
-    };
-
-    openButton.addEventListener('click', () => dialog.showModal());
-    closeButtons.forEach((button) => button.addEventListener('click', closeDialog));
-    thumbButtons.forEach((button) => {
-      button.addEventListener('click', () => openLightbox(Number(button.dataset.index ?? 0)));
+  let cleanup = () => {};
+  function initGalleries() {
+    cleanup();
+    const controller = new AbortController();
+    const { signal } = controller;
+    const cleanups: (() => void)[] = [];
+    document.querySelectorAll<HTMLElement>('[data-gallery]').forEach(root => {
+      const dialog = root.querySelector<HTMLDialogElement>('[data-dialog]')!;
+      const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+      const viewer = root.querySelector<HTMLElement>('[data-viewer]')!;
+      const position = root.querySelector<HTMLElement>('[data-position]')!;
+      const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+      let active = 0;
+      let trigger: HTMLElement | null = null;
+      let touchX = 0;
+      const load = (element: Element) => element.querySelectorAll<HTMLElement>('[data-src]').forEach(media => { media.setAttribute('src', media.dataset.src!); media.removeAttribute('data-src'); });
+      const pause = () => {
+        dialog.querySelectorAll('video').forEach(v => v.pause());
+        dialog.querySelectorAll<HTMLIFrameElement>('iframe[src]').forEach(f => { f.dataset.src = f.src; f.removeAttribute('src'); });
+      };
+      const show = (index: number) => {
+        pause();
+        active = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.hidden = i !== active);
+        grid.hidden = true;
+        viewer.hidden = false;
+        load(slides[active]);
+        position.textContent = `${active + 1} of ${slides.length}`;
+      };
+      const allPhotos = () => {
+        pause(); viewer.hidden = true; grid.hidden = false; load(grid);
+        position.textContent = `${slides.length} items`;
+        grid.querySelector<HTMLButtonElement>(`[data-view="${active}"]`)?.focus();
+      };
+      const close = () => dialog.close();
+      root.addEventListener('click', event => {
+        const button = (event.target as Element).closest<HTMLElement>('button');
+        if (!button) return;
+        if (button.hasAttribute('data-open') || button.hasAttribute('data-view')) {
+          const opening = !dialog.open;
+          if (opening) { trigger = button; dialog.showModal(); document.documentElement.classList.add('gallery-is-open'); }
+          if (button.hasAttribute('data-view')) { show(Number(button.dataset.view)); root.querySelector<HTMLButtonElement>('[data-back]')?.focus(); }
+          else allPhotos();
+        }
+        if (button.hasAttribute('data-close')) close();
+        if (button.hasAttribute('data-back')) allPhotos();
+        if (button.hasAttribute('data-prev')) show(active - 1);
+        if (button.hasAttribute('data-next')) show(active + 1);
+      }, { signal });
+      dialog.addEventListener('close', () => { pause(); document.documentElement.classList.remove('gallery-is-open'); trigger?.focus(); }, { signal });
+      dialog.addEventListener('cancel', event => { if (!viewer.hidden) { event.preventDefault(); allPhotos(); } }, { signal });
+      dialog.addEventListener('click', event => { if (event.target === dialog) close(); }, { signal });
+      dialog.addEventListener('keydown', event => { if (!viewer.hidden && !['VIDEO','IFRAME'].includes((event.target as Element).tagName)) { if (event.key === 'ArrowLeft') { event.preventDefault(); show(active - 1); } if (event.key === 'ArrowRight') { event.preventDefault(); show(active + 1); } } }, { signal });
+      viewer.addEventListener('touchstart', event => touchX = event.changedTouches[0].clientX, { signal, passive: true });
+      viewer.addEventListener('touchend', event => { if ((event.target as Element).closest('video,iframe,button')) return; const delta = event.changedTouches[0].clientX - touchX; if (Math.abs(delta) > 60) show(active + (delta < 0 ? 1 : -1)); }, { signal, passive: true });
+      cleanups.push(pause);
     });
-    lightboxCloseButtons.forEach((button) => button.addEventListener('click', closeLightbox));
-    prevButton?.addEventListener('click', () => showSlide(activeIndex - 1));
-    nextButton?.addEventListener('click', () => showSlide(activeIndex + 1));
-
-    dialog.addEventListener('cancel', () => {
-      closeLightbox();
-      pauseMedia();
-    });
-
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) closeDialog();
-    });
-
-    stage?.addEventListener('touchstart', (event) => {
-      touchStartX = event.changedTouches[0]?.clientX ?? 0;
-    }, { passive: true });
-
-    stage?.addEventListener('touchend', (event) => {
-      const deltaX = (event.changedTouches[0]?.clientX ?? 0) - touchStartX;
-      if (Math.abs(deltaX) < 40) return;
-      showSlide(deltaX > 0 ? activeIndex - 1 : activeIndex + 1);
-    }, { passive: true });
-
-    document.addEventListener('keydown', (event) => {
-      if (!dialog.open || lightbox.hidden) return;
-      if (event.key === 'ArrowLeft') showSlide(activeIndex - 1);
-      if (event.key === 'ArrowRight') showSlide(activeIndex + 1);
-      if (event.key === 'Escape') closeLightbox();
-    });
-  });
+    cleanup = () => { controller.abort(); cleanups.forEach(fn => fn()); document.documentElement.classList.remove('gallery-is-open'); };
+  }
+  document.addEventListener('astro:page-load', initGalleries);
+  document.addEventListener('astro:before-swap', () => cleanup());
 </script>
-
 <style>
-  .media-gallery {
-    display: block;
-    margin: calc(-1 * var(--space-2)) 0 var(--space-5);
-  }
-
-  .media-gallery__trigger {
-    display: inline;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: var(--color-accent);
-    font: inherit;
-    line-height: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    cursor: pointer;
-  }
-
-  .media-gallery__trigger:hover {
-    color: var(--color-accent-hover);
-  }
-
-  .media-gallery__dialog {
-    width: min(1040px, calc(100vw - 2rem));
-    max-width: none;
-    max-height: min(860px, calc(100vh - 2rem));
-    margin: auto;
-    padding: 0;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-bg);
-    color: var(--color-text);
-    box-shadow: var(--shadow-xl);
-  }
-
-  .media-gallery__dialog::backdrop {
-    background: rgba(15, 15, 16, 0.72);
-  }
-
-  .media-gallery__shell {
-    display: flex;
-    max-height: min(860px, calc(100vh - 2rem));
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  .media-gallery__header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding: var(--space-5) var(--space-5) var(--space-4);
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
-
-  .media-gallery__header h2 {
-    margin: 0;
-    font-size: var(--text-xl);
-    line-height: var(--leading-tight);
-  }
-
-  .media-gallery__header p {
-    margin: var(--space-1) 0 0;
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    line-height: 1.4;
-  }
-
-  .media-gallery__icon-button {
-    display: inline-grid;
-    width: 2.25rem;
-    height: 2.25rem;
-    flex: 0 0 auto;
-    place-items: center;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    background: var(--color-bg-raised);
-    color: var(--color-text);
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
-  }
-
-  .media-gallery__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: var(--space-3);
-    padding: var(--space-5);
-    overflow: auto;
-  }
-
-  .media-gallery__thumb {
-    min-width: 0;
-    padding: 0;
-    overflow: hidden;
-    border: 0;
-    border-radius: var(--radius-md);
-    background: var(--color-bg-subtle);
-    cursor: zoom-in;
-  }
-
-  .media-gallery__thumb img,
-  .media-gallery__thumb video,
-  .media-gallery__video-placeholder {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 140px;
-    object-fit: cover;
-    transition: transform var(--transition-slow);
-  }
-
-  .media-gallery__thumb:hover img,
-  .media-gallery__thumb:hover video,
-  .media-gallery__thumb:hover .media-gallery__video-placeholder {
-    transform: scale(1.03);
-  }
-
-  .media-gallery__video-placeholder {
-    display: grid;
-    place-items: center;
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .media-gallery__lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    display: grid;
-    place-items: center;
-    padding: var(--space-5);
-  }
-
-  .media-gallery__lightbox[hidden] {
-    display: none;
-  }
-
-  .media-gallery__lightbox-backdrop {
-    position: absolute;
-    inset: 0;
-    border: 0;
-    background: rgba(0, 0, 0, 0.86);
-    cursor: zoom-out;
-  }
-
-  .media-gallery__stage {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    width: min(1100px, 100%);
-    height: min(760px, calc(100vh - 3rem));
-    grid-template-columns: 3rem minmax(0, 1fr) 3rem;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .media-gallery__viewer,
-  .media-gallery__slide {
-    min-width: 0;
-    min-height: 0;
-    margin: 0;
-  }
-
-  .media-gallery__slide img,
-  .media-gallery__slide video,
-  .media-gallery__slide iframe {
-    display: block;
-    width: 100%;
-    max-height: calc(100vh - 6rem);
-    object-fit: contain;
-    border: 0;
-    border-radius: var(--radius-md);
-    background: #000;
-  }
-
-  .media-gallery__slide iframe {
-    aspect-ratio: 16 / 9;
-  }
-
-  .media-gallery__slide figcaption {
-    margin-top: var(--space-2);
-    color: #fff;
-    font-size: var(--text-sm);
-    text-align: center;
-  }
-
-  .media-gallery__nav {
-    display: grid;
-    width: 3rem;
-    height: 3rem;
-    place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    font-size: 2.5rem;
-    line-height: 1;
-    cursor: pointer;
-  }
-
-  .media-gallery__nav:hover,
-  .media-gallery__lightbox-close:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
-
-  .media-gallery__lightbox-close {
-    position: absolute;
-    top: 0;
-    right: 0;
-    border-color: rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  :global(.has-media-lightbox) {
-    overflow: hidden;
-  }
-
-  @media (max-width: 640px) {
-    .media-gallery__dialog {
-      width: 100vw;
-      max-height: 100vh;
-      border-radius: 0;
-    }
-
-    .media-gallery__shell {
-      max-height: 100vh;
-    }
-
-    .media-gallery__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding: var(--space-3);
-    }
-
-    .media-gallery__stage {
-      height: calc(100vh - 2rem);
-      grid-template-columns: 1fr;
-    }
-
-    .media-gallery__nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .media-gallery__nav--prev {
-      left: 0;
-    }
-
-    .media-gallery__nav--next {
-      right: 0;
-    }
-  }
+  .gallery { margin:1.5rem 0 2.5rem; font-family:var(--font-sans); }
+  .gallery-preview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .gallery-preview button { padding:0; border:0; border-radius:6px; overflow:hidden; background:var(--color-bg-subtle); cursor:zoom-in; }
+  .gallery-preview img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin:0!important; border-radius:0!important; }
+  .gallery-open { margin-top:12px; padding:8px 0; border:0; background:none; font:inherit; font-size:15px; cursor:pointer; }
+  dialog { width:min(1000px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:24px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-bg); color:var(--color-text); }
+  dialog::backdrop { background:rgb(0 0 0 / .75); }
+  dialog header { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:20px; }
+  dialog header h2 { margin:0!important; font-size:24px!important; }
+  dialog header p { margin:4px 0 0!important; font:14px/1.5 var(--font-sans); color:var(--color-text-muted); }
+  dialog button { min-width:44px; min-height:44px; padding:8px 12px; background:var(--color-bg-subtle); border:1px solid var(--color-border); border-radius:6px; color:var(--color-text); font:inherit; cursor:pointer; }
+  dialog [data-close] { font-size:26px; line-height:1; }
+  .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+  .gallery-grid button { padding:0; overflow:hidden; aspect-ratio:4/3; }
+  .gallery-grid img { width:100%; height:100%; object-fit:cover; margin:0!important; border-radius:0!important; }
+  .gallery-controls { display:flex; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  .gallery-controls div { display:flex; gap:8px; }
+  .gallery-viewer figure { margin:0!important; }
+  .gallery-viewer img,.gallery-viewer video,.gallery-viewer iframe { display:block; width:100%; height:auto; max-height:65dvh; object-fit:contain; margin:0!important; border:0; }
+  .gallery-viewer iframe { aspect-ratio:16/9; }
+  .gallery-viewer figcaption { margin-top:12px; font-size:14px; }
+  [hidden] { display:none!important; }
+  :global(.gallery-is-open) { overflow:hidden; }
+  @media(max-width:600px) { dialog { padding:16px; } .gallery-preview { gap:8px; } .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 </style>

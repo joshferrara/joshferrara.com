@@ -2,123 +2,32 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
-import FeaturedPost from '../../components/FeaturedPost.astro';
 import TagList from '../../components/TagList.astro';
-
-const allPosts = await getCollection('writing');
-const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const allTags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
-
-const readingTimeFor = (body?: string) =>
-  Math.max(1, Math.round((body ?? '').trim().split(/\s+/).filter(Boolean).length / 200));
-
-// Plain-text excerpt from the body, used when a post has no explicit description.
-const excerptFor = (body?: string, maxLen = 240) => {
-  const plain = (body ?? '')
-    .replace(/^---[\s\S]*?---/, '')          // strip frontmatter
-    .replace(/>\s*[^\n]+/g, '')              // strip blockquotes
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // markdown links → text
-    .replace(/[#*_`~\[\]]/g, '')             // strip markdown syntax
-    .replace(/\n+/g, ' ')
-    .trim();
-  if (plain.length <= maxLen) return plain;
-  const slice = plain.slice(0, maxLen);
-  // Prefer ending on a complete sentence when one lands in the back half.
-  const sentenceEnd = Math.max(
-    slice.lastIndexOf('. '),
-    slice.lastIndexOf('! '),
-    slice.lastIndexOf('? '),
-  );
-  if (sentenceEnd > maxLen * 0.6) return slice.slice(0, sentenceEnd + 1);
-  return slice.replace(/\s+\S*$/, '') + '…';
-};
-
-// Pull the newest post out to feature it; the rest flow into the list below.
-const [featured, ...rest] = posts;
+import { selectedWriting, isDiscoverable, readingTime, excerpt } from '../../lib/editorial';
+export const prerender = true;
+const posts = (await getCollection('writing')).filter(isDiscoverable).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
+const picks = selectedWriting.map(p => ({...p, post:posts.find(e => e.id === p.id)!})).filter(p => p.post);
+const tags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
 ---
-
-<BaseLayout title="Writing" description="Blog posts, essays, and long-form pieces by Josh Ferrara.">
-  <h1>Writing</h1>
-  <p class="page-description">Blog posts, essays, and long-form pieces.</p>
-
-  {featured && (
-    <FeaturedPost
-      title={featured.data.title}
-      date={featured.data.date}
-      excerpt={featured.data.description ?? excerptFor(featured.body)}
-      tags={featured.data.tags}
-      growthStage={featured.data.growthStage}
-      href={`/writing/${featured.id}/`}
-      readingTime={readingTimeFor(featured.body)}
-    />
-  )}
-
-  <div class="post-list">
-    {rest.map((post) => (
-      <PostCard
-        title={post.data.title}
-        date={post.data.date}
-        description={post.data.description}
-        tags={post.data.tags}
-        growthStage={post.data.growthStage}
-        href={`/writing/${post.id}/`}
-        readingTime={readingTimeFor(post.body)}
-        class="reveal"
-      />
-    ))}
-  </div>
-
-  <section class="topics" aria-label="Browse writing by topic">
-    <h2 class="topics__heading">Browse by topic</h2>
-    <TagList tags={allTags} tagBaseUrl="/writing/tag/" />
-  </section>
-
-  <hr />
-  <p class="archive-link">
-    <a href="/archive/">Browse the college-era archive &rarr;</a>
-  </p>
+<BaseLayout title="Writing" description="Thoughts on making things, technology, work, and life by Josh Ferrara." wide>
+  <header class="page-intro"><p class="eyebrow">Ideas, out loud</p><h1>Thinking things through.</h1><p>Notes on making things, doing meaningful work, and paying attention to life along the way.</p></header>
+  <section class="selected" aria-labelledby="selected"><h2 id="selected">A few places to start</h2><div class="selected-grid">{picks.map((p,i) => <article><span class="number" aria-hidden="true">0{i+1}</span><h3><a href={`/writing/${p.id}/`}>{p.post.data.title}</a></h3><p>{p.description}</p><span class="read-time">{readingTime(p.post.body)} min read</span></article>)}</div></section>
+  <div class="writing-layout"><section><h2>All writing</h2>{posts.map(post => <PostCard title={post.data.title} date={post.data.date} description={post.data.description ?? excerpt(post.body,150)} growthStage={post.data.growthStage} href={`/writing/${post.id}/`} readingTime={readingTime(post.body)}/>)}</section>
+  <aside><h2>Follow a thread</h2><TagList tags={tags} tagBaseUrl="/writing/tag/"/><p><a href="/feed.xml">Subscribe with RSS ↗</a></p><p><a href="/archive/">The college-era archive →</a></p></aside></div>
 </BaseLayout>
-
 <style>
-  h1 {
-    margin-bottom: var(--space-2);
-  }
-
-  .page-description {
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-5);
-  }
-
-  .post-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .archive-link {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
-  /* Topics — always visible; a quiet "browse by topic" close to the list.
-     The hairline + top padding echo the rhythm of the list's row dividers. */
-  .topics {
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-border-subtle);
-  }
-
-  .topics__heading {
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-    margin-bottom: var(--space-4);
-  }
-
-  /* TagList carries its own bottom margin; the hr below provides the rest */
-  .topics :global(.tag-list) {
-    margin-bottom: 0;
-  }
+  .selected { border-top:1px solid var(--color-border); padding-top:28px; margin-bottom:56px; }
+  h2 { font-size:24px; margin-bottom:24px; }
+  .selected-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
+  .selected-grid article { border-left:1px solid var(--color-border); padding-left:24px; }
+  .number { display:block; font:italic 32px var(--font-serif); color:var(--color-warm); margin-bottom:16px; }
+  h3 { font-size:27px; font-weight:500; margin-bottom:12px; line-height:1.2; }
+  h3 a { color:var(--color-text-heading); text-decoration:none; }
+  h3 a:hover { color:var(--color-accent); }
+  .selected p { color:var(--color-text-muted); line-height:1.6; margin-bottom:16px; }
+  .read-time { font-size:14px; color:var(--color-accent); }
+  .writing-layout { display:grid; grid-template-columns:minmax(0,740px) minmax(0,240px); gap:64px; border-top:1px solid var(--color-border); padding-top:32px; }
+  aside { font-size:15px; } aside p { margin-top:24px; }
+  @media(max-width:800px) { .writing-layout { grid-template-columns:1fr; gap:40px; } .selected-grid { gap:24px; } }
+  @media(max-width:600px) { .selected-grid { grid-template-columns:1fr; } .selected-grid article { padding-left:20px; } .number { float:left; margin-right:16px; } }
 </style>

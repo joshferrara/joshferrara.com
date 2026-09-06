@@ -1,4 +1,6 @@
 ---
+import { getEntry, render } from 'astro:content';
+import Prose from '../components/Prose.astro';
 import yaml from 'js-yaml';
 import podcastsRaw from '../data/podcasts.yaml?raw';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -19,25 +21,26 @@ try {
   if (Array.isArray(data)) episodes = data;
 } catch {}
 
+const favorites = await getEntry('favorites', 'podcasts');
+const { Content } = await render(favorites!);
+
 episodes.sort((a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf());
 ---
 
 <BaseLayout title="Podcasts" description="Podcast episodes Josh Ferrara has been listening to.">
   <h1>Podcasts</h1>
-  <p class="page-description">Episodes I've been listening to, manually curated.</p>
+  <p class="page-description">Shows I enjoy and keep coming back to.</p>
 
-  {episodes.length === 0 ? (
-    <div class="empty-state">
-      <p>No episodes logged yet. Add entries to <code>src/data/podcasts.yaml</code> to populate this page.</p>
-    </div>
-  ) : (
+  <Prose><Content /></Prose>
+  {episodes.length > 0 && (
+    <h2>Recent episodes</h2>
     <div class="episodes-list">
       {episodes.map((ep) => (
         <article class="episode">
           <a href={ep.url} target="_blank" rel="noopener noreferrer" class="episode__link">
             <span class="episode__show">{ep.showName}</span>
             <span class="episode__title">{ep.episodeTitle}</span>
-            <time class="episode__date">{new Date(ep.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</time>
+            <time class="episode__date">{new Date(ep.date).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })}</time>
           </a>
           {ep.notes && <p class="episode__notes">{ep.notes}</p>}
         </article>

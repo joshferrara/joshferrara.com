@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 const { talk } = Astro.props;
 const { Content } = await render(talk);
 
-const formattedDate = talk.data.date.toLocaleDateString('en-US', {
+const formattedDate = talk.data.date.toLocaleDateString('en-US', { timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',

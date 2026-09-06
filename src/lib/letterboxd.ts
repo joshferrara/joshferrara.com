@@ -12,7 +12,7 @@ export interface FilmEntry {
 
 export async function getRecentFilms(limit = 20): Promise<FilmEntry[]> {
   try {
-    const res = await fetch(FEED_URL);
+    const res = await fetch(FEED_URL, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) return [];
 
     const xml = await res.text();

@@ -10,7 +10,7 @@ interface Props {
 const { id, text, date, isReply = false, compact = false } = Astro.props;
 
 const parsedDate = new Date(date);
-const formattedDate = parsedDate.toLocaleDateString('en-US', {
+const formattedDate = parsedDate.toLocaleDateString('en-US', { timeZone: 'UTC',
   year: 'numeric',
   // Full month on the homepage to match the writing dates; abbreviated on the
   // dedicated /tweets archive where space is tighter.

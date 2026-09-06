@@ -6,9 +6,9 @@ lastUpdated: 2023-12-19
 
 ---
 
-### My Favorite Podcasts
+## My Favorite Podcasts
 
-### Recommendations for your listening pleasure
+Recommendations for your listening pleasure.
 
 If you know me very well, you’ve probably learned that I love running errands because it gives me time to pop in my headphones and enjoy a podcast. Between books, articles, and podcasts, I consume a lot of content each week. Podcasts are my favorite content medium, by a long shot.
 

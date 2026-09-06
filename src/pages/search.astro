@@ -1,151 +1,101 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
 export const prerender = true;
 ---
-
-<BaseLayout title="Search" description="Search across all content on joshferrara.com.">
-  <h1>Search</h1>
-  <div id="search" class="search-container"></div>
+<BaseLayout title="Search" description="Find writing, projects, recommendations, and memories from Josh Ferrara.">
+  <header class="page-intro"><p class="eyebrow">Find something good</p><h1>Search the site.</h1><p>Essays, projects, places, and things I've collected along the way.</p></header>
+  <section class="search-page" data-search>
+    <form role="search"><div><label for="query">What are you looking for?</label><input id="query" name="q" type="search" placeholder="Try AI, packing, or New York…" autocomplete="off" /></div><div><label for="scope">Look in</label><select id="scope" name="type"><option value="current">Writing & collections</option><option value="all">Everything, including archives</option>{['Writing','Projects','Guides','Travel','Recaps','Favorites','Archive','Tweets'].map(t => <option value={t}>{t}</option>)}</select></div><button class="search-submit" type="submit">Search</button></form>
+    <p class="search-status" role="status" aria-live="polite" data-status>Type a few words to get started.</p>
+    <div data-results></div><button class="load-more text-link" type="button" data-more hidden>Show more results ↓</button>
+    <noscript>Search needs JavaScript. You can also browse <a href="/explore/">all collections</a>.</noscript>
+  </section>
 </BaseLayout>
-
 <script>
-  async function initSearch() {
-    // Dynamic import path constructed at runtime to avoid Vite resolution
-    const pagefindPath = '/pagefind/pagefind.js';
-    // @ts-ignore — Pagefind is generated post-build
-    const pagefind = await import(/* @vite-ignore */ pagefindPath);
-    await pagefind.init();
-
-    const container = document.getElementById('search');
-    if (!container) return;
-
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.placeholder = 'Search writing, notes, tweets, and more…';
-    input.className = 'search-input';
-    input.autofocus = true;
-
-    const results = document.createElement('div');
-    results.className = 'search-results';
-
-    container.appendChild(input);
-    container.appendChild(results);
-
-    let debounce: ReturnType<typeof setTimeout>;
-
-    input.addEventListener('input', () => {
-      clearTimeout(debounce);
-      debounce = setTimeout(async () => {
-        const query = input.value.trim();
-        if (!query) {
-          results.innerHTML = '';
-          return;
-        }
-
-        const search = await pagefind.search(query);
-        const items = await Promise.all(
-          search.results.slice(0, 20).map((r: any) => r.data())
-        );
-
-        if (items.length === 0) {
-          results.innerHTML = '<p class="search-empty">No results found.</p>';
-          return;
-        }
-
-        results.innerHTML = items
-          .map(
-            (item: any) => `
-            <a href="${item.url}" class="search-result">
-              <span class="search-result__title">${item.meta?.title || item.url}</span>
-              <span class="search-result__excerpt">${item.excerpt}</span>
-            </a>
-          `
-          )
-          .join('');
-      }, 200);
-    });
+  let cleanup = () => {};
+  function initSearch() {
+    cleanup();
+    const root = document.querySelector<HTMLElement>('[data-search]');
+    if (!root) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const input = root.querySelector<HTMLInputElement>('input')!;
+    const scope = root.querySelector<HTMLSelectElement>('select')!;
+    const results = root.querySelector<HTMLElement>('[data-results]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+    let timer: ReturnType<typeof setTimeout>;
+    let version = 0;
+    let found: any[] = [];
+    let shown = 0;
+    let pagefind: Promise<any> | undefined;
+    const loadPagefind = () => pagefind ??= (async () => {
+      const path = '/pagefind/pagefind.js';
+      const module = await import(/* @vite-ignore */ path);
+      await module.init();
+      return module;
+    })().catch(error => { pagefind = undefined; throw error; });
+    async function renderMore(token: number) {
+      more.disabled = true;
+      const items = await Promise.all(found.slice(shown, shown + 20).map(result => result.data()));
+      if (token !== version || signal.aborted) return;
+      for (const item of items) {
+        const article = document.createElement('article'); article.className = 'search-result';
+        const type = document.createElement('p'); type.className = 'result-type'; type.textContent = item.filters?.type?.[0] ?? '';
+        const heading = document.createElement('h2'); const link = document.createElement('a');
+        link.href = item.url; link.textContent = (item.meta?.title || item.url).replace(/ — Josh Ferrara$/, ''); heading.append(link);
+        const excerpt = document.createElement('p');
+        // Pagefind returns highlighted HTML; only text and mark elements enter the page.
+        const doc = new DOMParser().parseFromString(item.excerpt ?? '', 'text/html');
+        function copy(node: Node, target: Node) { for (const child of node.childNodes) { if (child.nodeType === Node.TEXT_NODE) target.appendChild(document.createTextNode(child.textContent ?? '')); else if (child instanceof Element && child.tagName === 'MARK') { const mark = document.createElement('mark'); mark.textContent = child.textContent; target.appendChild(mark); } else copy(child, target); } }
+        copy(doc.body, excerpt); article.append(type, heading, excerpt); results.append(article);
+      }
+      shown += items.length; more.hidden = shown >= found.length; more.disabled = false;
+      status.textContent = found.length ? `${found.length} ${found.length === 1 ? 'result' : 'results'}. Showing ${shown}.` : 'No results yet. Try fewer words or search everything.';
+    }
+    async function search() {
+      clearTimeout(timer); const token = ++version; const query = input.value.trim();
+      const url = new URL(location.href); query ? url.searchParams.set('q', query) : url.searchParams.delete('q');
+      scope.value !== 'current' ? url.searchParams.set('type', scope.value) : url.searchParams.delete('type');
+      history.replaceState(history.state, '', url);
+      results.replaceChildren(); more.hidden = true; found = []; shown = 0;
+      if (!query) { status.textContent = 'Type a few words to get started.'; return; }
+      status.textContent = 'Searching…';
+      try {
+        const pf = await loadPagefind();
+        if (token !== version || signal.aborted) return;
+        const types = scope.value === 'current' ? ['Writing','Projects','Guides','Travel','Recaps','Favorites','Elsewhere'] : [scope.value];
+        const response = await pf.search(query, scope.value === 'all' ? {} : { filters: { type: { any: types } } });
+        if (token !== version || signal.aborted) return;
+        found = response.results; await renderMore(token);
+      } catch { if (token === version && !signal.aborted) status.textContent = 'Search could not load. Please try again, or browse Explore.'; }
+    }
+    const restore = () => { const params = new URLSearchParams(location.search); input.value = params.get('q') ?? ''; const requested = params.get('type') ?? 'current'; scope.value = [...scope.options].some(o => o.value === requested) ? requested : 'current'; void search(); };
+    input.addEventListener('input', () => { ++version; clearTimeout(timer); timer = setTimeout(search, 200); }, { signal });
+    scope.addEventListener('change', search, { signal });
+    root.querySelector('form')!.addEventListener('submit', event => { event.preventDefault(); void search(); }, { signal });
+    more.addEventListener('click', () => { const token = version; void renderMore(token).catch(() => { if (token !== version || signal.aborted) return; status.textContent = 'Could not load more results. Please try again.'; more.disabled = false; }); }, { signal });
+    window.addEventListener('popstate', restore, { signal });
+    cleanup = () => { controller.abort(); clearTimeout(timer); ++version; };
+    restore();
   }
-
-  initSearch();
+  document.addEventListener('astro:page-load', initSearch);
+  document.addEventListener('astro:before-swap', () => cleanup());
 </script>
-
 <style>
-  h1 {
-    margin-bottom: var(--space-6);
-  }
-
-  .search-container {
-    max-width: 100%;
-  }
-
-  .search-input {
-    width: 100%;
-    font-size: var(--text-lg);
-    padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-raised);
-    color: var(--color-text);
-    font-family: var(--font-sans);
-    outline: none;
-    transition: border-color var(--transition-fast);
-  }
-
-  .search-input:focus {
-    border-color: var(--color-accent);
-  }
-
-  .search-input::placeholder {
-    color: var(--color-text-muted);
-  }
-
-  .search-results {
-    margin-top: var(--space-6);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .search-result {
-    display: block;
-    padding: var(--space-4) 0;
-    border-bottom: 1px solid var(--color-border-subtle);
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .search-result:last-child {
-    border-bottom: none;
-  }
-
-  .search-result__title {
-    display: block;
-    font-weight: 600;
-    color: var(--color-text-heading);
-    margin-bottom: var(--space-1);
-    transition: color var(--transition-fast);
-  }
-
-  .search-result:hover .search-result__title {
-    color: var(--color-accent);
-  }
-
-  .search-result__excerpt {
-    display: block;
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    line-height: var(--leading-normal);
-  }
-
-  .search-result__excerpt :global(mark) {
-    background: var(--color-accent-bg);
-    color: var(--color-accent);
-    padding: 0 2px;
-    border-radius: 2px;
-  }
-
-  .search-empty {
-    color: var(--color-text-muted);
-    font-style: italic;
-  }
+  form { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto; gap:16px; align-items:end; }
+  label { display:block; font-size:14px; font-weight:600; margin-bottom:8px; }
+  input,select { width:100%; min-width:0; height:50px; padding:10px 12px; border:1px solid var(--color-border); border-radius:6px; color:var(--color-text); background:var(--color-bg-raised); font:16px var(--font-sans); }
+  .search-submit { height:50px; padding:0 18px; background:var(--color-accent); color:var(--color-bg); border:0; border-radius:6px; font:600 16px var(--font-sans); cursor:pointer; }
+  .search-status { color:var(--color-text-muted); font-size:15px; margin:24px 0; }
+  .search-page :global(.search-result) { padding:24px 0; border-top:1px solid var(--color-border); }
+  .search-page :global(.result-type) { font-size:13px; color:var(--color-accent); margin-bottom:6px; }
+  .search-page :global(.search-result h2) { font-size:26px; margin-bottom:8px; }
+  .search-page :global(.search-result h2 a) { text-decoration:none; color:var(--color-text-heading); }
+  .search-page :global(.search-result h2 a:hover) { color:var(--color-accent); }
+  .search-page :global(.search-result p:last-child) { font-size:16px; color:var(--color-text-muted); line-height:1.6; }
+  .search-page :global(mark) { background:var(--color-accent-bg); color:var(--color-accent); }
+  .load-more { padding:12px 0; margin-top:12px; border:0; background:none; font:inherit; cursor:pointer; }
+  [hidden] { display:none; }
+  @media(max-width:650px) { form { grid-template-columns:minmax(0,1fr) auto; } form > div:first-child { grid-column:1/-1; } }
 </style>

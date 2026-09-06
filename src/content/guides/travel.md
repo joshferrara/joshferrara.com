@@ -1,4 +1,5 @@
 ---
+visibility: unlisted
 title: "Travel"
 date: 2022-03-30
 description: "A reminder for a future guide covering travel preparation, itinerary tracking, and trip-planning practices."

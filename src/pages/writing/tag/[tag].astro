@@ -1,12 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
+import { isDiscoverable } from '../../../lib/editorial';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/PostCard.astro';
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const posts = await getCollection('writing');
+  const posts = (await getCollection('writing')).filter(isDiscoverable);
   const allTags = [...new Set(posts.flatMap((post) => post.data.tags))];
 
   return allTags.map((tag) => ({

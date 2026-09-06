@@ -1,20 +1,18 @@
 ---
+import { isDiscoverable } from '../lib/editorial';
 import { getCollection } from 'astro:content';
 import HomepageSection from './HomepageSection.astro';
 
 // Counts are computed at build time and must match what each section's own
 // index page displays, so the number never disagrees with the page behind the
-// card. Placeholder entries (ids beginning with "_") are excluded everywhere;
-// guides additionally exclude drafts (matching the guides index behavior).
+// card. Unlisted placeholders are excluded; substantive public drafts remain visible.
 function count(n: number, singular: string, plural: string): string {
   return `${n} ${n === 1 ? singular : plural}`;
 }
 
-const travel = (await getCollection('travel')).filter((e) => !e.id.startsWith('_'));
-const guides = (await getCollection('guides')).filter(
-  (e) => !e.id.startsWith('_') && e.data.growthStage !== 'draft'
-);
-const favorites = (await getCollection('favorites')).filter((e) => !e.id.startsWith('_'));
+const travel = (await getCollection('travel')).filter(isDiscoverable);
+const guides = (await getCollection('guides')).filter(isDiscoverable);
+const favorites = (await getCollection('favorites')).filter(isDiscoverable).filter(f => !f.id.startsWith('things-i-loved-in-'));
 const recaps = await getCollection('recaps');
 const latestRecapYear = recaps.length ? Math.max(...recaps.map((r) => r.data.year)) : null;
 

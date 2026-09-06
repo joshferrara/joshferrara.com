@@ -33,4 +33,4 @@ Lance is joining the team at an exciting time, and we can’t wait to share some
 We truly couldn’t be more excited about all that the new year holds for Hivemind, and we’re excited to continue working with you and your teams.
 
 If you’ve got any questions or just want to say hi, feel free to send us a note: <br>
-[josh@hivemind.co](mailto:josh@hivemind.co) — [jon@hivemind.co](jon@hivemind.co) — [lance@hivemind.co](lance@hivemind.co)
+[josh@hivemind.co](mailto:josh@hivemind.co) — [jon@hivemind.co](mailto:jon@hivemind.co) — [lance@hivemind.co](mailto:lance@hivemind.co)

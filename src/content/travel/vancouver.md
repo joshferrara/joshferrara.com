@@ -1,4 +1,5 @@
 ---
+visibility: unlisted
 title: "Vancouver"
 region: "British Columbia"
 country: "Canada"

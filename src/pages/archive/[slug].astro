@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
-const formattedDate = post.data.date.toLocaleDateString('en-US', {
+const formattedDate = post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',

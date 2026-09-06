@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support - TrustCheck</title>
+<meta name="description" content="Get help with TrustCheck, subscriptions, purchases, scan results, and share-sheet issues.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="TrustCheck Support">
+<meta property="og:description" content="Contact TrustCheck support for help with purchases, confusing results, share-sheet issues, or anything that does not feel right.">
+<meta property="og:image" content="https://joshferrara.com/Trust-Check/assets/og-image.png">
+<meta property="og:url" content="https://joshferrara.com/Trust-Check/support/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F6F8FA">
+<link rel="stylesheet" href="../assets/header.css">
+<style>
+  :root {
+    --bg: #F6F8FA;
+    --surface: #FFFFFF;
+    --surface-alt: #EEF3F6;
+    --text: #172026;
+    --text-secondary: #556069;
+    --text-muted: #66727C;
+    --primary: #126A6A;
+    --primary-pressed: #0E5556;
+    --primary-soft: #DCEEEE;
+    --danger: #C2413D;
+    --danger-soft: #FCE9E7;
+    --success: #1F7A56;
+    --success-soft: #E2F3EA;
+    --border: #D7E0E6;
+    --glass: rgba(255, 255, 255, 0.72);
+    --shadow-card: 0 8px 18px rgba(11, 31, 38, 0.08);
+    --shadow-float: 0 10px 20px rgba(0, 0, 0, 0.12);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+            "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background:
+      radial-gradient(900px 600px at 85% -5%, rgba(18, 106, 106, 0.10), transparent 65%),
+      radial-gradient(700px 500px at -10% 30%, rgba(92, 95, 199, 0.06), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(980px, calc(100% - 40px)); margin: 0 auto; }
+  main { padding: 136px 0 64px; }
+  .hero {
+    max-width: 720px;
+  }
+  .eyebrow {
+    color: var(--primary-pressed);
+    background: var(--primary-soft);
+    display: inline-flex;
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  h1 { font-size: clamp(40px, 7vw, 66px); line-height: 1.04; letter-spacing: -0.025em; margin-bottom: 18px; }
+  .lede { color: var(--text-secondary); font-size: 20px; max-width: 34em; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(18, 106, 106, 0.28);
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn:hover { background: var(--primary-pressed); }
+  .btn:disabled { cursor: wait; opacity: 0.7; }
+  .support-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    box-shadow: var(--shadow-card);
+    padding: 26px;
+  }
+  .support-card img { width: 58px; height: 58px; border-radius: 15px; margin-bottom: 18px; box-shadow: var(--shadow-card); }
+  .support-card h2 { font-size: 22px; line-height: 1.2; margin-bottom: 12px; }
+  .support-card p { color: var(--text-secondary); margin-bottom: 18px; }
+  .support-card p:last-child { margin-bottom: 0; }
+  .support-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 24px;
+    margin-top: 44px;
+  }
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: var(--shadow-card);
+    padding: clamp(24px, 5vw, 42px);
+  }
+  .form-head { max-width: 660px; margin-bottom: 28px; }
+  .form-head h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .form-head p { color: var(--text-secondary); }
+  .support-form { display: grid; gap: 22px; }
+  .field { display: grid; gap: 8px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field label { font-size: 15px; font-weight: 750; }
+  .field .optional { color: var(--text-muted); font-weight: 500; }
+  .field input,
+  .field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface-alt);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.45;
+    padding: 14px 15px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .field textarea { min-height: 150px; resize: vertical; }
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--text-muted); opacity: 0.82; }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px rgba(18, 106, 106, 0.12);
+  }
+  .field input[aria-invalid="true"],
+  .field textarea[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(194, 65, 61, 0.10); }
+  .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .form-footer .btn { flex: none; white-space: nowrap; }
+  .privacy-note { color: var(--text-muted); font-size: 13px; line-height: 1.5; max-width: 45em; }
+  .form-status { border-radius: 16px; padding: 14px 16px; font-size: 15px; font-weight: 650; }
+  .form-status.success { color: var(--success); background: var(--success-soft); }
+  .form-status.error { color: var(--danger); background: var(--danger-soft); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; }
+  .info {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow-card);
+    padding: 24px;
+  }
+  .info h3 { font-size: 19px; line-height: 1.25; margin-bottom: 8px; }
+  .info p { color: var(--text-secondary); font-size: 15.5px; }
+  .note {
+    margin-top: 28px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 22px;
+    color: var(--text-secondary);
+  }
+  .note a, .info a { color: var(--primary); font-weight: 650; text-underline-offset: 3px; }
+  footer { padding: 0 0 46px; color: var(--text-muted); font-size: 14px; }
+  .foot-inner { border-top: 1px solid var(--border); padding-top: 28px; display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot-links a { color: var(--text-secondary); text-decoration: none; }
+  .foot-links a:hover { color: var(--primary); }
+  @media (max-width: 820px) {
+    .support-layout, .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .field-row { grid-template-columns: 1fr; }
+    .form-footer { align-items: stretch; flex-direction: column; }
+    .form-footer .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary navigation">
+  <a class="site-brand" href="../" aria-label="TrustCheck home"><img src="../assets/apple-touch-icon.png" alt=""><span>TrustCheck</span></a>
+  <div class="site-nav-links">
+    <a href="../#how">How it works</a>
+    <a href="../#features">Features</a>
+    <a href="../#plus">Plus</a>
+    <a href="../support/" aria-current="page">Support</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+  </div>
+  <a class="site-nav-cta" href="https://apps.apple.com/app/id6787362037">Get the app</a>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Support</span>
+    <h1>Help with TrustCheck</h1>
+    <p class="lede">Get help with purchases, confusing results, share-sheet issues, or anything that does not feel right. Include an email if you would like a reply.</p>
+  </section>
+
+  <section class="support-layout" aria-labelledby="support-form-title">
+    <div class="form-card">
+      <div class="form-head">
+        <h2 id="support-form-title">Submit a bug or share a feature idea</h2>
+        <p>Tell us what went wrong or what would make TrustCheck better. The description is required; your name and email are optional.</p>
+      </div>
+
+      <form class="support-form" id="issuedSupportForm" novalidate>
+        <input type="hidden" name="support_source" value="marketing_website">
+
+        <div class="field">
+          <label for="description">Bug or feature idea *</label>
+          <textarea id="description" name="description" maxlength="5000" required placeholder="Describe the problem or the idea you would like to share" aria-describedby="supportPrivacyNote"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email <span class="optional">(optional)</span></label>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="Email for a reply">
+          </div>
+          <div class="field">
+            <label for="name">Name <span class="optional">(optional)</span></label>
+            <input id="name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Your name">
+          </div>
+        </div>
+
+        <div class="form-status" id="supportFormStatus" role="status" aria-live="polite" hidden></div>
+
+        <div class="form-footer">
+          <p class="privacy-note" id="supportPrivacyNote">Do not include passwords, one-time codes, full account numbers, or private documents. Read the <a href="../privacy/">Privacy Policy</a> to learn how support requests are handled.</p>
+          <button class="btn" id="supportSubmitButton" type="submit">Submit request</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="support-card">
+      <img src="../assets/apple-touch-icon.png" alt="TrustCheck app icon">
+      <h2>What to include</h2>
+      <p>Your device model, iOS version, what you were trying to check, and what happened. Screenshots are helpful if they do not include sensitive information.</p>
+      <p>Please do not send passwords, one-time codes, full account numbers, or private documents.</p>
+    </aside>
+  </section>
+
+  <section class="grid" aria-label="Common support topics">
+    <div class="info">
+      <h3>Purchases and subscriptions</h3>
+      <p>TrustCheck Plus is managed through Apple. You can restore any plan from the app, and manage or cancel monthly and yearly subscriptions through Apple&apos;s subscription settings.</p>
+    </div>
+    <div class="info">
+      <h3>Unexpected results</h3>
+      <p>TrustCheck can miss context. For banks, bills, accounts, health, or legal matters, confirm through an official channel.</p>
+    </div>
+    <div class="info">
+      <h3>Privacy requests</h3>
+      <p>Use the support form for deletion requests or privacy questions, and read the <a href="../privacy/">Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+  <p class="note">You can also review the <a href="../terms/">Terms and Conditions</a>. Support requests are routed through <a href="https://issued.dev">Issued</a> so replies stay connected to the original ticket.</p>
+</main>
+
+<footer class="wrap">
+  <div class="foot-inner">
+    <span>&copy; 2026 Ferrara Co.</span>
+    <div class="foot-links">
+      <a href="../support/">Support</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a href="https://apps.apple.com/app/id6787362037">App Store</a>
+    </div>
+  </div>
+</footer>
+<script>
+  const ISSUED_ENDPOINT = 'https://issued.dev/api/submissions';
+  const ISSUED_PROJECT_ID = 'ks70dfzc04nvw23wn8b24f6dvd8bsqdd';
+  const SDK_VERSION = 'rest-1.0.0';
+  const supportForm = document.getElementById('issuedSupportForm');
+  const submitButton = document.getElementById('supportSubmitButton');
+  const statusBox = document.getElementById('supportFormStatus');
+
+  const showStatus = (message, type) => {
+    statusBox.textContent = message;
+    statusBox.className = `form-status ${type}`;
+    statusBox.hidden = false;
+  };
+
+  const setInvalid = (field, invalid) => {
+    field.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+  };
+
+  supportForm.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+      setInvalid(event.target, false);
+    }
+    if (statusBox.classList.contains('error')) statusBox.hidden = true;
+  });
+
+  supportForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(supportForm);
+    const description = String(formData.get('description') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const name = String(formData.get('name') || '').trim();
+    const supportSource = String(formData.get('support_source') || 'marketing_website');
+    const descriptionField = supportForm.elements.description;
+    const emailField = supportForm.elements.email;
+    const validEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    setInvalid(descriptionField, !description);
+    setInvalid(emailField, !validEmail);
+
+    if (!description) {
+      showStatus('Please describe the bug or feature idea you want to share.', 'error');
+      descriptionField.focus();
+      return;
+    }
+    if (!validEmail) {
+      showStatus('Enter a valid email address or leave the field blank.', 'error');
+      emailField.focus();
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Submitting...';
+    statusBox.hidden = true;
+
+    try {
+      const response = await fetch(ISSUED_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-SDK-Platform': 'web',
+          'X-SDK-Version': SDK_VERSION,
+        },
+        body: JSON.stringify({
+          projectId: ISSUED_PROJECT_ID,
+          fields: {
+            subject: 'Bug report or feature idea',
+            description,
+            ...(email ? { email } : {}),
+            ...(name ? { name } : {}),
+            support_source: supportSource,
+          },
+          metadata: {
+            sdk_platform: 'web',
+            sdk_version: SDK_VERSION,
+            support_source: supportSource,
+            page_url: window.location.href,
+            browser_language: navigator.language || 'unknown',
+          },
+        }),
+      });
+
+      let result = null;
+      try {
+        result = await response.json();
+      } catch {
+        // A non-JSON response is handled by the generic error below.
+      }
+
+      if (!response.ok || result?.success !== true) {
+        throw new Error(result?.error || result?.message || 'Unable to submit your request right now.');
+      }
+
+      supportForm.reset();
+      setInvalid(descriptionField, false);
+      setInvalid(emailField, false);
+      showStatus(
+        result.ticketId
+          ? `Request submitted. Ticket ${result.ticketId} is on its way.`
+          : result.message || 'Request submitted. We received your message.',
+        'success'
+      );
+    } catch (error) {
+      showStatus(error instanceof Error ? error.message : 'Unable to submit your request right now.', 'error');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit request';
+    }
+  });
+</script>
+</body>
+</html>

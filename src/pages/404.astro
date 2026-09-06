@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Not Found">
+<BaseLayout title="Not Found" noindex>
   <div class="not-found">
     <h1>404</h1>
     <p>This page doesn't exist — maybe it moved, maybe it never did.</p>
@@ -22,7 +22,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .not-found h1 {
     font-size: clamp(4rem, 10vw, 8rem);
-    color: var(--color-border);
+    color: var(--color-warm);
     line-height: 1;
     margin-bottom: var(--space-4);
   }

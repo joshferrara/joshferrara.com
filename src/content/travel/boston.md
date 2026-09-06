@@ -1,4 +1,5 @@
 ---
+visibility: unlisted
 title: "Boston"
 region: "Massachusetts"
 country: "United States"

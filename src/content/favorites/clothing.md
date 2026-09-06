@@ -1,4 +1,5 @@
 ---
+visibility: unlisted
 title: "Clothing"
 category: "Favorites"
 lastUpdated: 2023-12-19

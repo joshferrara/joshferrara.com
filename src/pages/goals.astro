@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Prose from '../components/Prose.astro';
+import goals from '../data/goals.html?raw';
+export const prerender = true;
+---
+<BaseLayout title="My Life Goals" description="A preserved snapshot of Josh Ferrara's life goals from July 2013.">
+  <header class="page-intro"><p class="eyebrow">From the archive · July 28, 2013</p><h1>My life goals.</h1><p>A snapshot from 2013, kept here as I wrote it then.</p></header>
+  <Prose><Fragment set:html={goals}/></Prose>
+</BaseLayout>

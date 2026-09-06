@@ -1,0 +1,14 @@
+---
+interface Props { title: string; href?: string; linkText?: string; id?: string; }
+const { title, href, linkText = 'Explore', id } = Astro.props;
+---
+<div class="editorial-section-heading">
+  <h2 id={id}>{title}</h2>
+  {href && <a class="text-link" href={href}>{linkText} <span aria-hidden="true">→</span></a>}
+</div>
+<style>
+  .editorial-section-heading { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:1.5rem; }
+  h2 { font-size:var(--text-2xl); }
+  a { flex-shrink:0; font-size:var(--text-sm); }
+  @media(max-width:480px) { .editorial-section-heading { align-items:flex-start; } h2 { font-size:1.65rem; } a { padding-top:.3rem; } }
+</style>

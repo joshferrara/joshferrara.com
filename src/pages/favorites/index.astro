@@ -1,11 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
+import { isDiscoverable } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export const prerender = true;
 
 const allFavorites = await getCollection('favorites');
-const favorites = allFavorites.filter((f) => !f.id.startsWith('_'));
+const favorites = allFavorites.filter(isDiscoverable).filter(f => !f.id.startsWith('things-i-loved-in-'));
 
 // Group by category
 const byCategory = new Map<string, typeof favorites>();
@@ -30,11 +31,11 @@ const categories = [...byCategory.keys()].sort();
           <h2>{category}</h2>
           <div class="favorites-grid">
             {byCategory.get(category)!.map((fav) => (
-              <a href={`/favorites/${fav.id}/`} class="favorite-card card">
+              <a href={fav.id === 'podcasts' ? '/podcasts/' : `/favorites/${fav.id}/`} class="favorite-card">
                 <h3>{fav.data.title}</h3>
                 {fav.data.lastUpdated && (
                   <p class="favorite-card__updated">
-                    Updated {fav.data.lastUpdated.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
+                    Updated {fav.data.lastUpdated.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short' })}
                   </p>
                 )}
               </a>
@@ -60,7 +61,7 @@ const categories = [...byCategory.keys()].sort();
     gap: var(--space-4);
   }
 
-  .favorite-card { text-decoration: none; }
+  .favorite-card { text-decoration:none; padding:20px 0; border-top:1px solid var(--color-border); }
   .favorite-card h3 { font-family: var(--font-sans); font-size: var(--text-lg); color: var(--color-text-heading); transition: color var(--transition-fast); }
   .favorite-card:hover h3 { color: var(--color-accent); }
   .favorite-card__updated { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-2); }

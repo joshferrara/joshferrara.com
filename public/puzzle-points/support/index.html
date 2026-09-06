@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Puzzle Points</title>
+  <meta name="description" content="Get help with the Puzzle Points mobile app.">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <style>
+    :root { --ink:#0a0b14; --soft:rgba(10,11,20,.68); --indigo:#5e5ce6; --pink:#ff375f; --base:#f4f5fb; --glass:rgba(255,255,255,.68); }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--base); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    body::before { content:""; position:fixed; inset:0; z-index:-1; background:radial-gradient(circle at 8% 5%,rgba(94,92,230,.24),transparent 38%),radial-gradient(circle at 92% 20%,rgba(255,55,95,.18),transparent 34%),radial-gradient(circle at 20% 95%,rgba(64,200,224,.18),transparent 36%); }
+    header, main, footer { width:min(760px,calc(100% - 40px)); margin:auto; }
+    header { padding:44px 0 24px; }
+    .brand { display:inline-flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; font-weight:750; }
+    .brand img { width:38px; height:38px; border-radius:10px; }
+    article { padding:clamp(24px,5vw,48px); background:var(--glass); border:1px solid rgba(255,255,255,.82); border-radius:28px; box-shadow:0 24px 70px -35px rgba(30,24,95,.35); backdrop-filter:blur(24px); }
+    h1 { margin:0 0 12px; font-size:clamp(36px,7vw,56px); line-height:1.05; letter-spacing:-.04em; }
+    h2 { margin:38px 0 8px; font-size:22px; letter-spacing:-.02em; }
+    p, li { color:var(--soft); }
+    ul { padding-left:22px; }
+    a { color:var(--indigo); }
+    .button { display:inline-block; margin:10px 0 8px; padding:14px 24px; color:white; text-decoration:none; font-weight:750; border-radius:999px; background:linear-gradient(120deg,var(--indigo),#9d5ce6 50%,var(--pink)); box-shadow:0 12px 30px -12px rgba(94,92,230,.7); }
+    .callout { margin:24px 0; padding:18px 20px; border-radius:18px; background:rgba(94,92,230,.10); color:var(--ink); }
+    #issued-widget-container { margin:26px 0 14px; }
+    footer { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; padding:28px 0 48px; color:var(--soft); font-size:14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../assets/icon-512.png" alt="">Puzzle Points</a>
+  </header>
+  <main>
+    <article>
+      <h1>How can we help?</h1>
+      <p>Send a question, feature idea, or bug report using the secure Puzzle Points support form below.</p>
+      <div id="issued-widget-container"></div>
+      <script src="https://issued.dev/widget/issued.js"></script>
+      <script>
+        Issued.init({
+          projectId: "ks792dygd2x9wrnxybbp6xwyhx8btg6e",
+          fields: {
+            subject: { visible: true, required: true, label: "Subject" },
+            description: { visible: true, required: true, label: "Description" },
+            email: { visible: true, required: false, label: "Email" },
+            name: { visible: true, required: false, label: "Name" }
+          },
+          customization: {
+            mode: "auto",
+            primaryColor: "#5e5ce6",
+            borderRadius: 8,
+            fontFamily: "system-ui, sans-serif"
+          },
+          metadata: {
+            projectName: "Puzzle Points",
+            linearTeam: "HIV"
+          }
+        });
+      </script>
+      <p>If the form does not load, email <a href="mailto:joshferrara@gmail.com?subject=Puzzle%20Points%20Support">joshferrara@gmail.com</a>.</p>
+
+      <h2>Helpful details to include</h2>
+      <ul>
+        <li>What you were trying to do</li>
+        <li>What happened and what you expected</li>
+        <li>Your device model and iOS version</li>
+        <li>Steps that reproduce the problem</li>
+      </ul>
+      <p class="callout">Please do not send passwords, one-time codes, or other sensitive information. Player and puzzle data normally stays only on your device.</p>
+
+      <h2>Common questions</h2>
+      <p><strong>Where are saved games stored?</strong><br>Saved puzzles, players, and scores are stored locally on your device.</p>
+      <p><strong>Can I disable analytics?</strong><br>Yes. Open Settings in Puzzle Points and turn off Analytics.</p>
+      <p><strong>How do I remove a saved game?</strong><br>Use the delete action on an individual saved puzzle, or choose Clear all saved games in Settings.</p>
+
+      <h2>Privacy</h2>
+      <p>Read the <a href="../privacy/">Puzzle Points Privacy Policy</a> for details about local game data, anonymous analytics, and support requests.</p>
+    </article>
+  </main>
+  <footer><span>© 2026 Hivemind Labs, Inc.</span><span><a href="../">Puzzle Points</a> · <a href="../privacy/">Privacy</a></span></footer>
+</body>
+</html>

@@ -5,6 +5,7 @@ const writing = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/writing' }),
   schema: z.object({
     title: z.string(),
+    visibility: z.enum(['public', 'unlisted']).default('public'),
     date: z.coerce.date(),
     description: z.string().optional(),
     tags: z.array(z.string()).default([]),
@@ -17,6 +18,7 @@ const archive = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/archive' }),
   schema: z.object({
     title: z.string(),
+    visibility: z.enum(['public', 'unlisted']).default('public'),
     date: z.coerce.date(),
     growthStage: z.enum(['draft', 'published']).default('published'),
   }),
@@ -26,6 +28,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    visibility: z.enum(['public', 'unlisted']).default('public'),
     description: z.string(),
     url: z.string().optional(),
     image: z.string().optional(),
@@ -44,6 +47,7 @@ const talks = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/talks' }),
   schema: z.object({
     title: z.string(),
+    visibility: z.enum(['public', 'unlisted']).default('public'),
     date: z.coerce.date(),
     event: z.string().optional(),
     videoUrl: z.string().optional(),
@@ -56,6 +60,7 @@ const travel = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/travel' }),
   schema: z.object({
     title: z.string(),
+    visibility: z.enum(['public', 'unlisted']).default('public'),
     region: z.string().optional(),
     country: z.string().optional(),
     coverImage: z.string().optional(),
@@ -67,6 +72,7 @@ const guides = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/guides' }),
   schema: z.object({
     title: z.string(),
+    visibility: z.enum(['public', 'unlisted']).default('public'),
     date: z.coerce.date(),
     description: z.string().optional(),
     tags: z.array(z.string()).default([]),
@@ -78,6 +84,7 @@ const favorites = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/favorites' }),
   schema: z.object({
     title: z.string(),
+    visibility: z.enum(['public', 'unlisted']).default('public'),
     category: z.string(),
     lastUpdated: z.coerce.date().optional(),
   }),
@@ -87,6 +94,7 @@ const recaps = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/recaps' }),
   schema: z.object({
     title: z.string(),
+    visibility: z.enum(['public', 'unlisted']).default('public'),
     year: z.number(),
     description: z.string().optional(),
     coverImage: z.string().optional(),

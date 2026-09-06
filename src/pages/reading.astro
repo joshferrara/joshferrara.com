@@ -1,12 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCurrentlyReading, getReadBooks, getWantToRead } from '../lib/hardcover';
+import { getBooksReading, getBooksRead, getBooksWantToRead, type Book as LocalBook } from '../lib/books';
 
 export const prerender = true;
 
-const reading = await getCurrentlyReading();
-const read = await getReadBooks(30);
-const wantToRead = await getWantToRead(30);
+const [remoteReading, remoteRead, remoteWant] = await Promise.all([getCurrentlyReading(), getReadBooks(30), getWantToRead(30)]);
+const local = (books: LocalBook[]) => books.map((book,index) => ({ ...book, id:index, slug:'', coverUrl:null, rating:book.rating ?? null, dateAdded:book.dateRead ?? null }));
+const reading = remoteReading.length ? remoteReading : local(getBooksReading());
+const read = remoteRead.length ? remoteRead : local(getBooksRead());
+const wantToRead = remoteWant.length ? remoteWant : local(getBooksWantToRead());
 const hasData = reading.length > 0 || read.length > 0 || wantToRead.length > 0;
 ---
 
@@ -17,7 +20,7 @@ const hasData = reading.length > 0 || read.length > 0 || wantToRead.length > 0;
   </p>
 
   {!hasData ? (
-    <p class="empty-state">Book data isn't available yet. Set <code>HARDCOVER_API_TOKEN</code> to enable.</p>
+    <p class="empty-state">The reading shelf is temporarily unavailable. You can still find my books on <a href="https://hardcover.app/@josh.ferrara">Hardcover</a>.</p>
   ) : (
     <>
       {reading.length > 0 && (
@@ -25,7 +28,7 @@ const hasData = reading.length > 0 || read.length > 0 || wantToRead.length > 0;
           <h2>Currently Reading</h2>
           <div class="book-grid">
             {reading.map((book) => (
-              <a href={`https://hardcover.app/books/${book.slug}`} target="_blank" rel="noopener noreferrer" class="book-card">
+              <a href={book.slug ? `https://hardcover.app/books/${book.slug}` : `https://hardcover.app/search?q=${encodeURIComponent(book.title)}`} target="_blank" rel="noopener noreferrer" class="book-card">
                 {book.coverUrl ? (
                   <img src={book.coverUrl} alt={book.title} class="book-card__cover" loading="lazy" />
                 ) : (
@@ -46,7 +49,7 @@ const hasData = reading.length > 0 || read.length > 0 || wantToRead.length > 0;
           <h2>Read</h2>
           <div class="book-grid">
             {read.map((book) => (
-              <a href={`https://hardcover.app/books/${book.slug}`} target="_blank" rel="noopener noreferrer" class="book-card">
+              <a href={book.slug ? `https://hardcover.app/books/${book.slug}` : `https://hardcover.app/search?q=${encodeURIComponent(book.title)}`} target="_blank" rel="noopener noreferrer" class="book-card">
                 {book.coverUrl ? (
                   <img src={book.coverUrl} alt={book.title} class="book-card__cover" loading="lazy" />
                 ) : (
@@ -70,7 +73,7 @@ const hasData = reading.length > 0 || read.length > 0 || wantToRead.length > 0;
           <h2>Want to Read</h2>
           <div class="book-grid">
             {wantToRead.map((book) => (
-              <a href={`https://hardcover.app/books/${book.slug}`} target="_blank" rel="noopener noreferrer" class="book-card">
+              <a href={book.slug ? `https://hardcover.app/books/${book.slug}` : `https://hardcover.app/search?q=${encodeURIComponent(book.title)}`} target="_blank" rel="noopener noreferrer" class="book-card">
                 {book.coverUrl ? (
                   <img src={book.coverUrl} alt={book.title} class="book-card__cover" loading="lazy" />
                 ) : (

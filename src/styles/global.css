@@ -4,11 +4,9 @@
    ========================================================================== */
 
 /* --- Fonts ---
-   Playfair Display — display headings (the wordmark, titles).
-   Source Serif 4  — long-form reading body (optically sized).
-   Source Sans 3   — UI, labels, metadata, navigation.
-   JetBrains Mono  — code only. */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Source+Sans+3:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500&display=swap');
+   Source Serif 4 — headings and long-form reading.
+   Source Sans 3 — interface, labels, and navigation. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Source+Sans+3:ital,wght@0,400..700;1,400..600&display=swap');
 
 /* --- Reset --- */
 *,
@@ -31,7 +29,7 @@
   --color-bg-section: light-dark(#f7f5f0, #1b1b1d);
   --color-text: light-dark(#3a3632, #d2d0cd);
   --color-text-heading: light-dark(#353534, #eeece8);
-  --color-text-muted: light-dark(#78716c, #908e89);
+  --color-text-muted: light-dark(#6c655e, #908e89);
   --color-border: light-dark(#e7e0d6, #363638);
   --color-border-subtle: light-dark(#ede8e0, #2d2d2f);
 
@@ -43,7 +41,7 @@
   --color-accent-subtle: light-dark(#d8f0e3, #1f3529);
 
   /* Warm highlight for special elements */
-  --color-warm: light-dark(#c2956a, #d4a574);
+  --color-warm: light-dark(#95643d, #d4a574);
   --color-warm-bg: light-dark(#fdf6ef, #252220);
 
   /* Spacing scale (4px base) */
@@ -61,7 +59,7 @@
   --space-24: 6rem;
 
   /* Typography */
-  --font-serif: 'Playfair Display', 'Georgia', serif;        /* display */
+  --font-serif: 'Source Serif 4', 'Georgia', serif;        /* display */
   --font-serif-text: 'Source Serif 4', 'Georgia', 'Times New Roman', serif; /* reading body */
   --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
@@ -84,15 +82,15 @@
   --leading-relaxed: 1.75;
 
   /* Layout */
-  --content-width: 780px;
-  --wide-width: 960px;
+  --content-width: 740px;
+  --wide-width: 1120px;
   --max-width: 1200px;
-  --nav-height: 4rem;
+  --nav-height: 4.5rem;
 
   /* Borders & Radii */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
   --radius-xl: 24px;
 
   /* Shadows — warmer, more layered */
@@ -475,126 +473,21 @@ th {
   color: var(--color-accent);
 }
 
-/* --- Entrance Animations --- */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-in {
-  animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-
-.animate-in-1 { animation-delay: 0ms; }
-.animate-in-2 { animation-delay: 80ms; }
-.animate-in-3 { animation-delay: 160ms; }
-.animate-in-4 { animation-delay: 240ms; }
-.animate-in-5 { animation-delay: 320ms; }
-.animate-in-6 { animation-delay: 400ms; }
-.animate-in-7 { animation-delay: 480ms; }
-.animate-in-8 { animation-delay: 560ms; }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-in {
-    animation: none;
-    opacity: 1;
-  }
-
-  /* Keep hover feedback (shadow, color) but drop the spring lift's motion. */
-  .card:hover,
-  .media-card:hover .media-card__img,
-  .book-card:hover .book-card__cover {
-    transform: none;
-  }
-}
-
-/* --- Scroll-driven reveals ----------------------------------------------- */
-/* Pure CSS, no JS. Each .reveal element fades and rises as it scrolls into
-   view. Progressive enhancement: with no support (Firefox) or reduced motion,
-   the content is simply visible — the @supports/@media guards see to that. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
-}
-
-@keyframes reveal-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* --- View Transitions ---------------------------------------------------- */
-/* Cross-page navigation. The chrome (nav/footer) persists; main content
-   cross-fades with a touch of vertical drift, and shared elements
-   (a writing title -> the article headline) morph between pages. */
-@media (prefers-reduced-motion: no-preference) {
-  /* Morph timing for named pairs (e.g. post titles) — slow, confident expo. */
-  ::view-transition-group(*) {
-    animation-duration: 460ms;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* The page body itself: a quick, soft cross-fade with subtle drift. */
-  ::view-transition-old(root) {
-    animation: vt-content-out 240ms cubic-bezier(0.4, 0, 1, 1) both;
-  }
-  ::view-transition-new(root) {
-    animation: vt-content-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-}
-
-@keyframes vt-content-out {
-  to {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes vt-content-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-/* Respect reduced motion: snap instantly, no drift or morph. */
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
-/* Theme toggle: a calm cross-fade in place (no drift), distinct from navigation.
-   `theme-vt` is added to <html> only for the duration of a light/dark switch. */
-@media (prefers-reduced-motion: no-preference) {
-  html.theme-vt::view-transition-old(root) {
-    animation: vt-theme-fade 460ms ease both;
-    animation-direction: reverse;
-  }
-  html.theme-vt::view-transition-new(root) {
-    animation: vt-theme-fade 460ms ease both;
-  }
-}
-
-@keyframes vt-theme-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+/* Shared editorial elements */
+:where(a, button, input, select, summary):focus-visible { outline:2px solid var(--color-accent); outline-offset:5px; }
+:where(button, input, select) { font:inherit; }
+:where(h1,h2,h3,h4,[id]) { scroll-margin-top:6rem; }
+.text-link { display:inline-flex; align-items:center; gap:.5rem; font-family:var(--font-sans); font-weight:600; text-decoration:none; }
+.text-link:hover { text-decoration:underline; }
+.eyebrow { font:600 .8rem/1.4 var(--font-sans); letter-spacing:.09em; text-transform:uppercase; color:var(--color-accent); }
+.page-intro { margin-bottom:var(--space-10); }
+.page-intro h1 { margin-bottom:.75rem; }
+.page-intro p { max-width:55ch; color:var(--color-text-muted); }
+.section-block { padding-block:var(--space-10); border-top:1px solid var(--color-border); }
+.link-row { display:flex; flex-wrap:wrap; gap:1rem 1.75rem; }
+.skip-link { position:fixed; left:1rem; top:-6rem; z-index:200; padding:.75rem 1rem; background:var(--color-bg); color:var(--color-accent); border:2px solid currentColor; }
+.skip-link:focus { top:.5rem; }
+img { color:var(--color-text-muted); }
+@media(max-width:600px) { .container { padding-inline:1.25rem; } .section-block { padding-block:2rem; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
+@media(prefers-reduced-motion:no-preference) { ::view-transition-old(root),::view-transition-new(root) { animation-duration:160ms; } }

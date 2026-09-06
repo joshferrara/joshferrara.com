@@ -17,7 +17,7 @@ export const prerender = true;
         <tr><td><strong>Image Hosting</strong></td><td>Cloudflare R2 (zero egress)</td></tr>
         <tr><td><strong>Search</strong></td><td><a href="https://pagefind.app">Pagefind</a> — static, WASM-powered client-side search</td></tr>
         <tr><td><strong>CSS</strong></td><td>Vanilla CSS with custom properties, no framework</td></tr>
-        <tr><td><strong>Fonts</strong></td><td><a href="https://fonts.google.com/specimen/Playfair+Display">Playfair Display</a> for display, <a href="https://fonts.google.com/specimen/Source+Serif+4">Source Serif 4</a> for reading, <a href="https://fonts.google.com/specimen/Source+Sans+3">Source Sans 3</a> for interface</td></tr>
+        <tr><td><strong>Fonts</strong></td><td><a href="https://fonts.google.com/specimen/Source+Serif+4">Source Serif 4</a> for headings and reading, <a href="https://fonts.google.com/specimen/Source+Sans+3">Source Sans 3</a> for interface</td></tr>
       </tbody>
     </table>
 
@@ -26,9 +26,9 @@ export const prerender = true;
       <tbody>
         <tr><td><strong>Music</strong></td><td><a href="https://last.fm/user/joshferrara">Last.fm API</a> — top artists, recent tracks</td></tr>
         <tr><td><strong>Films</strong></td><td><a href="https://letterboxd.com/joshferrara">Letterboxd RSS</a> — diary entries, ratings</td></tr>
-        <tr><td><strong>Tweets</strong></td><td>Twitter archive import (6,800+ tweets, 2007–2017)</td></tr>
-        <tr><td><strong>Books</strong></td><td>Manually curated YAML files</td></tr>
-        <tr><td><strong>Podcasts</strong></td><td>Manually curated YAML files</td></tr>
+        <tr><td><strong>Tweets</strong></td><td>Imported Twitter archive</td></tr>
+        <tr><td><strong>Books</strong></td><td><a href="https://hardcover.app/@josh.ferrara">Hardcover</a>, with local reading lists as a fallback</td></tr>
+        <tr><td><strong>Podcasts</strong></td><td>Personally selected shows and episodes</td></tr>
       </tbody>
     </table>
 
@@ -36,8 +36,7 @@ export const prerender = true;
     <p>
       All authored content lives as MDX or Markdown files in the repository.
       There's no CMS — I edit files directly and push. External data (music,
-      films) is fetched at build time. The site rebuilds daily via a Workers
-      Cron trigger to keep everything fresh.
+      films, and books) is fetched at build time, so these shelves reflect the most recent successful build.
     </p>
 
     <h2>Design</h2>
@@ -60,9 +59,7 @@ export const prerender = true;
     <h2>Migration</h2>
     <p>
       This is v9 of joshferrara.com. The previous version was Jekyll on GitHub
-      Pages. 264 blog posts were migrated (14 to Writing, 250 to Archive),
-      plus mini-apps, the Twitter archive, and all legacy URLs via 301
-      redirects.
+      Pages. Earlier writing, the Twitter archive, mini-apps, and project landing pages are preserved alongside the new collections.
     </p>
 
     <h2>Source</h2>

@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle Points — Score puzzle night live</title>
+<meta name="description" content="Puzzle Points turns a shared jigsaw puzzle into a simple, friendly scorekeeping game. Add 2–8 players, tap your zone whenever you place a piece, and keep every piece count fair.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<meta property="og:title" content="Puzzle Points — Score puzzle night live">
+<meta property="og:description" content="A fast, local-first scorekeeper for collaborative jigsaw puzzle sessions. 2–8 players, live progress, undo, saved games.">
+<meta property="og:image" content="https://joshferrara.com/puzzle-points/assets/icon-512.png">
+<meta property="og:url" content="https://joshferrara.com/puzzle-points/">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --indigo: #5E5CE6;
+    --violet: #9D5CE6;
+    --pink: #FF375F;
+    --teal: #40C8E0;
+    --amber: #FFB340;
+    --green: #30D158;
+    --red: #FF453A;
+    --orange: #FF9F0A;
+    --yellow: #FFD60A;
+    --blue: #0A84FF;
+    --purple: #BF5AF2;
+    --base: #F4F5FB;
+    --ink: #0A0B14;
+    --ink-soft: rgba(10, 11, 20, 0.62);
+    --ink-faint: rgba(10, 11, 20, 0.45);
+    --glass: rgba(255, 255, 255, 0.55);
+    --glass-strong: rgba(255, 255, 255, 0.72);
+    --hairline: rgba(255, 255, 255, 0.75);
+    --edge: rgba(10, 11, 20, 0.07);
+    --shadow: 0 24px 60px -24px rgba(46, 44, 122, 0.25);
+    --radius: 24px;
+    --brand-gradient: linear-gradient(120deg, var(--indigo), var(--violet) 50%, var(--pink));
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    background: var(--base);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: rgba(94, 92, 230, 0.25); }
+
+  /* ---------- Aurora backdrop ---------- */
+  .aurora {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--base);
+    overflow: hidden;
+  }
+  .aurora span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.26;
+    will-change: transform;
+  }
+  .aurora .a1 { width: 60vw; height: 60vw; left: -18vw; top: -22vw; background: var(--indigo); animation: drift1 26s ease-in-out infinite alternate; }
+  .aurora .a2 { width: 48vw; height: 48vw; right: -16vw; top: -6vw;  background: var(--pink);   animation: drift2 31s ease-in-out infinite alternate; }
+  .aurora .a3 { width: 52vw; height: 52vw; left: -14vw; bottom: -20vw; background: var(--teal);  animation: drift3 29s ease-in-out infinite alternate; }
+  .aurora .a4 { width: 42vw; height: 42vw; right: -12vw; bottom: -16vw; background: var(--amber); animation: drift4 24s ease-in-out infinite alternate; }
+
+  @keyframes drift1 { to { transform: translate(9vw, 7vw) scale(1.12); } }
+  @keyframes drift2 { to { transform: translate(-7vw, 9vw) scale(1.08); } }
+  @keyframes drift3 { to { transform: translate(8vw, -7vw) scale(1.1); } }
+  @keyframes drift4 { to { transform: translate(-8vw, -8vw) scale(1.15); } }
+
+  /* ---------- Layout primitives ---------- */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  section { padding: 96px 0; }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    backdrop-filter: blur(22px) saturate(1.5);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow), inset 0 0 0 1px var(--edge);
+    border-radius: var(--radius);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--indigo);
+    margin-bottom: 16px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px; height: 2px;
+    border-radius: 2px;
+    background: var(--brand-gradient);
+  }
+
+  h1, h2, h3 { letter-spacing: -0.03em; }
+
+  h2 {
+    font-size: clamp(30px, 4.5vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+
+  .lede {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  .gradient-text {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 12px 10px 14px;
+    border-radius: 999px;
+    width: min(92vw, 640px);
+    justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible { background: rgba(94, 92, 230, 0.12); color: var(--indigo); }
+  @media (max-width: 560px) { .nav-links a:not(.nav-cta) { display: none; } nav { width: auto; gap: 12px; } }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--brand-gradient);
+    color: #fff;
+    box-shadow: 0 12px 30px -10px rgba(157, 92, 230, 0.55);
+  }
+  .btn-primary:hover, .btn-primary:focus-visible { transform: translateY(-2px); box-shadow: 0 18px 36px -10px rgba(157, 92, 230, 0.65); }
+  .btn-ghost {
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    color: var(--ink);
+    border: 1px solid var(--edge);
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible { transform: translateY(-2px); }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--indigo);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 80px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-copy { display: flex; flex-direction: column; align-items: center; }
+  }
+
+  .soon-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--indigo);
+    background: rgba(94, 92, 230, 0.12);
+    border: 1px solid rgba(94, 92, 230, 0.2);
+    margin-bottom: 24px;
+  }
+  .soon-pill .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: 0.35; transform: scale(0.8); } }
+
+  .hero h1 {
+    font-size: clamp(42px, 6.5vw, 72px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin-bottom: 22px;
+  }
+  .hero .lede { font-size: 19px; margin-bottom: 36px; }
+
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 880px) { .hero-ctas { justify-content: center; } }
+
+  .hero-app-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .hero-app-id img {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px -8px rgba(94, 92, 230, 0.5);
+  }
+  .hero-app-id span {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Phone mock */
+  .phone-stage { position: relative; display: flex; justify-content: center; }
+  .phone {
+    position: relative;
+    width: min(320px, 78vw);
+    border-radius: 52px;
+    padding: 12px;
+    background: linear-gradient(160deg, #23243a, #0a0b14);
+    box-shadow: 0 50px 100px -30px rgba(20, 18, 60, 0.45), inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+  }
+  .phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 41px;
+  }
+  .float-chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 14px 30px -12px rgba(46, 44, 122, 0.35);
+    animation: bob 5s ease-in-out infinite;
+  }
+  .float-chip .swatch { width: 12px; height: 12px; border-radius: 50%; }
+  .chip-1 { top: 16%; left: -8%; animation-delay: 0s; }
+  .chip-2 { top: 48%; right: -12%; animation-delay: 1.4s; }
+  .chip-3 { bottom: 12%; left: -4%; animation-delay: 2.6s; }
+  @media (max-width: 400px) { .chip-1 { left: -2%; } .chip-3 { left: 0; } .chip-2 { right: -2%; } }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: 0.08s; }
+  .reveal.d2 { transition-delay: 0.16s; }
+  .reveal.d3 { transition-delay: 0.24s; }
+
+  /* ---------- Steps ---------- */
+  .steps-head { text-align: center; margin-bottom: 56px; }
+  .steps-head .lede { margin: 0 auto; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 880px) { .steps { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
+  .step {
+    padding: 28px 28px 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .step:hover { transform: translateY(-6px); }
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 18px;
+  }
+  .step:nth-child(1) .step-num { background: var(--indigo); }
+  .step:nth-child(2) .step-num { background: var(--violet); }
+  .step:nth-child(3) .step-num { background: var(--pink); }
+  .step h3 { font-size: 21px; font-weight: 700; margin-bottom: 8px; }
+  .step p { font-size: 15px; color: var(--ink-soft); margin-bottom: 24px; }
+  .step-shot {
+    margin-top: auto;
+    border-radius: 24px 24px 0 0;
+    overflow: hidden;
+    box-shadow: 0 -12px 40px -18px rgba(46, 44, 122, 0.35);
+    line-height: 0;
+  }
+  .step-shot img { width: 100%; border-radius: 24px 24px 0 0; border: 1px solid var(--edge); border-bottom: none; }
+
+  /* ---------- Demo ---------- */
+  .demo-panel {
+    padding: clamp(28px, 5vw, 56px);
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (max-width: 880px) { .demo-panel { grid-template-columns: 1fr; } }
+
+  .demo-board { display: flex; flex-direction: column; gap: 14px; }
+  .demo-progress-card {
+    background: var(--glass-strong);
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .demo-progress-card .demo-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .demo-bar {
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(10, 11, 20, 0.08);
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .demo-bar i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: var(--brand-gradient);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .demo-count { font-size: 13px; color: var(--ink-faint); font-weight: 600; }
+
+  .demo-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .zone {
+    border: 1.5px solid;
+    border-radius: 24px;
+    padding: 26px 16px 22px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    font-family: inherit;
+    transition: transform 0.12s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .zone:active { transform: scale(0.96); }
+  .zone .avatar {
+    width: 44px; height: 44px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .zone .zname { display: block; font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+  .zone .zscore { display: block; font-weight: 800; font-size: 34px; letter-spacing: -0.03em; line-height: 1.1; }
+  .zone .zpct { display: block; font-size: 12px; color: var(--ink-faint); font-weight: 600; }
+  .zone.bump .zscore { animation: bump 0.3s ease; }
+  @keyframes bump { 40% { transform: scale(1.25); } }
+
+  .zone-red   { border-color: var(--red);   background: linear-gradient(170deg, rgba(255, 69, 58, 0.14), rgba(255, 69, 58, 0.04)); }
+  .zone-blue  { border-color: var(--blue);  background: linear-gradient(170deg, rgba(10, 132, 255, 0.14), rgba(10, 132, 255, 0.04)); }
+  .zone-green { border-color: var(--green); background: linear-gradient(170deg, rgba(48, 209, 88, 0.16), rgba(48, 209, 88, 0.04)); }
+  .zone-purple{ border-color: var(--purple);background: linear-gradient(170deg, rgba(191, 90, 242, 0.14), rgba(191, 90, 242, 0.04)); }
+  .zone-red .avatar { background: var(--red); }
+  .zone-blue .avatar { background: var(--blue); }
+  .zone-green .avatar { background: var(--green); }
+  .zone-purple .avatar { background: var(--purple); }
+
+  .demo-actions { display: flex; gap: 10px; justify-content: center; }
+  .demo-actions button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: var(--glass-strong);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .demo-actions button:hover { transform: translateY(-1px); }
+  .demo-done {
+    font-weight: 700;
+    color: var(--indigo);
+    text-align: center;
+    font-size: 15px;
+    min-height: 22px;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 14px;
+    border-radius: 3px;
+    top: -20px;
+    z-index: 5;
+    animation: fall 2.6s ease-in forwards;
+    pointer-events: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(120vh) rotate(720deg); opacity: 0.4; }
+  }
+
+  /* ---------- Features ---------- */
+  .features-head { text-align: center; margin-bottom: 56px; }
+  .features-head .lede { margin: 0 auto; }
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 950px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .feat-grid { grid-template-columns: 1fr; } }
+  .feat {
+    padding: 30px 28px;
+    transition: transform 0.3s ease;
+  }
+  .feat:hover { transform: translateY(-6px); }
+  .feat-icon {
+    width: 48px; height: 48px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+    font-size: 22px;
+    color: #fff;
+  }
+  .feat h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .feat p { font-size: 15px; color: var(--ink-soft); }
+
+  /* ---------- Table section ---------- */
+  .table-panel {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+    padding: clamp(28px, 5vw, 56px);
+    overflow: hidden;
+  }
+  @media (max-width: 880px) { .table-panel { grid-template-columns: 1fr; } }
+  .table-panel .shot {
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -24px rgba(46, 44, 122, 0.4);
+    line-height: 0;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .table-panel .shot img { width: 100%; border-radius: 28px; border: 1px solid var(--edge); }
+  .aud-list { list-style: none; margin-top: 24px; display: grid; gap: 12px; }
+  .aud-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .aud-list .tick {
+    width: 26px; height: 26px;
+    flex: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: #fff;
+  }
+
+  /* ---------- Final CTA ---------- */
+  .cta-final { text-align: center; }
+  .cta-final .app-icon-lg {
+    width: 108px; height: 108px;
+    border-radius: 26px;
+    box-shadow: 0 24px 50px -16px rgba(157, 92, 230, 0.6);
+    margin-bottom: 28px;
+    animation: bob 6s ease-in-out infinite;
+  }
+  .cta-final h2 { margin-bottom: 12px; }
+  .cta-final .lede { margin: 0 auto 36px; }
+  .store-badges { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .store-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 22px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #fff;
+    text-align: left;
+    text-decoration: none;
+  }
+  .store-badge svg { width: 26px; height: 26px; flex: none; }
+  .store-badge .sb-small { display: block; font-size: 11px; font-weight: 500; opacity: 0.75; letter-spacing: 0.02em; }
+  .store-badge .sb-big { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 72px 0 48px;
+  }
+  .foot-panel {
+    padding: clamp(28px, 4vw, 44px);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 36px;
+  }
+  @media (max-width: 760px) { .foot-panel { grid-template-columns: 1fr; } }
+  .foot-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 12px; }
+  .foot-brand img { width: 30px; height: 30px; border-radius: 9px; }
+  .foot-panel h4 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 10px; }
+  .foot-panel p { font-size: 14px; color: var(--ink-soft); }
+  .foot-panel a { color: var(--indigo); font-weight: 600; text-decoration: none; }
+  .foot-panel a:hover { text-decoration: underline; }
+  .foot-copy { text-align: center; font-size: 13px; color: var(--ink-faint); margin-top: 28px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true">
+  <span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span>
+</div>
+
+<nav class="glass" aria-label="Main">
+  <a class="nav-brand" href="#top">
+    <img src="assets/icon-512.png" alt="" width="28" height="28">
+    Puzzle Points
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#try">Try it</a>
+    <a href="#features">Features</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-app-id reveal">
+        <img src="assets/icon-512.png" alt="Puzzle Points app icon" width="56" height="56">
+        <span>Puzzle Points</span>
+      </div>
+      <div class="soon-pill reveal d1"><span class="dot"></span> Coming soon to iPhone, iPad &amp; Android</div>
+      <h1 class="reveal d1">Score puzzle<br>night <span class="gradient-text">live.</span></h1>
+      <p class="lede reveal d2">Puzzle Points turns a shared jigsaw puzzle into a simple, friendly scorekeeping game. Add 2–8 players, give everyone a color, and tap your zone whenever you place a piece.</p>
+      <div class="hero-ctas reveal d3">
+        <a class="btn btn-primary" href="#try">Try the tap board</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="phone-stage reveal d2">
+      <div class="phone">
+        <img src="assets/01-gameplay-tap-zones.png" alt="Puzzle Points live gameplay screen with four color-coded player tap zones and total puzzle progress" width="1100" height="2390">
+      </div>
+      <div class="float-chip chip-1"><span class="swatch" style="background:var(--red)"></span> Avery +1</div>
+      <div class="float-chip chip-2"><span class="swatch" style="background:var(--green)"></span> Maya +1</div>
+      <div class="float-chip chip-3">🧩 602 / 1000 pieces</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="how">
+    <div class="wrap">
+      <div class="steps-head reveal">
+        <div class="eyebrow" style="justify-content:center">How it works</div>
+        <h2>Set up in seconds.<br>Score for hours.</h2>
+        <p class="lede">No accounts, no rules to learn. Three quick steps and the whole table is playing.</p>
+      </div>
+      <div class="steps">
+        <article class="step glass reveal">
+          <div class="step-num">1</div>
+          <h3>Add your players</h3>
+          <p>Two to eight puzzlers, each with a name and their own vivid color.</p>
+          <div class="step-shot"><img src="assets/03-player-setup.png" alt="Player setup screen with a four-person roster and color choices" loading="lazy"></div>
+        </article>
+        <article class="step glass reveal d1">
+          <div class="step-num">2</div>
+          <h3>Size the puzzle</h3>
+          <p>Name the puzzle and enter the piece count — quick picks from 100 to 2,000 pieces.</p>
+          <div class="step-shot"><img src="assets/04-puzzle-setup.png" alt="Puzzle setup screen with puzzle name, piece count, and quick size options" loading="lazy"></div>
+        </article>
+        <article class="step glass reveal d2">
+          <div class="step-num">3</div>
+          <h3>Tap to score</h3>
+          <p>Place a piece, tap your zone. Big targets, live scores, and total progress for everyone.</p>
+          <div class="step-shot"><img src="assets/01-gameplay-tap-zones.png" alt="Live gameplay screen with color-coded tap zones and progress bar" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="wrap">
+      <div class="demo-panel glass reveal" id="demoPanel">
+        <div>
+          <div class="eyebrow">Try it right here</div>
+          <h2>Every piece<br><span class="gradient-text">counts.</span></h2>
+          <p class="lede">This is the whole game: place a piece on the table, tap your zone on the board. Give it a spin — finish the mini puzzle and see what happens.</p>
+        </div>
+        <div class="demo-board">
+          <div class="demo-progress-card">
+            <div class="demo-title">Weekend Skyline</div>
+            <div class="demo-bar"><i id="demoFill"></i></div>
+            <div class="demo-count" id="demoCount" aria-live="polite">0 / 24 pieces</div>
+          </div>
+          <div class="demo-zones">
+            <button class="zone zone-red" data-player="0">
+              <span class="avatar">A</span>
+              <span class="zname">Avery</span>
+              <span class="zscore" data-score>0</span>
+              <span class="zpct" data-pct>0 pieces</span>
+            </button>
+            <button class="zone zone-green" data-player="1">
+              <span class="avatar">M</span>
+              <span class="zname">Maya</span>
+              <span class="zscore" data-score>0</span>
+              <span class="zpct" data-pct>0 pieces</span>
+            </button>
+            <button class="zone zone-blue" data-player="2">
+              <span class="avatar">L</span>
+              <span class="zname">Leo</span>
+              <span class="zscore" data-score>0</span>
+              <span class="zpct" data-pct>0 pieces</span>
+            </button>
+            <button class="zone zone-purple" data-player="3">
+              <span class="avatar">N</span>
+              <span class="zname">Nora</span>
+              <span class="zscore" data-score>0</span>
+              <span class="zpct" data-pct>0 pieces</span>
+            </button>
+          </div>
+          <div class="demo-actions">
+            <button id="demoUndo" type="button">↩︎ Undo</button>
+            <button id="demoReset" type="button">Reset</button>
+          </div>
+          <div class="demo-done" id="demoDone"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="features-head reveal">
+        <div class="eyebrow" style="justify-content:center">Features</div>
+        <h2>Built for the puzzle table.</h2>
+        <p class="lede">Everything you need to keep piece counts fair — and nothing that slows the table down.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat glass reveal">
+          <div class="feat-icon" style="background:var(--indigo)">👥</div>
+          <h3>2–8 players</h3>
+          <p>Everyone at the table gets a name, a color, and their own big tap zone.</p>
+        </article>
+        <article class="feat glass reveal d1">
+          <div class="feat-icon" style="background:var(--pink)">📊</div>
+          <h3>Live progress</h3>
+          <p>Per-player scores, total pieces placed, and completion percentage — always on screen.</p>
+        </article>
+        <article class="feat glass reveal d2">
+          <div class="feat-icon" style="background:var(--teal)">↩️</div>
+          <h3>One-tap undo</h3>
+          <p>Accidental tap? Undo removes the last recorded piece instantly, no arguments.</p>
+        </article>
+        <article class="feat glass reveal">
+          <div class="feat-icon" style="background:var(--amber)">💾</div>
+          <h3>Saved games</h3>
+          <p>Pause a long puzzle night and pick it back up later — roster, scores, and progress intact.</p>
+        </article>
+        <article class="feat glass reveal d1">
+          <div class="feat-icon" style="background:var(--green)">✨</div>
+          <h3>Haptics &amp; color assist</h3>
+          <p>Satisfying feedback on every tap, plus a high-contrast mode that keeps text WCAG-friendly.</p>
+        </article>
+        <article class="feat glass reveal d2">
+          <div class="feat-icon" style="background:var(--violet)">🔒</div>
+          <h3>Local-first privacy</h3>
+          <p>Game data stays on your device. No account, no ads, no tracking — ever.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="table">
+    <div class="wrap">
+      <div class="table-panel glass reveal">
+        <div>
+          <div class="eyebrow">Made for real tables</div>
+          <h2>From family night to the classroom.</h2>
+          <p class="lede">Puzzle Points keeps the scoring simple so everyone can stay focused on the puzzle — wherever people build together.</p>
+          <ul class="aud-list">
+            <li><span class="tick" style="background:var(--indigo)">✓</span> Family puzzle nights</li>
+            <li><span class="tick" style="background:var(--violet)">✓</span> Friend groups &amp; casual competitions</li>
+            <li><span class="tick" style="background:var(--pink)">✓</span> Classrooms and clubs</li>
+            <li><span class="tick" style="background:var(--teal)">✓</span> Marathon puzzles — save and resume anytime</li>
+          </ul>
+        </div>
+        <div class="shot">
+          <img src="assets/02-saved-games.png" alt="Home screen showing saved jigsaw puzzles in progress with completion rings" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final" id="get">
+    <div class="wrap reveal">
+      <img class="app-icon-lg" src="assets/icon-512.png" alt="" width="108" height="108">
+      <h2>Bring it to your next<br><span class="gradient-text">puzzle night.</span></h2>
+      <p class="lede">Puzzle Points is getting its finishing pieces. It's coming soon to the App Store and Google Play.</p>
+      <div class="store-badges">
+        <span class="store-badge" aria-label="Coming soon on the App Store">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.28 2.47-4.35-1.35-1.97-3.44-2.24-4.18-2.27-1.76-.18-3.46 1.05-4.36 1.05-.92 0-2.3-1.03-3.79-1-1.93.03-3.73 1.13-4.73 2.87-2.04 3.54-.52 8.75 1.44 11.62.97 1.4 2.11 2.97 3.61 2.91 1.46-.06 2.01-.93 3.77-.93 1.75 0 2.26.93 3.79.9 1.57-.03 2.56-1.42 3.5-2.83 1.11-1.61 1.56-3.19 1.58-3.27-.03-.01-3.03-1.16-3.1-4.7zM14.19 4.06c.8-.98 1.35-2.33 1.2-3.68-1.16.05-2.57.77-3.4 1.75-.75.86-1.4 2.25-1.22 3.57 1.29.1 2.61-.66 3.42-1.64z"/></svg>
+          <span><span class="sb-small">Coming soon on the</span><span class="sb-big">App Store</span></span>
+        </span>
+        <span class="store-badge" aria-label="Coming soon on Google Play">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.36.38-.57.96-.57 1.71v17c0 .75.21 1.33.58 1.7l.09.08L13.2 12.8v-.21L3.7 1.7l-.1.1zm12.78 14.18-3.18-3.18v-.21l3.18-3.18.07.04 3.77 2.14c1.08.61 1.08 1.61 0 2.22l-3.77 2.13-.07.04zm-.07-6.64L13.09 12l3.22 3.22 3.84-2.18c1.08-.61 1.08-1.61 0-2.22l-3.84-2.18v.7zM4.05 1.26l9.63 9.63 3.25-3.25L5.5.86c-.51-.29-1.05-.32-1.45-.1v.5zm0 21.98v.5c.4.22.94.19 1.45-.1l11.43-6.5-3.25-3.25-9.63 9.35z"/></svg>
+          <span><span class="sb-small">Coming soon on</span><span class="sb-big">Google Play</span></span>
+        </span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-panel glass">
+      <div>
+        <div class="foot-brand">
+          <img src="assets/icon-512.png" alt="" width="30" height="30">
+          Puzzle Points
+        </div>
+        <p>A fast, local-first scorekeeper for collaborative jigsaw puzzle sessions. Designed for puzzle tables, family nights, classrooms, and clubs.</p>
+      </div>
+      <div id="privacy">
+        <h4>Privacy</h4>
+        <p>Game data stays on your device. Puzzle Points has no accounts, ads, or cross-app tracking. <a href="privacy/">Read the Privacy Policy</a>.</p>
+      </div>
+      <div id="support">
+        <h4>Support</h4>
+        <p>Questions, feedback, or a bug to report?<br><a href="support/">Visit Puzzle Points Support</a></p>
+      </div>
+    </div>
+    <p class="foot-copy">© 2026 Hivemind Labs, Inc. · Puzzle Points</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveals
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Tap-zone demo
+  const TOTAL = 24;
+  const history = [];
+  const zones = [...document.querySelectorAll('.zone')];
+  const fill = document.getElementById('demoFill');
+  const count = document.getElementById('demoCount');
+  const done = document.getElementById('demoDone');
+  const panel = document.getElementById('demoPanel');
+  const scores = [0, 0, 0, 0];
+  let celebrated = false;
+
+  function placed() { return scores.reduce((a, b) => a + b, 0); }
+
+  function render() {
+    const total = placed();
+    zones.forEach((z, i) => {
+      z.querySelector('[data-score]').textContent = scores[i];
+      z.querySelector('[data-pct]').textContent = scores[i] === 1 ? '1 piece' : scores[i] + ' pieces';
+    });
+    fill.style.width = (total / TOTAL * 100) + '%';
+    count.textContent = total + ' / ' + TOTAL + ' pieces';
+    if (total >= TOTAL && !celebrated) {
+      celebrated = true;
+      done.textContent = '🎉 Puzzle complete! Nice teamwork.';
+      confetti();
+    } else if (total < TOTAL) {
+      celebrated = false;
+      done.textContent = '';
+    }
+  }
+
+  zones.forEach((z) => {
+    z.addEventListener('click', () => {
+      if (placed() >= TOTAL) return;
+      const i = +z.dataset.player;
+      scores[i]++;
+      history.push(i);
+      z.classList.remove('bump');
+      void z.offsetWidth;
+      z.classList.add('bump');
+      if (navigator.vibrate) navigator.vibrate(10);
+      render();
+    });
+  });
+
+  document.getElementById('demoUndo').addEventListener('click', () => {
+    const last = history.pop();
+    if (last !== undefined && scores[last] > 0) { scores[last]--; render(); }
+  });
+
+  document.getElementById('demoReset').addEventListener('click', () => {
+    scores.fill(0);
+    history.length = 0;
+    render();
+  });
+
+  const CONFETTI_COLORS = ['#5E5CE6', '#9D5CE6', '#FF375F', '#40C8E0', '#FFB340', '#30D158', '#FFD60A', '#0A84FF'];
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 0; i < 90; i++) {
+      const p = document.createElement('span');
+      p.className = 'confetti-piece';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+      p.style.animationDelay = Math.random() * 0.6 + 's';
+      p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+      panel.appendChild(p);
+      setTimeout(() => p.remove(), 3400);
+    }
+  }
+</script>
+</body>
+</html>

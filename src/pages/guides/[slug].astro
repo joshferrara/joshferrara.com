@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { isDiscoverable } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prose from '../../components/Prose.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
@@ -17,14 +18,14 @@ export async function getStaticPaths() {
 const { guide } = Astro.props;
 const { Content } = await render(guide);
 
-const formattedDate = guide.data.date.toLocaleDateString('en-US', {
+const formattedDate = guide.data.date.toLocaleDateString('en-US', { timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
 ---
 
-<BaseLayout title={guide.data.title} description={guide.data.description}>
+<BaseLayout noindex={!isDiscoverable(guide)} title={guide.data.title} description={guide.data.description} type="article" date={guide.data.date}>
   <article>
     <header class="guide-header">
       <time datetime={guide.data.date.toISOString()}>{formattedDate}</time>

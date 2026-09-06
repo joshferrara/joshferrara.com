@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { snowPhoto, photoUrl } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export const prerender = true;
@@ -17,8 +18,9 @@ const cleanTitle = (title: string) =>
   <h1>Annual Recaps</h1>
   <p class="page-description">A year-by-year look back at the things I loved.</p>
 
+  <a class="latest-recap" href="/recaps/2025/"><img src={photoUrl(snowPhoto,1200)} width="1200" height="750" alt="Our Baton Rouge backyard covered in snow"/><div><span class="eyebrow">The latest chapter · 2025</span><h2>A year of things worth remembering.</h2><span class="text-link">Step inside the year →</span></div></a>
   <ol class="recaps-list" role="list">
-    {recaps.map((recap) => (
+    {recaps.filter(r => r.data.year !== 2025).map((recap) => (
       <li>
         <a href={`/recaps/${recap.data.year}/`} class="recap-row">
           <span class="recap-row__year">{recap.data.year}</span>
@@ -34,6 +36,10 @@ const cleanTitle = (title: string) =>
 </BaseLayout>
 
 <style>
+  .latest-recap { display:block; text-decoration:none; margin:32px 0; color:var(--color-text-heading); }
+  .latest-recap img { display:block; width:100%; height:auto; aspect-ratio:1.8; object-fit:cover; border-radius:8px; }
+  .latest-recap div { padding:24px 0; }
+  .latest-recap h2 { margin:10px 0 16px; font-size:32px; }
   h1 { margin-bottom: var(--space-2); }
   .page-description { color: var(--color-text-muted); margin-bottom: var(--space-8); }
 

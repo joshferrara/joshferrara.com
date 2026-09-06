@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrustCheck — Is this real or a scam?</title>
+<meta name="description" content="Paste a suspicious text, email, post, or screenshot and get a plain-language risk check before you tap. TrustCheck gives you a clear trust score, a verdict in plain English, and what to do next.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="TrustCheck — Is this real or a scam?">
+<meta property="og:description" content="Scam checks in plain English. Get a clear trust score, a plain-language verdict, and a practical next step before you tap.">
+<meta property="og:image" content="https://joshferrara.com/Trust-Check/assets/og-image.png">
+<meta property="og:url" content="https://joshferrara.com/Trust-Check/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8FA">
+<link rel="stylesheet" href="assets/header.css">
+<style>
+  /* ------------------------------------------------------------------
+     TrustCheck marketing page — tokens mirrored from app/src/theme
+     ------------------------------------------------------------------ */
+  :root {
+    --bg: #F6F8FA;
+    --surface: #FFFFFF;
+    --surface-alt: #EEF3F6;
+    --surface-strong: #E2EAEE;
+    --text: #172026;
+    --text-secondary: #556069;
+    --text-muted: #66727C;
+    --primary: #126A6A;
+    --primary-pressed: #0E5556;
+    --primary-soft: #DCEEEE;
+    --accent: #5C5FC7;
+    --danger: #C2413D;
+    --danger-soft: #FCE9E7;
+    --warning: #B76515;
+    --warning-soft: #FFF2DE;
+    --success: #1F7A56;
+    --success-soft: #E2F3EA;
+    --border: #D7E0E6;
+    --hairline: rgba(120, 135, 144, 0.32);
+    --glass: rgba(255, 255, 255, 0.72);
+    --r-md: 18px;
+    --r-lg: 22px;
+    --r-xl: 28px;
+    --shadow-card: 0 8px 18px rgba(11, 31, 38, 0.08);
+    --shadow-float: 0 10px 20px rgba(0, 0, 0, 0.12);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+            "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Ambient wash — soft teal light behind everything, like the app's
+     background glow behind floating glass chrome. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(900px 600px at 85% -5%, rgba(18, 106, 106, 0.10), transparent 65%),
+      radial-gradient(700px 500px at -10% 30%, rgba(92, 95, 199, 0.06), transparent 60%),
+      radial-gradient(800px 700px at 50% 110%, rgba(18, 106, 106, 0.07), transparent 60%),
+      var(--bg);
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  ::selection { background: var(--primary-soft); color: var(--primary-pressed); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(18, 106, 106, 0.28); }
+  .btn-primary:hover { background: var(--primary-pressed); }
+  .btn-quiet { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-quiet:hover { background: var(--surface-alt); }
+  /* ---------------- Hero ---------------- */
+  .hero {
+    padding: 148px 0 40px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+    min-height: 92vh;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-soft);
+    color: var(--primary-pressed);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 22px;
+  }
+  h1 .scam { color: var(--danger); position: relative; white-space: nowrap; }
+  h1 .scam svg {
+    position: absolute;
+    left: 0;
+    bottom: -0.18em;
+    width: 100%;
+    height: 0.28em;
+    overflow: visible;
+  }
+  h1 .scam path {
+    fill: none;
+    stroke: var(--danger);
+    stroke-width: 7;
+    stroke-linecap: round;
+    opacity: 0.55;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 0.9s ease-out 0.9s forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .hero p.lede {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 30em;
+    margin-bottom: 32px;
+  }
+
+  .hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+  .appstore-badge { display: inline-block; transition: transform 0.18s ease, opacity 0.18s ease; }
+  .appstore-badge:hover { transform: scale(1.03); }
+  .appstore-badge:active { transform: scale(0.97); }
+
+  .hero-note {
+    display: block;
+    margin-top: 24px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .hero-note .lock-emoji { margin-right: 4px; }
+
+  /* Stagger the hero in on load */
+  .hero-copy > * { opacity: 0; transform: translateY(16px); animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.28s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-copy > *:nth-child(5) { animation-delay: 0.5s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  /* Phone + floating verdict chips */
+  .hero-visual { position: relative; display: flex; justify-content: center; }
+
+  .phone {
+    width: min(320px, 78vw);
+    aspect-ratio: 1320 / 2868;
+    background: #14181a;
+    border-radius: 52px;
+    padding: 11px;
+    box-shadow:
+      0 30px 60px rgba(11, 31, 38, 0.22),
+      0 6px 18px rgba(11, 31, 38, 0.12),
+      inset 0 0 0 2px #2c3235;
+    opacity: 0;
+    transform: translateY(28px);
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+  }
+  .phone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 42px;
+    display: block;
+  }
+
+  .chip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: var(--shadow-float);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    animation: chipIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes chipIn { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  .chip .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+  .chip small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+
+  .chip-scam { top: 26%; left: -14%; animation-delay: 1.1s; }
+  .chip-scam .dot { background: var(--danger-soft); color: var(--danger); }
+  .chip-scam b { color: var(--danger); font-size: 15px; }
+
+  .chip-legit { bottom: 20%; right: -10%; animation-delay: 1.45s; }
+  .chip-legit .dot { background: var(--success-soft); color: var(--success); }
+  .chip-legit b { color: var(--success); font-size: 15px; }
+
+  .chip-lock { bottom: 4%; left: -4%; animation-delay: 1.8s; font-weight: 500; color: var(--text-secondary); }
+  .chip-lock svg { color: var(--primary); flex: none; }
+
+  .hero-glow {
+    position: absolute;
+    inset: -10% 0;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(18, 106, 106, 0.16), transparent);
+    filter: blur(20px);
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 120px; min-height: 0; text-align: center; }
+    .hero p.lede { margin-left: auto; margin-right: auto; }
+    .hero-ctas { justify-content: center; }
+    .hero-visual { margin-top: 24px; }
+    .chip-scam { left: 0; }
+    .chip-legit { right: 0; }
+    .chip-lock { display: none; }
+  }
+
+  /* ---------------- Marquee — what you can check ---------------- */
+  .marquee-section { padding: 56px 0 24px; }
+  .marquee-label {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 22px;
+  }
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    animation: scroll 34s linear infinite;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  .check-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    box-shadow: var(--shadow-card);
+    flex: none;
+  }
+  .check-chip .ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+  }
+
+  /* ---------------- Sections ---------------- */
+  section { padding: 72px 0; scroll-margin-top: 96px; }
+  #plus { scroll-margin-top: 96px; }
+  .section-head { max-width: 620px; margin: 0 auto 56px; text-align: center; }
+  .section-head h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    margin-bottom: 16px;
+  }
+  .section-head p { color: var(--text-secondary); font-size: 18px; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------------- How it works ---------------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 32px 28px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .step:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(11, 31, 38, 0.10); }
+  .step .num {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-pressed);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .step h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .step p { color: var(--text-secondary); font-size: 16px; }
+  .step:nth-child(2) { transition-delay: 0.1s; }
+  .step:nth-child(3) { transition-delay: 0.2s; }
+
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ---------------- Trust meter demo strip ---------------- */
+  .meter-card {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-card);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px 36px;
+    align-items: center;
+  }
+  .meter-score { display: flex; align-items: baseline; gap: 4px; }
+  .meter-score b { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; color: var(--danger); font-variant-numeric: tabular-nums; line-height: 1; }
+  .meter-score span { font-size: 22px; font-weight: 600; color: var(--text-muted); }
+  .meter-label { font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); grid-column: 1; }
+  .meter-body { grid-row: 1 / span 2; grid-column: 2; }
+  .meter-verdict { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+  .meter-verdict em { font-style: normal; color: var(--danger); }
+  .meter-track {
+    position: relative;
+    height: 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--danger) 0 33%, var(--warning) 33% 66%, var(--success) 66% 100%);
+  }
+  .meter-thumb {
+    position: absolute;
+    top: 50%;
+    left: 12%;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 3px solid var(--danger);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 3px 8px rgba(11, 31, 38, 0.2);
+    transition: left 1.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s;
+  }
+  .meter-scale { display: flex; justify-content: space-between; margin-top: 10px; font-size: 14px; color: var(--text-muted); font-weight: 500; }
+
+  @media (max-width: 720px) {
+    .meter-card { grid-template-columns: 1fr; text-align: center; }
+    .meter-body { grid-row: auto; grid-column: 1; }
+    .meter-score { justify-content: center; }
+  }
+
+  /* ---------------- Feature rows ---------------- */
+  .feature-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    padding: 48px 0;
+  }
+  .feature-row .phone {
+    width: min(280px, 70vw);
+    animation: none;
+    opacity: 1;
+    transform: none;
+    margin: 0 auto;
+  }
+  .feature-row.flip .feature-visual { order: -1; }
+
+  .feature-copy .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .tag-danger { background: var(--danger-soft); color: var(--danger); }
+  .tag-success { background: var(--success-soft); color: var(--success); }
+  .tag-primary { background: var(--primary-soft); color: var(--primary-pressed); }
+
+  .feature-copy h3 {
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .feature-copy > p { color: var(--text-secondary); font-size: 17.5px; margin-bottom: 24px; }
+
+  .feature-list { list-style: none; display: grid; gap: 14px; }
+  .feature-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; color: var(--text); }
+  .feature-list li svg { flex: none; margin-top: 3px; color: var(--primary); }
+  .feature-list li b { font-weight: 650; }
+  .feature-list li span { color: var(--text-secondary); }
+
+  .feature-visual { position: relative; }
+  .feature-visual::before {
+    content: "";
+    position: absolute;
+    inset: 8% -6%;
+    border-radius: var(--r-xl);
+    background: linear-gradient(160deg, var(--primary-soft), rgba(220, 238, 238, 0.25));
+    z-index: -1;
+  }
+  .fv-success.feature-visual::before { background: linear-gradient(200deg, var(--success-soft), rgba(226, 243, 234, 0.2)); }
+  .fv-danger.feature-visual::before { background: linear-gradient(160deg, var(--danger-soft), rgba(252, 233, 231, 0.2)); }
+  .fv-plus.feature-visual::before { background: linear-gradient(160deg, var(--primary-soft), rgba(92, 95, 199, 0.08)); }
+
+  @media (max-width: 880px) {
+    .feature-row { grid-template-columns: 1fr; gap: 36px; padding: 32px 0; }
+    .feature-row.flip .feature-visual { order: 0; }
+  }
+
+  /* ---------------- Privacy band (teal, wave top like the icon) ------- */
+  .band-wave { display: block; width: 100%; height: auto; margin-bottom: -1px; }
+  .band {
+    background: var(--primary);
+    color: #fff;
+    padding: 48px 0 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .band::after {
+    content: "";
+    position: absolute;
+    bottom: -40px;
+    left: -10%;
+    width: 120%;
+    height: 180px;
+    background: var(--primary-pressed);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    transform: rotate(-2deg);
+    opacity: 0.55;
+  }
+  .band .wrap { position: relative; z-index: 1; }
+  .band-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .band h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 18px; }
+  .band p.sub { color: rgba(255, 255, 255, 0.82); font-size: 18px; max-width: 26em; }
+
+  .privacy-cards { display: grid; gap: 16px; }
+  .privacy-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--r-lg);
+    padding: 20px 22px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .privacy-card .ic {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    display: grid;
+    place-items: center;
+    color: #fff;
+  }
+  .privacy-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .privacy-card p { font-size: 15px; color: rgba(255, 255, 255, 0.78); }
+  .privacy-policy {
+    grid-column: 1 / -1;
+    margin-top: 34px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--r-xl);
+    padding: 28px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .privacy-policy-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: baseline;
+    margin-bottom: 22px;
+  }
+  .privacy-policy h3 { font-size: 24px; font-weight: 800; }
+  .privacy-updated { color: rgba(255, 255, 255, 0.72); font-size: 14px; }
+  .privacy-policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .privacy-policy h4 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .privacy-policy p,
+  .privacy-policy li { color: rgba(255, 255, 255, 0.78); font-size: 14px; line-height: 1.55; }
+  .privacy-policy ul { padding-left: 18px; display: grid; gap: 5px; }
+  .privacy-policy a { color: #fff; text-underline-offset: 3px; }
+  .privacy-policy .btn-quiet { color: var(--text); margin-top: 16px; }
+
+  @media (max-width: 880px) {
+    .band-grid { grid-template-columns: 1fr; gap: 36px; }
+    .privacy-policy-grid { grid-template-columns: 1fr; }
+    .privacy-policy-head { display: block; }
+    .privacy-updated { margin-top: 6px; }
+  }
+
+  /* ---------------- Final CTA ---------------- */
+  .cta { padding: 96px 0 88px; }
+  .cta-card {
+    text-align: center;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 36px;
+    box-shadow: 0 24px 48px rgba(11, 31, 38, 0.10);
+    padding: 72px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-card::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20% auto;
+    height: 320px;
+    background: radial-gradient(closest-side, rgba(18, 106, 106, 0.12), transparent);
+  }
+  .cta-card img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 12px 28px rgba(11, 31, 38, 0.18); margin-bottom: 26px; position: relative; }
+  .cta-card h2 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; letter-spacing: -0.022em; line-height: 1.1; margin-bottom: 14px; }
+  .cta-card p { color: var(--text-secondary); font-size: 18px; max-width: 30em; margin: 0 auto 34px; }
+  .cta-card .hero-ctas { justify-content: center; }
+
+  /* ---------------- Footer ---------------- */
+  footer { padding: 0 0 48px; color: var(--text-muted); font-size: 14px; }
+  .foot-inner { border-top: 1px solid var(--border); padding-top: 32px; display: grid; gap: 20px; }
+  .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .foot-brand { display: flex; align-items: center; gap: 9px; color: var(--text-secondary); font-weight: 600; font-size: 15px; }
+  .foot-brand img { width: 24px; height: 24px; border-radius: 6px; }
+  .foot-links { display: flex; gap: 12px 20px; flex-wrap: wrap; }
+  .foot-links a { color: var(--text-secondary); text-decoration: none; }
+  .foot-links a:hover { color: var(--primary); }
+  .disclaimer { max-width: 62em; line-height: 1.55; }
+
+  /* ---------------- Reduced motion ---------------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+    .marquee-track { animation: none; }
+    .hero-copy > *, .phone, .chip { opacity: 1; transform: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary navigation">
+  <a class="site-brand" href="#top" aria-label="TrustCheck home">
+    <img src="assets/apple-touch-icon.png" alt="" width="34" height="34">
+    <span>TrustCheck</span>
+  </a>
+  <div class="site-nav-links">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#plus">Plus</a>
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy</a>
+    <a href="terms/">Terms</a>
+  </div>
+  <a class="site-nav-cta" href="https://apps.apple.com/app/id6787362037">Get the app</a>
+</nav>
+
+<!-- ================= Hero ================= -->
+<header class="wrap hero" id="top">
+  <div class="hero-copy">
+    <span class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l7 2.6v6.2c0 5-2.9 9.4-7 11.2-4.1-1.8-7-6.2-7-11.2V4.6L12 2z"/></svg>
+      Scam checks in plain English
+    </span>
+    <h1>Is this real or a&nbsp;<span class="scam">scam?<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 50 8, 90 22, 138 12 S 190 10, 196 14"/></svg></span></h1>
+    <p class="lede">Paste a suspicious text, email, post, or screenshot and get a plain-language risk check before you tap. A clear trust score, a verdict you can read, and exactly what to do next.</p>
+    <div class="hero-ctas">
+      <a class="appstore-badge" href="https://apps.apple.com/app/id6787362037" aria-label="Download on the App Store">
+        <svg width="180" height="60" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg" role="img">
+          <rect width="180" height="60" rx="13" fill="#101312"/>
+          <rect x="0.75" y="0.75" width="178.5" height="58.5" rx="12.25" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+          <path fill="#fff" d="M37.4 30.6c0-4.1 3.4-6.1 3.5-6.2-1.9-2.8-4.9-3.2-6-3.2-2.5-.3-4.9 1.5-6.2 1.5-1.3 0-3.3-1.5-5.4-1.4-2.8 0-5.3 1.6-6.7 4.1-2.9 5-.7 12.4 2 16.4 1.4 2 3 4.2 5.1 4.1 2.1-.1 2.8-1.3 5.3-1.3s3.2 1.3 5.4 1.3c2.2 0 3.6-2 4.9-4 1.6-2.3 2.2-4.5 2.2-4.6 0 0-4.1-1.6-4.1-6.7zM33.3 18.5c1.1-1.4 1.9-3.3 1.7-5.2-1.6.1-3.6 1.1-4.8 2.5-1 1.2-2 3.2-1.7 5 1.8.1 3.6-.9 4.8-2.3z"/>
+          <text x="52" y="24" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#fff" opacity="0.85">Download on the</text>
+          <text x="52" y="44" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="600" fill="#fff">App Store</text>
+        </svg>
+      </a>
+      <a class="btn btn-quiet" href="#how">See how it works</a>
+    </div>
+    <div class="hero-note">
+      <span class="lock-emoji" aria-hidden="true">🔒</span>Nothing is sent until you tap Check. Checks use TrustCheck's server and AI providers.
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="phone">
+      <img src="assets/01-scan-text.png" alt="TrustCheck scan screen asking 'Is this real or a scam?' with a pasted suspicious bank text message" loading="eager">
+    </div>
+    <div class="chip chip-scam" aria-hidden="true">
+      <span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l7 2.6v6.2c0 5-2.9 9.4-7 11.2-4.1-1.8-7-6.2-7-11.2V4.6L12 2zm-1 5.5v6h2v-6h-2zm0 8v2h2v-2h-2z"/></svg></span>
+      <span><small>Trust score 12/100</small><b>Likely a scam</b></span>
+    </div>
+    <div class="chip chip-legit" aria-hidden="true">
+      <span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+      <span><small>Trust score 94/100</small><b>Looks legitimate</b></span>
+    </div>
+    <div class="chip chip-lock" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      Checked only when you say so
+    </div>
+  </div>
+</header>
+
+<!-- ================= Marquee ================= -->
+<div class="marquee-section">
+  <p class="marquee-label">A second opinion for anything suspicious</p>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- chips duplicated by JS for seamless loop -->
+    </div>
+  </div>
+</div>
+
+<!-- ================= How it works ================= -->
+<section id="how" class="wrap">
+  <div class="section-head reveal">
+    <h2>Three taps to peace of mind</h2>
+    <p>No jargon, no settings to learn. TrustCheck is built for everyday people who just want a straight answer before they respond, pay, share, or click.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="num">1</div>
+      <h3>Add the suspicious thing</h3>
+      <p>Paste a message, add a screenshot, or share it straight into TrustCheck from Messages, Mail, or your browser.</p>
+    </div>
+    <div class="step reveal">
+      <div class="num">2</div>
+      <h3>Tap “Check for scams”</h3>
+      <p>TrustCheck analyzes the content for the telltale tricks scammers use — urgency, look-alike links, impersonation, and more.</p>
+    </div>
+    <div class="step reveal">
+      <div class="num">3</div>
+      <h3>Get a plain-English answer</h3>
+      <p>A trust score from 0 to 100, a clear verdict, and a practical next step — like “Do not tap the link. Call your bank using the number on your card.”</p>
+    </div>
+  </div>
+
+  <div class="meter-card reveal" id="meterCard">
+    <div class="meter-score"><b id="meterNum">50</b><span>/100</span></div>
+    <p class="meter-label">Trust score</p>
+    <div class="meter-body">
+      <p class="meter-verdict" id="meterVerdict">Be careful — <em>likely a scam risk</em></p>
+      <div class="meter-track"><div class="meter-thumb" id="meterThumb"></div></div>
+      <div class="meter-scale"><span>Risk</span><span>Unclear</span><span>Trust</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Features ================= -->
+<section id="features" class="wrap">
+  <div class="section-head reveal">
+    <h2>Answers you can actually read</h2>
+    <p>No security jargon. Warning signs and reassuring signs are separated, so you understand the reasoning in seconds.</p>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-copy reveal">
+      <span class="tag tag-danger">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l7 2.6v6.2c0 5-2.9 9.4-7 11.2-4.1-1.8-7-6.2-7-11.2V4.6L12 2zm-1 5.5v6h2v-6h-2zm0 8v2h2v-2h-2z"/></svg>
+        When it's a scam
+      </span>
+      <h3>A verdict, a score, and what to do now</h3>
+      <p>Every check leads with the thing that matters most: what you should do next. The reasoning is right below it, in plain terms.</p>
+      <ul class="feature-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>Trust score from 0–100</b> <span>— see at a glance whether it lands in risk, unclear, or trust territory.</span></span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>“What to do now” up front</b> <span>— a practical next step, not a lecture.</span></span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>“In plain terms” explanation</b> <span>— why it looks like a scam, written for humans.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="feature-visual fv-danger reveal">
+      <div class="phone"><img src="assets/03-result-scam.png" alt="TrustCheck result screen showing 'Likely a scam' with a trust score of 12 out of 100 and advice not to tap the link" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="feature-row flip">
+    <div class="feature-copy reveal">
+      <span class="tag tag-success">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>
+        When it's real
+      </span>
+      <h3>Reassurance when things check out</h3>
+      <p>Not everything is a scam — and false alarms are exhausting. When something looks legitimate, TrustCheck says so and shows you the reassuring signs it found.</p>
+      <ul class="feature-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>Warning signs and reassuring signs, separated</b> <span>— so the reasoning is easy to weigh.</span></span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>Honest about uncertainty</b> <span>— when the signals are mixed, the score lands in “unclear” instead of pretending.</span></span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>Share the result</b> <span>— send the verdict to the family member who forwarded you the message.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="feature-visual fv-success reveal">
+      <div class="phone"><img src="assets/04-result-legit.png" alt="TrustCheck result screen showing a legitimate message with a high trust score and reassuring signs" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-copy reveal">
+      <span class="tag tag-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        Your history
+      </span>
+      <h3>Every check, saved on your device</h3>
+      <p>Look back at anything you've checked — the verdict, the score, and the advice. Your full check history is saved locally on your phone.</p>
+      <ul class="feature-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>On-device history</b> <span>— revisit past checks anytime, even the reassuring ones.</span></span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>Share into TrustCheck</b> <span>— use the share sheet from Messages, Mail, Safari, or Photos to start a check.</span></span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>Works with screenshots and images</b> <span>— check a photo of a text, a website, a profile, or a listing.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="feature-visual reveal">
+      <div class="phone"><img src="assets/05-history.png" alt="TrustCheck history screen listing previous checks with their verdicts and scores" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="feature-row flip" id="plus">
+    <div class="feature-copy reveal">
+      <span class="tag tag-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l4.2 3.4L12 5l4.3 6.9 4.2-3.4-1.8 9H5.3l-1.8-9z"/><path d="M6 20h12"/></svg>
+        TrustCheck Plus
+      </span>
+      <h3>Start free. Upgrade only if you need more.</h3>
+      <p>Every download includes three free checks. TrustCheck Plus unlocks unlimited checks with a plan that fits how you want to pay.</p>
+      <ul class="feature-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>Monthly, yearly, or lifetime</b> <span>— subscribe for flexibility or pay once with no renewal.</span></span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>Unlimited checks</b> <span>— keep reviewing suspicious texts, emails, posts, screenshots, and images.</span></span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span><b>Purchase support built in</b> <span>— restore purchases or redeem an Apple offer code from the app.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="feature-visual fv-plus reveal">
+      <div class="phone"><img src="assets/06-plus.png" alt="TrustCheck Plus screen with monthly, yearly, and lifetime choices" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Privacy band ================= -->
+<div id="privacy">
+  <svg class="band-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 78 C 210 22 400 24 580 82 C 760 140 1000 122 1440 34 L 1440 110 L 0 110 Z" fill="#126A6A"/>
+  </svg>
+  <section class="band">
+    <div class="wrap band-grid">
+      <div class="reveal">
+        <h2>Private by default,<br>checked on your say-so</h2>
+        <p class="sub">TrustCheck is a tool you reach for in a suspicious moment — not another app quietly watching what you do.</p>
+      </div>
+      <div class="privacy-cards">
+        <div class="privacy-card reveal">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <div>
+            <h4>Nothing is sent until you tap Check</h4>
+            <p>Content is sent to TrustCheck's server and AI providers only when you choose to run a check. Pasting or adding a screenshot sends nothing.</p>
+          </div>
+        </div>
+        <div class="privacy-card reveal">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
+          <div>
+            <h4>History stays on your device</h4>
+            <p>Your check history is saved locally on your phone — it's yours, not ours.</p>
+          </div>
+        </div>
+        <div class="privacy-card reveal">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6v6.2c0 5-2.9 9.2-7 11-4.1-1.8-7-6-7-11V5.6L12 3z"/><path d="M9 12l2.2 2.2L15.5 9.7"/></svg></span>
+          <div>
+            <h4>Built to be careful, not alarmist</h4>
+            <p>TrustCheck can miss context. For banks, bills, accounts, or legal matters, always confirm through an official channel.</p>
+          </div>
+        </div>
+      </div>
+      <div class="privacy-policy reveal" aria-label="Privacy policy summary">
+        <div class="privacy-policy-head">
+          <h3>Privacy at a glance</h3>
+          <p class="privacy-updated">Last updated August 17, 2026</p>
+        </div>
+        <p>TrustCheck sends scan content to TrustCheck's server and AI providers only after you tap Check. Check history is stored on your device, optional feedback content is shared only if you opt in, and TrustCheck does not sell personal data or use submitted content for advertising or tracking.</p>
+        <p>TrustCheck uses product analytics to understand app opens, screen views, scan workflow events, purchase interactions, and feedback. Original scan text, screenshots, feedback notes, and full generated explanations are not sent to analytics providers.</p>
+        <p>Support requests submitted through the public form are routed through Issued.</p>
+        <p>Use the <a href="support/">support form</a> for privacy questions or deletion requests.</p>
+        <a class="btn btn-quiet" href="privacy/">Read the full Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= Final CTA ================= -->
+<section class="cta wrap">
+  <div class="cta-card reveal">
+    <img src="assets/apple-touch-icon.png" alt="TrustCheck app icon" width="88" height="88">
+    <h2>Pause. Check. Then tap.</h2>
+    <p>Get a second opinion on that suspicious message before you respond, pay, share, or click. Your first checks are free.</p>
+    <div class="hero-ctas">
+      <a class="appstore-badge" href="https://apps.apple.com/app/id6787362037" aria-label="Download on the App Store">
+        <svg width="200" height="66" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg" role="img">
+          <rect width="180" height="60" rx="13" fill="#101312"/>
+          <rect x="0.75" y="0.75" width="178.5" height="58.5" rx="12.25" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+          <path fill="#fff" d="M37.4 30.6c0-4.1 3.4-6.1 3.5-6.2-1.9-2.8-4.9-3.2-6-3.2-2.5-.3-4.9 1.5-6.2 1.5-1.3 0-3.3-1.5-5.4-1.4-2.8 0-5.3 1.6-6.7 4.1-2.9 5-.7 12.4 2 16.4 1.4 2 3 4.2 5.1 4.1 2.1-.1 2.8-1.3 5.3-1.3s3.2 1.3 5.4 1.3c2.2 0 3.6-2 4.9-4 1.6-2.3 2.2-4.5 2.2-4.6 0 0-4.1-1.6-4.1-6.7zM33.3 18.5c1.1-1.4 1.9-3.3 1.7-5.2-1.6.1-3.6 1.1-4.8 2.5-1 1.2-2 3.2-1.7 5 1.8.1 3.6-.9 4.8-2.3z"/>
+          <text x="52" y="24" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#fff" opacity="0.85">Download on the</text>
+          <text x="52" y="44" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="600" fill="#fff">App Store</text>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="wrap">
+  <div class="foot-inner">
+    <div class="foot-row">
+      <span class="foot-brand"><img src="assets/apple-touch-icon.png" alt=""> TrustCheck Scam Scanner</span>
+      <div class="foot-links">
+        <a href="support/">Support</a>
+        <a href="privacy/">Privacy</a>
+        <a href="terms/">Terms</a>
+        <a href="https://apps.apple.com/app/id6787362037">App Store</a>
+      </div>
+    </div>
+    <p class="disclaimer">TrustCheck can miss context and should not be treated as legal, financial, medical, or security advice. For banks, bills, accounts, health, or legal matters, contact the organization through a trusted official channel.</p>
+    <p>© 2026 Ferrara Co. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // What-you-can-check marquee chips (duplicated once for a seamless loop).
+  const CHECKS = [
+    ['Text messages', 'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 1-2z'],
+    ['Phishing emails', 'M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm0 2l8 6 8-6'],
+    ['Suspicious links', 'M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5'],
+    ['Social posts', 'M12 3a9 9 0 1 0 9 9M16 3.5A9 9 0 0 1 20.5 8M8 10h8M8 14h5'],
+    ['Profiles', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0'],
+    ['Screenshots', 'M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2'],
+    ['Photos & images', 'M5 4h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5 4zm3.5 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM4 17l5-5 4 4 3-3 4.5 4.5'],
+    ['“Too good” offers', 'M12 3v18M7.5 7.5c0-1.7 2-3 4.5-3s4.5 1.3 4.5 3-2 3-4.5 3-4.5 1.3-4.5 3 2 3 4.5 3 4.5-1.3 4.5-3'],
+  ];
+  const chipHTML = ([label, d]) =>
+    `<span class="check-chip"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></span>${label}</span>`;
+  document.getElementById('marqueeTrack').innerHTML =
+    CHECKS.map(chipHTML).join('') + CHECKS.map(chipHTML).join('');
+
+  // Scroll reveals.
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Trust meter demo: counts down from 50 to 12 and slides the thumb into the
+  // red zone when the card scrolls into view.
+  const meterCard = document.getElementById('meterCard');
+  const meterNum = document.getElementById('meterNum');
+  const meterThumb = document.getElementById('meterThumb');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const meterIO = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    meterIO.disconnect();
+    const target = 12;
+    if (reduced) { meterNum.textContent = target; meterThumb.style.left = target + '%'; return; }
+    meterThumb.style.left = target + '%';
+    const start = 50, dur = 1100, t0 = performance.now();
+    (function tick(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      meterNum.textContent = Math.round(start + (target - start) * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }, { threshold: 0.5 });
+  meterIO.observe(meterCard);
+</script>
+
+</body>
+</html>

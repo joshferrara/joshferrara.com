@@ -1,4 +1,5 @@
 ---
+visibility: unlisted
 title: "Birmingham"
 region: "Alabama"
 country: "United States"

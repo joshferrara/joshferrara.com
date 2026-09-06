@@ -25,6 +25,7 @@ async function query(gql: string): Promise<any> {
   try {
     const res = await fetch(API_URL, {
       method: 'POST',
+      signal: AbortSignal.timeout(8000),
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${TOKEN}`,
