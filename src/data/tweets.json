@@ -1,5 +1,27 @@
 [
   {
+    "id": "2125940015956189323",
+    "text": "@_nghiatran And my dev tool is https://issued.dev",
+    "date": "2026-11-26 13:09:32 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2125939466346852605",
+    "urls": [
+      "https://issued.dev"
+    ]
+  },
+  {
+    "id": "2125939466346852605",
+    "text": "@_nghiatran A fun vintage camera for iPhone and iPhone Duo\n\nhttps://hipshot.camera",
+    "date": "2026-11-26 13:07:21 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2125873331777790005",
+    "urls": [
+      "https://hipshot.camera"
+    ]
+  },
+  {
     "id": "2125770368157982867",
     "text": "Anxiously watching your grocery delivery shopper work through your list, waiting to find out if they’re gonna substitute the one ingredient that makes this whole order useless.",
     "date": "2026-11-26 01:55:25 +0000",
