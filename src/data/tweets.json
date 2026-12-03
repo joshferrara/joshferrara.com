@@ -1,5 +1,26 @@
 [
   {
+    "id": "2128123874365620464",
+    "text": "@clairejyz Incredible. Where can I get this?",
+    "date": "2026-12-02 13:47:24 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2127831126798725321",
+    "urls": []
+  },
+  {
+    "id": "2127946743639683529",
+    "text": "If you’re a browser power user, I think you’ll appreciate the level of detail and feature depth Rob has put together here. This one isn’t a clone.\n\nI think my current fav feature is the ability to let cloud agents use my local browser (session, cookies, etc) remotely. https://x.com/joshferrara/status/2127946743639683529/photo/1 https://twitter.com/robertcourson/status/2127901122899718375",
+    "date": "2026-12-02 02:03:33 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://x.com/joshferrara/status/2127946743639683529/photo/1",
+      "https://twitter.com/robertcourson/status/2127901122899718375"
+    ]
+  },
+  {
     "id": "2127773049869025684",
     "text": "99% of complaints about nerfed models and usage limits come down to one of these:\n\n1. Too many MCPs and skills. If they're more than 6 months old, they're probably dumbing down the latest models.\n2. Your context is too big, or you've drifted past the smart zone.\n3. You're using a",
     "date": "2026-12-01 14:33:21 +0000",
