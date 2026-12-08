@@ -1,5 +1,49 @@
 [
   {
+    "id": "2130353494720700877",
+    "text": "@omarmsimon https://withaux.com gets my vote",
+    "date": "2026-12-08 17:27:07 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2130294796560330942",
+    "urls": [
+      "https://withaux.com"
+    ]
+  },
+  {
+    "id": "2130352017407152304",
+    "text": "@doooyle Claude isn’t amazing at following writing guidance, but this has helped me across agents!\n\nhttps://joshferrara.com/ghostwriter/",
+    "date": "2026-12-08 17:21:15 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2130083693750530092",
+    "urls": [
+      "https://joshferrara.com/ghostwriter/"
+    ]
+  },
+  {
+    "id": "2130305481243529528",
+    "text": "Drop an upvote on our launch at Product Hunt if you’re feeling generous\n\nhttps://www.producthunt.com/posts/issued",
+    "date": "2026-12-08 14:16:20 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2130305478370492447",
+    "urls": [
+      "https://www.producthunt.com/posts/issued"
+    ]
+  },
+  {
+    "id": "2130305478370492447",
+    "text": "Launching https://issued.dev today!\n\nCustomer service for solo devs and small teams, built right into your GitHub or Linear issues.\n\nThe MCP lets your agents add a support form to every new project, and AI Triage preps tickets for work.\n\n$10/mo, unlimited projects & seats.",
+    "date": "2026-12-08 14:16:19 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://issued.dev"
+    ]
+  },
+  {
     "id": "2129391442980200955",
     "text": "@johndavidwright @Stearly1 @Uber_Support @lmdorr @Adam__Hobson Wings are worth the risk",
     "date": "2026-12-06 01:44:16 +0000",
