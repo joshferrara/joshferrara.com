@@ -1,5 +1,65 @@
 [
   {
+    "id": "2131801451324199398",
+    "text": "@TheJonMartin It’s just so flexible and AI-native. It’s an ideal hybrid between “build” and “buy”. \n\nObviously at some scale it may make sense for large orgs to just go with Salesforce or Hubspot, but for most SMBs those are overkill and more costly to customize for their needs",
+    "date": "2026-12-12 17:20:47 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131800417252290705",
+    "urls": []
+  },
+  {
+    "id": "2131799209590595646",
+    "text": "@TheJonMartin Most people today should just start with Attio and shape what they need from there",
+    "date": "2026-12-12 17:11:53 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131785060634546598",
+    "urls": []
+  },
+  {
+    "id": "2131792878686920830",
+    "text": "@chromareel Agreed, it was a natural fit",
+    "date": "2026-12-12 16:46:43 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131788468993016182",
+    "urls": []
+  },
+  {
+    "id": "2131780097749467257",
+    "text": "And it’s live on Product Hunt if you’re into that: \n\nhttps://www.producthunt.com/posts/hipshot",
+    "date": "2026-12-12 15:55:56 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131780095182254127",
+    "urls": [
+      "https://www.producthunt.com/posts/hipshot"
+    ]
+  },
+  {
+    "id": "2131780095182254127",
+    "text": "https://hipshot.camera is $4.99 at launch, no subscription, no ads, just vintage fun.",
+    "date": "2026-12-12 15:55:55 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131780092712177934",
+    "urls": [
+      "https://hipshot.camera"
+    ]
+  },
+  {
+    "id": "2131780092712177934",
+    "text": "Oops, I built a vintage camera app, with some extra fun for iPhone Duo https://x.com/joshferrara/status/2131780092712177934/video/1",
+    "date": "2026-12-12 15:55:55 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://x.com/joshferrara/status/2131780092712177934/video/1"
+    ]
+  },
+  {
     "id": "2131572084711305426",
     "text": "Disappointed by @madeincookware service this week. Ordered a cookware set on Black Friday as a gift. Realized I want to swap to a different/cheaper color. Support can only refund my BF pricing (fair) but won’t let me make swap for the other color or honor same pricing.",
     "date": "2026-12-12 02:09:22 +0000",
