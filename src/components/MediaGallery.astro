@@ -1,23 +1,23 @@
 ---
 import { photoUrl } from '../lib/editorial';
-interface MediaItem { type?: 'image' | 'video' | 'stream'; src?: string; alt?: string; width?: number; height?: number; caption?: string; poster?: string; streamId?: string }
-interface Props { gallery?: { title?: string; description?: string; slug?: string; items: MediaItem[] }; items?: MediaItem[]; title?: string; description?: string }
-const { gallery, items, title = gallery?.title ?? 'Photos', description = gallery?.description } = Astro.props;
+interface MediaItem { thumb?: string; type?: 'image' | 'video' | 'stream'; src?: string; alt?: string; width?: number; height?: number; caption?: string; poster?: string; streamId?: string }
+interface Props { strip?: boolean; gallery?: { title?: string; description?: string; slug?: string; items: MediaItem[] }; items?: MediaItem[]; title?: string; description?: string }
+const { strip = false, gallery, items, title = gallery?.title ?? 'Photos', description = gallery?.description } = Astro.props;
 const media = items ?? gallery?.items ?? [];
 const id = `gallery-${(gallery?.slug ?? title).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 const photos = media.map((item, index) => ({ item, index })).filter(({item}) => !item.type || item.type === 'image');
-const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index}) => [6,8].includes(index)) : photos.slice(0, 2);
+const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index}) => [6,8].includes(index)) : photos.slice(0, strip ? 3 : 2);
 ---
-{media.length > 0 && <div class="gallery" data-gallery>
+{media.length > 0 && <div class:list={["gallery", {"photo-strip": strip}]} data-gallery>
   <div class="gallery-preview">
-    {previews.map(({item, index}) => <button type="button" data-view={index} aria-label={`View ${title}, photo ${index + 1}`}><img src={photoUrl(item.src ?? '', 720)} alt={item.alt ?? `${title}, photo ${index + 1}`} width="720" height="540" loading="lazy" decoding="async" /></button>)}
+    {previews.map(({item, index}) => <button type="button" data-view={index} aria-label={`View ${title}, photo ${index + 1}`}><img src={item.thumb ?? photoUrl(item.src ?? '', 720)} alt={item.alt ?? `${title}, photo ${index + 1}`} width="720" height="540" loading="lazy" decoding="async" /></button>)}
   </div>
-  <button type="button" class="gallery-open text-link" data-open data-view={media.length === 1 ? 0 : undefined}>{media.length === 1 ? 'View photo' : `See all ${media.length} photos`}{media.some(i => i.type === 'video' || i.type === 'stream') ? ' & videos' : ''} <span aria-hidden="true">↗</span><span class="sr-only"> from {title}</span></button>
+  <button type="button" hidden={strip && media.length <= previews.length} class="gallery-open text-link" data-open data-view={media.length === 1 ? 0 : undefined}>{media.length === 1 ? 'View photo' : `See all ${media.length} photos`}{media.some(i => i.type === 'video' || i.type === 'stream') ? ' & videos' : ''} <span aria-hidden="true">↗</span><span class="sr-only"> from {title}</span></button>
   <dialog aria-labelledby={`${id}-title`} data-dialog>
     <header><div><h2 id={`${id}-title`}>{title}</h2>{description && <p>{description}</p>}<p data-position aria-live="polite">{media.length} {media.length === 1 ? 'item' : 'items'}</p></div><button type="button" data-close aria-label="Close gallery">×</button></header>
     <div class="gallery-grid" data-grid>
       {media.map((item, index) => <button type="button" data-view={index} aria-label={`View ${title}, item ${index + 1}`}>
-        {(!item.type || item.type === 'image') ? <img data-src={photoUrl(item.src ?? '', 360)} alt="" width="360" height="270" loading="lazy" /> : <span class="video-label">▶ Video</span>}
+        {(!item.type || item.type === 'image') ? <img data-src={item.thumb ?? photoUrl(item.src ?? '', 360)} alt="" width="360" height="270" loading="lazy" /> : <span class="video-label">▶ Video</span>}
       </button>)}
     </div>
     <div class="gallery-viewer" data-viewer hidden>
@@ -119,4 +119,16 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
   [hidden] { display:none!important; }
   :global(.gallery-is-open) { overflow:hidden; }
   @media(max-width:600px) { dialog { padding:16px; } .gallery-preview { gap:8px; } .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .photo-strip { margin:0; }
+  .photo-strip .gallery-preview { display:flex; gap:0; padding:6px; }
+  .photo-strip .gallery-preview button {
+    width:clamp(85px, 12vw, 145px); border:4px solid #fffdf6; border-radius:2px;
+    transform:rotate(-5deg); box-shadow:0 2px 7px #24160830;
+  }
+  .photo-strip .gallery-preview button + button[data-view] { margin-left:-9px; }
+  .photo-strip .gallery-preview button:nth-child(2) { transform:rotate(3deg) translateY(4px); }
+  .photo-strip .gallery-preview button:nth-child(3) { transform:rotate(-2deg); }
+  .photo-strip .gallery-preview button:only-child { width:clamp(150px,18vw,200px); transform:rotate(3deg); }
+  .photo-strip .gallery-preview button:only-child img { aspect-ratio:16/9; object-fit:cover; }
+  .photo-strip .gallery-preview button:is(:hover,:focus-visible) { transform:translateY(-4px); z-index:1; }
 </style>

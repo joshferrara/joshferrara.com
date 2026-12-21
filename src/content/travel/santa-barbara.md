@@ -3,6 +3,10 @@ title: "Santa Barbara"
 region: "California"
 country: "United States"
 map: { center: [-119.7, 34.43], radiusKm: 9, aspect: 1.5, angle: 9 }
+highlights:
+  - { label: "Stay by the beach at Hotel Milo", section: "where-id-stay" }
+  - { label: "Go for a run on Stearns Wharf", section: "a-walk-before-work" }
+  - { label: "Breakfast at Chad’s", section: "food-and-drinks" }
 lastUpdated: 2026-12-20
 ---
 

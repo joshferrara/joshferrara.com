@@ -3,6 +3,10 @@ title: "D.C."
 region: "District of Columbia"
 country: "United States"
 map: { center: [-77.04, 38.9], radiusKm: 8 }
+highlights:
+  - { label: "Explore by bike", section: "getting-around" }
+  - { label: "Walk to the Lincoln Memorial", section: "the-monuments-and-memorials" }
+  - { label: "Visit the International Spy Museum", section: "museums" }
 lastUpdated: 2026-12-21
 ---
 

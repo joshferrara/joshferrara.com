@@ -3,6 +3,10 @@ title: "Disneyland"
 region: "California"
 country: "United States"
 map: { center: [-117.92, 33.81], radiusKm: 1.35 }
+highlights:
+  - { label: "Ride Radiator Springs Racers", section: "disney-california-adventure" }
+  - { label: "Try Space Mountain", section: "disneyland-park" }
+  - { label: "Grab a drink at Trader Sam’s", section: "a-couple-of-things-you-can-do-without-a-park-ticket" }
 lastUpdated: 2026-12-20
 ---
 

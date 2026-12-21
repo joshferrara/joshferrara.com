@@ -3,6 +3,10 @@ title: "Toronto"
 region: "Ontario"
 country: "Canada"
 map: { center: [-79.39, 43.65], radiusKm: 15 }
+highlights:
+  - { label: "Tacos at La Carnita", section: "la-carnita" }
+  - { label: "Wander through Kensington Market", section: "kensington-market-and-coffee" }
+  - { label: "Catch a Leafs game at home", section: "shopping-and-hockey" }
 lastUpdated: 2026-12-21
 ---
 

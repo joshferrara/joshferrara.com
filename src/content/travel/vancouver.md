@@ -3,6 +3,10 @@ title: "Vancouver"
 region: "British Columbia"
 country: "Canada"
 map: { center: [-123.12, 49.27], radiusKm: 14 }
+highlights:
+  - { label: "Try the calamari with chili glaze", section: "cactus-club-cafe" }
+  - { label: "Coffee at Revolver in Gastown", section: "a-little-time-in-gastown" }
+  - { label: "Stop for a Japadog", section: "a-few-more-favorites" }
 lastUpdated: 2026-12-21
 ---
 

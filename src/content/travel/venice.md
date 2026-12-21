@@ -4,6 +4,10 @@ region: "Veneto"
 country: "Italy"
 coverImage: "https://images.unsplash.com/photo-1482690205767-61deebe15ef7?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
 map: { center: [12.337, 45.437], radiusKm: 2.5, aspect: 1.33, angle: -8 }
+highlights:
+  - { label: "Take a water taxi from the airport", section: "getting-there" }
+  - { label: "Find dinner off the main streets", section: "getting-a-little-lost" }
+  - { label: "Make time for a gondola ride", section: "a-few-things-id-make-time-for" }
 lastUpdated: 2026-12-21
 ---
 

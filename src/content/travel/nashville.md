@@ -3,6 +3,10 @@ title: "Nashville"
 region: "Tennessee"
 country: "United States"
 map: { center: [-86.78, 36.16], radiusKm: 15 }
+highlights:
+  - { label: "Coffee at Barista Parlor", section: "coffee" }
+  - { label: "Tour the Grand Ole Opry House", section: "grand-ole-opry-house" }
+  - { label: "Dinner at Rolf and Daughters", section: "where-id-eat" }
 lastUpdated: 2026-12-20
 ---
 

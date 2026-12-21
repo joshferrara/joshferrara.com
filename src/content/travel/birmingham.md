@@ -3,6 +3,10 @@ title: "Birmingham"
 region: "Alabama"
 country: "United States"
 map: { center: [-86.8, 33.52], radiusKm: 15 }
+highlights:
+  - { label: "Sushi at Bamboo on 2nd", section: "dinner-drinks-and-a-second-dinner" }
+  - { label: "Grab a drink at The Collins Bar", section: "dinner-drinks-and-a-second-dinner" }
+  - { label: "End the night at Al’s Deli & Grill", section: "dinner-drinks-and-a-second-dinner" }
 lastUpdated: 2026-12-20
 ---
 

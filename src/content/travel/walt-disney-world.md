@@ -3,6 +3,12 @@ title: "Walt Disney World"
 region: "Florida"
 country: "United States"
 map: { center: [-81.57, 28.38], radiusKm: 6.4 }
+highlights:
+  - { label: "Ride Flight of Passage in Pandora", section: "pandora" }
+  - { label: "Go on Rise of the Resistance", section: "star-wars" }
+  - { label: "Save TRON for after dark", section: "tomorrowland" }
+photos:
+  - { src: "../../assets/recaps/recap-2024-37.webp", alt: "Cinderella Castle from Main Street, U.S.A." }
 lastUpdated: 2026-12-20
 ---
 
@@ -13,10 +19,6 @@ I’d heard friends and family talk about the “Disney bubble” for years. It�
 We went to [Disneyland Paris](/travel/disneyland-paris/) a few months later, and by the time we went back to Disney World in 2026, getting back in that bubble was one of the things I was most looking forward to.
 
 It occurred to me that a lot of the things I love about Disney World are the same things I love about living in a city. We can walk places, take public transit, eat really great food, be around people and always have something to do. And then every now and then we get to ride a roller coaster.
-
-- **Planning a trip** — [Where to stay](#where-to-stay), [how many days](#how-many-days), [getting around](#getting-around) and [going with kids](#disney-world-with-kids)
-- **The parks** — [Animal Kingdom](#disneys-animal-kingdom), [Hollywood Studios](#disneys-hollywood-studios), [EPCOT](#epcot) and [Magic Kingdom](#magic-kingdom)
-- **Outside the parks** — [Disney Springs](#disney-springs) and [eating and drinking at the resorts](#eating-and-drinking-at-the-resorts)
 
 ## Leave room for side quests
 

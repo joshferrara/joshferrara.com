@@ -4,6 +4,10 @@ region: "California"
 country: "United States"
 coverImage: "https://images.unsplash.com/photo-1603229663670-fcd42046959f?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
 map: { center: [-122.57, 38.49], radiusKm: 36, aspect: 0.76, angle: 28 }
+highlights:
+  - { label: "Get the tomato soup at Bistro Jeanty", section: "yountville" }
+  - { label: "Tour the caves at Schramsberg", section: "calistoga" }
+  - { label: "Visit Ridge at Lytton Springs", section: "healdsburg--geyserville" }
 lastUpdated: 2026-12-16
 ---
 
@@ -14,8 +18,6 @@ There’s something about being up there that makes me slow down. You’re sitti
 The first time we visited [San Francisco](/travel/san-francisco/) in 2015, we drove up to Napa and Sonoma. On the way back we stopped in Mill Valley looking for a grocery store and ended up falling in love with the town. A few years later we lived there.
 
 My sister was headed to wine country recently, so I sat down and made her a map of the places I’ve been and loved. By the time I finished I figured I might as well share it here, too.
-
-[Planning a visit](#planning-a-visit) · [Buying wine](#buying-wine) · [A few ways to spend a day](#a-few-ways-to-spend-a-day) · [Napa](#napa) · [Yountville](#yountville) · [Oakville & Rutherford](#oakville--rutherford) · [St. Helena](#st-helena) · [Calistoga](#calistoga) · [Healdsburg & Geyserville](#healdsburg--geyserville)
 
 ## Planning a visit
 

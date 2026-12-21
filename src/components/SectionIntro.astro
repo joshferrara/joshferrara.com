@@ -8,11 +8,11 @@ const { art, title } = Astro.props;
 ---
 <header class="intro">
   <Spot name={art}/>
-  <div><h1>{title}</h1><slot/></div>
+  <div><h1 class="with-flourish">{title}</h1><slot/></div>
 </header>
 <style>
   .intro { display:flex; align-items:center; gap:clamp(1rem,3vw,2rem); margin-bottom:2.5rem; --spot-size:clamp(78px,11vw,125px); }
-  .intro > div { min-width:0; }
+  .intro > div { flex:1; min-width:0; }
   h1 { margin-bottom:.4rem; font-weight:720; letter-spacing:-.045em; }
   .intro :global(p) { font-size:1.08rem; line-height:1.5; color:var(--color-text-muted); max-width:52ch; }
   @media(max-width:540px) {

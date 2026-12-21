@@ -4,6 +4,10 @@ region: "Texas"
 country: "United States"
 coverImage: "https://images.unsplash.com/photo-1586229947003-0c6af086307b?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
 map: { center: [-97.04, 32.83], radiusKm: 28, aspect: 1.42, angle: 5 }
+highlights:
+  - { label: "Barbecue at Pecan Lodge", section: "tacos--bbq" }
+  - { label: "Walk Main Street in Grapevine", section: "grapevine" }
+  - { label: "Explore the Fort Worth Stockyards", section: "fort-worth" }
 lastUpdated: 2026-12-17
 ---
 
@@ -12,8 +16,6 @@ Dallas was the first place Gabi and I lived because we picked it. Up until then 
 We moved to Texas for my job at Gateway and I remember us being pretty nervous about starting over and finding friends. It ended up being one of the best things that ever happened to us. Some of our favorite people in the world are bosses, coworkers and friends from those years, and we’re still in touch with a lot of them.
 
 We lived in Grapevine, I worked in Southlake and most of the time when we wanted to go do something fun we’d head into Dallas. As much as we loved being in the city, I was surprised by how much we loved living out in the Mid-Cities. We had pretty much everything we needed right there. And man, I miss living that close to DFW Airport.
-
-[Getting around](#getting-around) · [Where to stay](#where-to-stay) · [Dallas](#dallas) · [Grapevine](#grapevine) · [Southlake & Keller](#southlake--keller) · [Fort Worth](#fort-worth) · [Arlington](#arlington)
 
 ## Getting around
 

@@ -3,6 +3,10 @@ title: "San Francisco"
 region: "California"
 country: "United States"
 map: { center: [-122.437, 37.765], radiusKm: 6.4, aspect: 1.06, angle: -8 }
+highlights:
+  - { label: "Order your burrito dorado at La Taqueria", section: "a-few-of-my-favorites" }
+  - { label: "Photograph the bridge from Battery Spencer", section: "where-to-take-photos" }
+  - { label: "Have a drink at Smuggler’s Cove", section: "drinks" }
 lastUpdated: 2026-12-16
 ---
 
@@ -15,8 +19,6 @@ Around 2012, a few of us started talking about moving to San Francisco one day t
 In March of 2017 we moved to San Francisco and got to help start that church we’d been talking about for years. We spent about two years in the city and another two and a half in [Marin](/travel/marin/).
 
 Some of our closest friends still live there. We look for any excuse to go back, and Gabi and I still have our fingers crossed that we’ll get to live there again someday. In the meantime, I get really excited when I hear somebody else is going.
-
-[Coffee](#coffee) · [Breakfast](#breakfast) · [Lunch & dinner](#lunch--dinner) · [Dessert](#snacks--dessert) · [Drinks](#drinks) · [Neighborhoods](#neighborhoods--shopping) · [Photos](#where-to-take-photos) · [With kids](#with-kids) · [Ferries](#out-on-the-bay) · [Hotels & transit](#where-to-stay--getting-around) · [Weather](#what-to-pack)
 
 ## Coffee
 

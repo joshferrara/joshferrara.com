@@ -3,6 +3,12 @@ title: "Carmel"
 region: "California"
 country: "United States"
 map: { center: [-121.92, 36.55], radiusKm: 6 }
+highlights:
+  - { label: "Walk down to Carmel Beach", section: "a-day-in-carmel-by-the-sea" }
+  - { label: "Take your time on 17-Mile Drive", section: "pebble-beach" }
+  - { label: "Visit the Monterey Bay Aquarium", section: "monterey-and-pacific-grove" }
+photos:
+  - { src: "../../assets/recaps/recap-2023-476.webp", alt: "Pebble Beach alongside the Pacific" }
 lastUpdated: 2026-12-20
 ---
 

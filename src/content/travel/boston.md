@@ -3,6 +3,10 @@ title: "Boston"
 region: "Massachusetts"
 country: "United States"
 map: { center: [-71.058, 42.36], radiusKm: 8 }
+highlights:
+  - { label: "Start the day at Thinking Cup", section: "my-favorite-walk-in-boston" }
+  - { label: "Browse Harvard Square", section: "across-the-river" }
+  - { label: "Catch a game at Fenway", section: "catch-a-game-at-fenway" }
 lastUpdated: 2026-12-20
 ---
 

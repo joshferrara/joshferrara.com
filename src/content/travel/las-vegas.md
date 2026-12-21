@@ -3,6 +3,10 @@ title: "Las Vegas"
 region: "Nevada"
 country: "United States"
 map: { center: [-115.17, 36.12], radiusKm: 10, aspect: 0.67, angle: -9 }
+highlights:
+  - { label: "Dinner at SW Steakhouse", section: "whats-worth-leaving-the-cosmo-for" }
+  - { label: "Order the Verbena at The Chandelier", section: "cocktails" }
+  - { label: "See O at Bellagio", section: "go-see-a-show" }
 lastUpdated: 2026-12-20
 ---
 

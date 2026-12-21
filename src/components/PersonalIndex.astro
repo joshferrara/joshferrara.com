@@ -143,11 +143,8 @@ const patterns = [
   )}
   <div class="controls">
     {home ? (
-      <div class="selection">
+      <div class="selection with-flourish">
         <h2>Lately</h2>
-        <svg aria-hidden="true" viewBox="0 0 620 22" preserveAspectRatio="none">
-          <path d="M2 12 C64 9 110 15 148 10 S188 3 188 10 C188 20 166 18 173 11 C182 2 210 12 253 11 S362 8 417 11 S557 8 618 10" />
-        </svg>
       </div>
     ) : (
       <div class="filters" hidden role="group" aria-label="Filter by topic">
@@ -276,8 +273,6 @@ const patterns = [
   .controls, .filters, .selection, .modes, .more { display:flex; align-items:center; gap:1rem; }
   .controls { justify-content:space-between; padding:1.15rem 0; }
   .selection { width:100%; }
-  .selection svg { flex:1; min-width:0; height:1.4rem; fill:none; stroke:light-dark(#dc9d12,#ffcb46); stroke-width:2.1; stroke-linecap:round; }
-  .selection path { vector-effect:non-scaling-stroke; }
   .selection h2 { font-size:2.1rem; font-weight:640; }
   .filters { flex-wrap:wrap; gap:.5rem clamp(1rem,2.5vw,2rem); }
   button { border:none; background:none; color:var(--color-text-muted); cursor:pointer; font-weight:600; }

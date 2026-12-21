@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import MediaGallery from '../../components/MediaGallery.astro';
 import { getCollection, render } from 'astro:content';
 import { isDiscoverable } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -18,17 +20,47 @@ export async function getStaticPaths() {
 }
 
 const { city, nextCity } = Astro.props;
-const { Content } = await render(city);
+const { Content, headings } = await render(city);
+const sections = headings.filter(({ depth }) => depth === 2);
+const { highlights, photos } = city.data;
+for (const { section } of highlights) {
+  if (!headings.some(({ slug }) => slug === section)) {
+    throw new Error(`Missing section #${section} in ${city.id}`);
+  }
+}
+const prints = await Promise.all(photos.map(async ({ src, alt }) => ({
+  src: src.src, alt, width: src.width, height: src.height,
+  thumb: (await getImage({ src, width: 420, format: 'webp' })).src,
+})));
 ---
 
-<BaseLayout wide noindex={!isDiscoverable(city)} title={city.data.title} description={`Travel guide for ${city.data.title}`}>
+<BaseLayout wide image={prints[0]?.src} noindex={!isDiscoverable(city)} title={city.data.title} description={`Travel guide for ${city.data.title}`}>
   <article>
     <header class="city-header">
-      <h1>{city.data.title}</h1>
-      {city.data.region && <p class="city-region">{city.data.region}{city.data.country ? `, ${city.data.country}` : ''}</p>}
-      {city.data.lastUpdated && <p class="city-updated">Last updated {city.data.lastUpdated.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long' })}</p>}
+      <div class="heading">
+        <h1 class="with-flourish">{city.data.title}</h1>
+        {city.data.region && <p class="city-region">{city.data.region}{city.data.country ? `, ${city.data.country}` : ''}</p>}
+        {city.data.lastUpdated && <p class="city-updated">Last updated {city.data.lastUpdated.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long' })}</p>}
+      </div>
+      {prints.length > 0 && <MediaGallery strip items={prints} title={city.data.title} />}
     </header>
-    {isDiscoverable(city) && city.data.map && <TravelMap current={city.id} />}
+    <div class="guide-intro">
+      {isDiscoverable(city) && city.data.map && <TravelMap current={city.id} />}
+      {highlights.length > 0 && (
+        <nav aria-label="Guide highlights" data-pagefind-ignore>
+          <h2 class="with-flourish">Where I’d start</h2>
+          <ol>
+            {highlights.map(({ label, section }) => <li><a href={`#${section}`}>{label}</a></li>)}
+          </ol>
+          {sections.length > 1 && (
+            <details>
+              <summary>All {sections.length} sections</summary>
+              {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+            </details>
+          )}
+        </nav>
+      )}
+    </div>
     <Prose class="city-copy"><Content /></Prose>
   </article>
   <nav class="guide-links" aria-label="Travel guides">
@@ -38,12 +70,32 @@ const { Content } = await render(city);
 </BaseLayout>
 
 <style>
-  .city-header, article :global(.city-copy), .guide-links {
+  article :global(.city-copy), .guide-links {
     max-width: calc(var(--content-width) - 2 * var(--space-6));
     margin-inline: auto;
   }
-  .city-header { margin-bottom: var(--space-6); }
-  .city-header h1 { font-size: var(--text-4xl); }
+  .city-header { display:flex; align-items:center; gap:1.5rem; margin-bottom:2rem; }
+  .heading { flex:1; min-width:0; }
+  .guide-intro { display:flex; gap:clamp(1.5rem,4vw,3rem); align-items:center; margin-bottom:2.5rem; }
+  .guide-intro :global(travel-map[data-current]) { flex:1.4; min-width:0; height:clamp(270px,28vw,330px); margin:0; }
+  .guide-intro nav { flex:1; min-width:0; }
+  .guide-intro h2 { font-size:var(--text-2xl); }
+  ol { list-style:none; padding:0; margin:.8rem 0; counter-reset:pick; }
+  li { counter-increment:pick; display:flex; align-items:baseline; gap:.8rem; margin:0; }
+  li::before { content:counter(pick,decimal-leading-zero); font:italic 1.1rem var(--font-serif-text); color:var(--color-text-muted); }
+  .guide-intro a { display:block; padding:.55rem 0; line-height:1.35; }
+  details { border-top:1px solid var(--color-border-subtle); font-size:var(--text-sm); }
+  summary { cursor:pointer; padding:.8rem 0; font-weight:600; color:var(--color-accent); }
+  article :global(.city-copy :is(h2,h3)) { scroll-margin-top:2rem; }
+  article :global(.city-copy li::marker) { color:light-dark(#be8500,#ffcb46); }
+  article :global(.city-copy li > a:first-child) { font-weight:650; }
+  @media(max-width:760px) {
+    .city-header { flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem; }
+    .heading { flex-basis:100%; }
+    .guide-intro { flex-direction:column-reverse; align-items:stretch; gap:.75rem; margin-bottom:1.75rem; }
+    .guide-intro :global(travel-map[data-current]) { flex:none; height:220px; }
+  }
+  .city-header h1 { font-size: min(var(--text-4xl), 11vw); }
   .city-region { font-size: var(--text-lg); color: var(--color-accent); margin-top: var(--space-1); }
   .city-updated { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-2); }
   .guide-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-10); padding-top: var(--space-6); border-top: 1px solid var(--color-border-subtle); font-size: var(--text-sm); }

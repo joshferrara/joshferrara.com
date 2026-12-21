@@ -3,6 +3,14 @@ title: "New Orleans"
 region: "Louisiana"
 country: "United States"
 map: { center: [-90.07, 29.95], radiusKm: 10 }
+highlights:
+  - { label: "Brunch at Bearcat", section: "breakfast--brunch" }
+  - { label: "Split a surf and turf po’boy at Parkway", section: "sandwiches" }
+  - { label: "Hear jazz at the Davenport Lounge", section: "live-music" }
+photos:
+  - { src: "../../assets/recaps/recap-2022-509.webp", alt: "A street in the French Quarter" }
+  - { src: "../../assets/recaps/recap-2022-506.webp", alt: "The Mississippi River from our hotel" }
+  - { src: "../../assets/recaps/recap-2022-518.webp", alt: "A silhouette at a round aquarium window" }
 lastUpdated: 2026-12-16
 ---
 
@@ -13,8 +21,6 @@ When Gabi and I started dating, we’d drive down for a show, make a dinner rese
 A few years later we got engaged in Jackson Square in front of St. Louis Cathedral. And then we got married at the Audubon Zoo.
 
 For my money, the three great cities in the US are New York, San Francisco and New Orleans. I can’t think of another place in the country quite like any of those three.
-
-[One weekend](#one-weekend-in-new-orleans) · [Breakfast](#breakfast--brunch) · [Lunch & dinner](#lunch--dinner) · [Coffee & dessert](#coffee--dessert) · [Drinks](#drinks) · [Walking & shopping](#walking--shopping) · [Things to do](#things-to-do) · [Hotels](#where-to-stay) · [Getting around](#getting-around) · [When to visit](#when-to-visit) · [Mardi Gras](#mardi-gras) · [Festivals](#festivals)
 
 ## One weekend in New Orleans
 

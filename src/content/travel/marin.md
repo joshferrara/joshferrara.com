@@ -3,6 +3,10 @@ title: "Marin County"
 region: "California"
 country: "United States"
 map: { center: [-122.61, 37.99], radiusKm: 21, aspect: 1.12, angle: -22 }
+highlights:
+  - { label: "Coffee at Equator in Mill Valley", section: "a-saturday-morning-downtown" }
+  - { label: "Drive up Mount Tam", section: "mount-tam" }
+  - { label: "Watch the sunset at Sam’s in Tiburon", section: "tiburon" }
 lastUpdated: 2026-12-16
 ---
 
@@ -13,8 +17,6 @@ It was 2015 and we were on our way back to [San Francisco](/travel/san-francisco
 A few years later we moved across the bridge and spent two and a half years in Marin. We started out in Mill Valley and spent the last year and a half or so in Corte Madera. We had a house with a yard for the boys, great parks and schools, and a lot of people around us who’d called Mill Valley home for decades. It was such a calm place to raise a family, and somehow we were still just a few minutes from the city, the ferry or the beach.
 
 When we went back for a month in 2024, I had a pretty long list of restaurants I wanted to get back to. What I hadn’t anticipated was how much I’d missed my grocery stores. And the produce! Some of my favorite nights that summer were the ones we spent [cooking dinner at home with friends](/recaps/2024/#cooking-in-marin).
-
-[Mill Valley](#mill-valley) · [Walks & hikes](#walks--hikes) · [Sausalito](#sausalito) · [Tiburon](#tiburon) · [Corte Madera](#corte-madera) · [Larkspur & Greenbrae](#larkspur--greenbrae) · [San Rafael](#san-rafael) · [Mount Tam](#mount-tam) · [West Marin](#west-marin) · [Getting here & where to stay](#getting-here--where-to-stay)
 
 ## If you only have one day in Marin
 

@@ -3,6 +3,10 @@ title: "Disneyland Paris"
 region: "Île-de-France"
 country: "France"
 map: { center: [2.784, 48.87], radiusKm: 1.8 }
+highlights:
+  - { label: "Ride Big Thunder Mountain twice", section: "the-two-i-kept-going-back-to" }
+  - { label: "Try Crush’s Coaster", section: "disney-adventure-world" }
+  - { label: "Stop by Skyline Bar", section: "where-we-stayed" }
 lastUpdated: 2026-12-17
 ---
 

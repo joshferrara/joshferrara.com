@@ -4,6 +4,14 @@ region: "Île-de-France"
 country: "France"
 coverImage: "https://images.unsplash.com/photo-1508050919630-b135583b29ab?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
 map: { center: [2.35, 48.857], radiusKm: 7.8, aspect: 1.18, angle: -7 }
+highlights:
+  - { label: "Go up the Arc de Triomphe", section: "go-up-the-arc-de-triomphe" }
+  - { label: "Explore Versailles by golf cart", section: "versailles" }
+  - { label: "Dinner on the roof at Perruche", section: "a-few-more-places-to-eat" }
+photos:
+  - { src: "../../assets/recaps/recap-2024-99.webp", alt: "Four friends under the Eiffel Tower at sunset" }
+  - { src: "../../assets/recaps/recap-2024-126.webp", alt: "Josh and Gabi in the Hall of Mirrors at Versailles" }
+  - { src: "../../assets/recaps/recap-2024-86.webp", alt: "The Eras Tour stage in Paris" }
 lastUpdated: 2026-12-17
 ---
 
@@ -12,8 +20,6 @@ We ended up in Paris because it was too expensive to go see Taylor Swift in New 
 Gabi was looking at tickets and realized we could get floor seats in Paris for a fraction of what we’d pay back home. The show was the week of my birthday and Paramore was opening. Two months later we were on a plane to France with our friends Josh and Alyssa.
 
 We spent a handful of days in the city, took a day trip to Versailles and finished up at [Disneyland Paris](/travel/disneyland-paris/). I wrote a little more about [the show and the trip](/recaps/2024/#paris--the-eras-tour--disneyland-paris-with-gabi-josh--alyssa) in my 2024 recap. It was about as close to a perfect trip as I’ve ever had.
-
-[Planning a day](#how-id-plan-a-day) · [Where to stay](#where-to-stay) · [Getting around](#getting-around) · [Food & drinks](#food--drinks) · [Things to do](#things-to-do) · [Versailles](#versailles) · [Disneyland Paris](#disneyland-paris)
 
 ## How I’d plan a day
 

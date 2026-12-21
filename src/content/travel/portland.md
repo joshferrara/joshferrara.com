@@ -4,6 +4,10 @@ region: "Oregon"
 country: "United States"
 coverImage: "https://images.unsplash.com/photo-1539796240877-a8265851dd8f?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
 map: { center: [-122.67, 45.52], radiusKm: 14 }
+highlights:
+  - { label: "Breakfast at Pine State Biscuits", section: "breakfast-and-coffee" }
+  - { label: "Get lost in Powell’s City of Books", section: "a-day-in-portland" }
+  - { label: "Hike to Wahclella Falls", section: "out-in-the-columbia-river-gorge" }
 lastUpdated: 2026-12-20
 ---
 

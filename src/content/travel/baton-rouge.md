@@ -3,6 +3,10 @@ title: "Baton Rouge"
 region: "Louisiana"
 country: "United States"
 map: { center: [-91.15, 30.44], radiusKm: 18 }
+highlights:
+  - { label: "Order the combo plate at Albasha", section: "places-we-keep-going-back-to" }
+  - { label: "Catch a game at LSU", section: "things-to-do" }
+  - { label: "Finish with beignets at Coffee Call", section: "coffee" }
 lastUpdated: 2026-12-15
 ---
 
@@ -13,8 +17,6 @@ One of the things I appreciate most about being back is that when you go anywher
 So much of life here revolves around who you know, who you grew up with and how your families know each other. Southern hospitality is a real thing. And between the holidays, festivals and LSU sports, we’ve got plenty of traditions to let you in on.
 
 If you’re coming to Baton Rouge for the first time and want Cajun food, I’d send you to Mike Anderson’s. But if you’re here for a couple of days, I’m probably going to talk you into getting Greek food, too.
-
-[Breakfast](#breakfast--brunch) · [Coffee](#coffee) · [Lunch & dinner](#lunch--dinner) · [Date night](#date-night) · [Drinks](#drinks) · [Dessert](#dessert) · [Things to do](#things-to-do) · [Shopping](#shopping) · [Hotels](#where-to-stay) · [Getting around](#getting-around--local-tips)
 
 ## Breakfast & brunch
 

@@ -4,6 +4,10 @@ region: "Sicily"
 country: "Italy"
 coverImage: "https://images.unsplash.com/photo-1523365154888-8a758819b722?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
 map: { center: [14.12, 37.57], radiusKm: 114, aspect: 1.4, angle: -6 }
+highlights:
+  - { label: "Look for the lava stone in Catania", section: "catania" }
+  - { label: "Get pistachio gelato in Taormina", section: "taormina" }
+  - { label: "Try the sweet arancini", section: "what-we-ate" }
 lastUpdated: 2026-12-21
 ---
 

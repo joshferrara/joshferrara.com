@@ -3,6 +3,10 @@ title: "New York City"
 region: "New York"
 country: "United States"
 map: { center: [-73.98, 40.75], radiusKm: 13, aspect: 0.68, angle: 22 }
+highlights:
+  - { label: "Go shopping in SoHo", section: "shopping" }
+  - { label: "Spend an afternoon at AIRE", section: "aire-ancient-baths" }
+  - { label: "Get the Naughty Pie at Prince Street", section: "prince-street-pizza" }
 lastUpdated: 2026-12-17
 ---
 
@@ -13,8 +17,6 @@ If you love cities, I think New York is about as good as it gets. I love being a
 Of course, if you hate crowds and public transit, I’m probably doing a pretty good job of talking you out of going.
 
 I’m far from a New York expert. My first visit was a day passing through town while helping a friend move. In February of 2022, Gabi and I went with four of our best friends to see [John Mayer at Madison Square Garden](/recaps/2022/#new-york-city). We made a long weekend out of it and it ended up being one of my favorite trips we’ve ever taken.
-
-[Where we stayed](#where-we-stayed) · [Food & drinks](#food--drinks) · [Things to do](#things-to-do) · [Shopping](#shopping)
 
 ## Where we stayed
 
