@@ -1,5 +1,1042 @@
 [
   {
+    "id": "2132612903681339769",
+    "text": "@signulll Probably true in the long term, but in the short term there are a lot of people that operate steam engines",
+    "date": "2026-12-14 23:05:12 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2132576276225642858",
+    "urls": []
+  },
+  {
+    "id": "2132552565309251761",
+    "text": "@robertcourson Been waiting for this one 🔥",
+    "date": "2026-12-14 19:05:27 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2132548380169589067",
+    "urls": []
+  },
+  {
+    "id": "2131801451324199398",
+    "text": "@TheJonMartin It’s just so flexible and AI-native. It’s an ideal hybrid between “build” and “buy”. \n\nObviously at some scale it may make sense for large orgs to just go with Salesforce or Hubspot, but for most SMBs those are overkill and more costly to customize for their needs",
+    "date": "2026-12-12 17:20:47 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131800417252290705",
+    "urls": []
+  },
+  {
+    "id": "2131799209590595646",
+    "text": "@TheJonMartin Most people today should just start with Attio and shape what they need from there",
+    "date": "2026-12-12 17:11:53 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131785060634546598",
+    "urls": []
+  },
+  {
+    "id": "2131792878686920830",
+    "text": "@chromareel Agreed, it was a natural fit",
+    "date": "2026-12-12 16:46:43 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131788468993016182",
+    "urls": []
+  },
+  {
+    "id": "2131780097749467257",
+    "text": "And it’s live on Product Hunt if you’re into that: \n\nhttps://www.producthunt.com/posts/hipshot",
+    "date": "2026-12-12 15:55:56 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131780095182254127",
+    "urls": [
+      "https://www.producthunt.com/posts/hipshot"
+    ]
+  },
+  {
+    "id": "2131780095182254127",
+    "text": "https://hipshot.camera is $4.99 at launch, no subscription, no ads, just vintage fun.",
+    "date": "2026-12-12 15:55:55 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2131780092712177934",
+    "urls": [
+      "https://hipshot.camera"
+    ]
+  },
+  {
+    "id": "2131780092712177934",
+    "text": "Oops, I built a vintage camera app, with some extra fun for iPhone Duo https://x.com/joshferrara/status/2131780092712177934/video/1",
+    "date": "2026-12-12 15:55:55 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://x.com/joshferrara/status/2131780092712177934/video/1"
+    ]
+  },
+  {
+    "id": "2131572084711305426",
+    "text": "Disappointed by @madeincookware service this week. Ordered a cookware set on Black Friday as a gift. Realized I want to swap to a different/cheaper color. Support can only refund my BF pricing (fair) but won’t let me make swap for the other color or honor same pricing.",
+    "date": "2026-12-12 02:09:22 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2131024714617516371",
+    "text": "@mikaela__caron https://hipshot.camera 📸",
+    "date": "2026-12-10 13:54:19 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2130758598707810675",
+    "urls": [
+      "https://hipshot.camera"
+    ]
+  },
+  {
+    "id": "2130732549156811219",
+    "text": "@TheJonMartin Set up Devin so building is still happening even when I'm not doing it!",
+    "date": "2026-12-09 18:33:21 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2130369374120734808",
+    "urls": []
+  },
+  {
+    "id": "2130353494720700877",
+    "text": "@omarmsimon https://withaux.com gets my vote",
+    "date": "2026-12-08 17:27:07 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2130294796560330942",
+    "urls": [
+      "https://withaux.com"
+    ]
+  },
+  {
+    "id": "2130352017407152304",
+    "text": "@doooyle Claude isn’t amazing at following writing guidance, but this has helped me across agents!\n\nhttps://joshferrara.com/ghostwriter/",
+    "date": "2026-12-08 17:21:15 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2130083693750530092",
+    "urls": [
+      "https://joshferrara.com/ghostwriter/"
+    ]
+  },
+  {
+    "id": "2130305481243529528",
+    "text": "Drop an upvote on our launch at Product Hunt if you’re feeling generous\n\nhttps://www.producthunt.com/posts/issued",
+    "date": "2026-12-08 14:16:20 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2130305478370492447",
+    "urls": [
+      "https://www.producthunt.com/posts/issued"
+    ]
+  },
+  {
+    "id": "2130305478370492447",
+    "text": "Launching https://issued.dev today!\n\nCustomer service for solo devs and small teams, built right into your GitHub or Linear issues.\n\nThe MCP lets your agents add a support form to every new project, and AI Triage preps tickets for work.\n\n$10/mo, unlimited projects & seats.",
+    "date": "2026-12-08 14:16:19 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://issued.dev"
+    ]
+  },
+  {
+    "id": "2129391442980200955",
+    "text": "@johndavidwright @Stearly1 @Uber_Support @lmdorr @Adam__Hobson Wings are worth the risk",
+    "date": "2026-12-06 01:44:16 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2129387528050606258",
+    "urls": []
+  },
+  {
+    "id": "2129254730538901816",
+    "text": "@jullerino @theo is it a known issue that Opencode Go subs don’t report limits in t3 code or did I break something?",
+    "date": "2026-12-05 16:41:02 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2128123874365620464",
+    "text": "@clairejyz Incredible. Where can I get this?",
+    "date": "2026-12-02 13:47:24 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2127831126798725321",
+    "urls": []
+  },
+  {
+    "id": "2127946743639683529",
+    "text": "If you’re a browser power user, I think you’ll appreciate the level of detail and feature depth Rob has put together here. This one isn’t a clone.\n\nI think my current fav feature is the ability to let cloud agents use my local browser (session, cookies, etc) remotely. https://x.com/joshferrara/status/2127946743639683529/photo/1 https://twitter.com/robertcourson/status/2127901122899718375",
+    "date": "2026-12-02 02:03:33 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://x.com/joshferrara/status/2127946743639683529/photo/1",
+      "https://twitter.com/robertcourson/status/2127901122899718375"
+    ]
+  },
+  {
+    "id": "2127773049869025684",
+    "text": "99% of complaints about nerfed models and usage limits come down to one of these:\n\n1. Too many MCPs and skills. If they're more than 6 months old, they're probably dumbing down the latest models.\n2. Your context is too big, or you've drifted past the smart zone.\n3. You're using a",
+    "date": "2026-12-01 14:33:21 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2127169898757411236",
+    "text": "Months ago when Rob was in the early days on this project, I sent him a long wishlist of features. Things I loved in previous browsers, and things I’ve always wished some browser would add. He has since built all of them into Aux, on top of his innovative features I didn’t even https://twitter.com/robertcourson/status/2127163362492797074",
+    "date": "2026-11-29 22:36:39 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/robertcourson/status/2127163362492797074"
+    ]
+  },
+  {
+    "id": "2127064134625972481",
+    "text": "@juanjovn https://hipshot.camera 🎉",
+    "date": "2026-11-29 15:36:23 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2127037155755110633",
+    "urls": [
+      "https://hipshot.camera"
+    ]
+  },
+  {
+    "id": "2126731108192539029",
+    "text": "@theo @jullerino Has there been any talk about extension support in T3 Code browser? I'd love to be able to use my 1P extension there.",
+    "date": "2026-11-28 17:33:03 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2125940015956189323",
+    "text": "@_nghiatran And my dev tool is https://issued.dev",
+    "date": "2026-11-26 13:09:32 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2125939466346852605",
+    "urls": [
+      "https://issued.dev"
+    ]
+  },
+  {
+    "id": "2125939466346852605",
+    "text": "@_nghiatran A fun vintage camera for iPhone and iPhone Duo\n\nhttps://hipshot.camera",
+    "date": "2026-11-26 13:07:21 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2125873331777790005",
+    "urls": [
+      "https://hipshot.camera"
+    ]
+  },
+  {
+    "id": "2125770368157982867",
+    "text": "Anxiously watching your grocery delivery shopper work through your list, waiting to find out if they’re gonna substitute the one ingredient that makes this whole order useless.",
+    "date": "2026-11-26 01:55:25 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2124029634438107368",
+    "text": "Every few months I check back in on @devindevelopers and every time the blow my mind again. They've truly captured the software factory in a box. Only a matter of time before more people realize cloud agents can be this good.",
+    "date": "2026-11-21 06:38:22 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2122852209637425375",
+    "text": "Starting to see the magic after setting up Rex by @superlogical across all my devices. Great ideas are so obvious in hindsight.",
+    "date": "2026-11-18 00:39:42 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2122848289317847139",
+    "text": "@bduffez @markjaquith Sure they do, you can always sideload an ipa or use altstore and sidestore if you want to share with others",
+    "date": "2026-11-18 00:24:07 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2122844519909769389",
+    "urls": []
+  },
+  {
+    "id": "2122843907796975841",
+    "text": "@markjaquith That would be pretty cool for them to offer a small TestFlight-only plan.",
+    "date": "2026-11-18 00:06:42 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2122817577428627630",
+    "urls": []
+  },
+  {
+    "id": "2122842717877162053",
+    "text": "@bduffez @markjaquith Why are you frustrated that they're charging for those services if you don't want them?",
+    "date": "2026-11-18 00:01:59 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2122830629633180048",
+    "urls": []
+  },
+  {
+    "id": "2122828040933884301",
+    "text": "@bduffez @markjaquith Reviewing (even for testflight), hosting, and providing distribution tools to testers. What's the rational for you charging for youtilitics?",
+    "date": "2026-11-17 23:03:39 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2122818902224937284",
+    "urls": []
+  },
+  {
+    "id": "2122816049737343413",
+    "text": "@markjaquith What price do you think they should charge you for their services?",
+    "date": "2026-11-17 22:16:00 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2122742650298323427",
+    "urls": []
+  },
+  {
+    "id": "2121384319130157449",
+    "text": "Ok, the @t3dotcodes sidebar is the future. I didn't want to like it, but it's a game changer and I'm counting down the days til the labs take notice.",
+    "date": "2026-11-13 23:26:49 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2120890199584780797",
+    "text": "@ChristianSelig Updates are pretty reasonable, 1-2 days, sometimes <1. New apps are pretty painful, 10+ days",
+    "date": "2026-11-12 14:43:22 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2120886108678742194",
+    "urls": []
+  },
+  {
+    "id": "2120173514174935068",
+    "text": "@WHUDEY That’s exactly why I built https://mflpro.app, major gaps in the old apps",
+    "date": "2026-11-10 15:15:31 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2119985739995721792",
+    "urls": [
+      "https://mflpro.app"
+    ]
+  },
+  {
+    "id": "2119805235208044694",
+    "text": "Same energy https://x.com/joshferrara/status/2119805235208044694/photo/1",
+    "date": "2026-11-09 14:52:06 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://x.com/joshferrara/status/2119805235208044694/photo/1"
+    ]
+  },
+  {
+    "id": "2115612067487240229",
+    "text": "iPhone Duo friends, I need beta testers! \n\nDM me if you have good opinions :)",
+    "date": "2026-10-29 01:09:57 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2115287625632236012",
+    "text": "@robertcourson You’re holding it wrong",
+    "date": "2026-10-28 03:40:44 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2115276484286013491",
+    "urls": []
+  },
+  {
+    "id": "2114370381326983541",
+    "text": "@PhillyGunson @NetworkChuck FWIW, this vulnerability assumes the attacker is already on your tailnet",
+    "date": "2026-10-25 14:55:56 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2114361970975809749",
+    "urls": []
+  },
+  {
+    "id": "2114123021833093437",
+    "text": "Great app for F1 fans:\n\nhttps://chequered.app",
+    "date": "2026-10-24 22:33:01 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://chequered.app"
+    ]
+  },
+  {
+    "id": "2113018933854752851",
+    "text": "If only they had acquired an award winning weather app team… https://twitter.com/ppkorevaar/status/2112991228711325773",
+    "date": "2026-10-21 21:25:46 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/ppkorevaar/status/2112991228711325773"
+    ]
+  },
+  {
+    "id": "2113011211453526325",
+    "text": "@heynatefox @Railway The worst!",
+    "date": "2026-10-21 20:55:05 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2112947938699903124",
+    "urls": []
+  },
+  {
+    "id": "2112293847648903227",
+    "text": "@poteto @bot So nice! I'm pretending my request inspired this \n\nhttps://x.com/joshferrara/status/2110940313061822891?s=20",
+    "date": "2026-10-19 21:24:32 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2112261641505231330",
+    "urls": [
+      "https://x.com/joshferrara/status/2110940313061822891?s=20"
+    ]
+  },
+  {
+    "id": "2111140407111500131",
+    "text": "@robertcourson @bot https://x.com/joshferrara/status/2111140407111500131/photo/1",
+    "date": "2026-10-16 17:01:10 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2111135858355315077",
+    "urls": [
+      "https://x.com/joshferrara/status/2111140407111500131/photo/1"
+    ]
+  },
+  {
+    "id": "2110940313061822891",
+    "text": "@poteto @ericzakariasson would be super cool to give @bot on iOS some app intents or url scheme so I could directly open a specific bot in voice mode with my action button or a shortcut",
+    "date": "2026-10-16 03:46:04 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2110931408545780190",
+    "text": "Your move, Anthropic https://twitter.com/tesla/status/2110913438293647789",
+    "date": "2026-10-16 03:10:41 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/tesla/status/2110913438293647789"
+    ]
+  },
+  {
+    "id": "2108620768514920811",
+    "text": "@bot @bot let's set this up",
+    "date": "2026-10-09 18:09:02 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2108609764766908772",
+    "urls": []
+  },
+  {
+    "id": "2108269092260155713",
+    "text": "This entire chart is the clearest signal that most people aren’t actually using the frontier capabilities of any of these models https://twitter.com/polymarketmoney/status/2108225179256332475",
+    "date": "2026-10-08 18:51:35 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/polymarketmoney/status/2108225179256332475"
+    ]
+  },
+  {
+    "id": "2108219468963090534",
+    "text": "Where are all the people that were claiming Apple was playing 3D chess by waiting out the AI bubble? https://twitter.com/georgemillo/status/2108166266230043019",
+    "date": "2026-10-08 15:34:24 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/georgemillo/status/2108166266230043019"
+    ]
+  },
+  {
+    "id": "2108019114329485527",
+    "text": "@sweetiepy08 Ha same! I made https://trustcheck.fyi to help older family, curious if you have any ideas to make it more useful",
+    "date": "2026-10-08 02:18:16 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2107900589224993096",
+    "urls": [
+      "https://trustcheck.fyi"
+    ]
+  },
+  {
+    "id": "2108017787834937523",
+    "text": "@MillerLiteCoin @SleeperHQ @MyFantasyLeague Tell them to switch and use https://mflpro.app",
+    "date": "2026-10-08 02:13:00 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2106092221011317131",
+    "urls": [
+      "https://mflpro.app"
+    ]
+  },
+  {
+    "id": "2108017453276000547",
+    "text": "@fantasyferret I’m trying to make this great in https://mflpro.app if you have any suggestions!",
+    "date": "2026-10-08 02:11:40 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2105645199733018806",
+    "urls": [
+      "https://mflpro.app"
+    ]
+  },
+  {
+    "id": "2107454943653236904",
+    "text": "Hey @jetlagthegame I have an idea…\n\ncc @wendoverpro @thewheatgerm @adamhchase https://twitter.com/japantimes/status/2107072021612175857",
+    "date": "2026-10-06 12:56:27 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/japantimes/status/2107072021612175857"
+    ]
+  },
+  {
+    "id": "2107453645264474121",
+    "text": "Hey @jetlagthegame I have an idea… https://twitter.com/japantimes/status/2107072021612175857",
+    "date": "2026-10-06 12:51:18 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/japantimes/status/2107072021612175857"
+    ]
+  },
+  {
+    "id": "2106938291761139775",
+    "text": "@bradleybensmith It’s true, I opted for the inaccurate but commonly accepted version because that’s what I hear said aloud most often, but I was on the fence.",
+    "date": "2026-10-05 02:43:28 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2106909945870553199",
+    "urls": []
+  },
+  {
+    "id": "2106900636801327360",
+    "text": "If you're like me and have been curious if you'd prefer permanent Daylight Savings or Standard Time:\n\nhttps://daylightdecision.com",
+    "date": "2026-10-05 00:13:50 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://daylightdecision.com"
+    ]
+  },
+  {
+    "id": "2106476847248683043",
+    "text": "@SnazzyLabs Hmm seems like something went wrong there, the limit is smaller but not that small. Curious if there’s a cache hit issue or some v1 MCPs killing your context. \n\nFor reference, I’ve got 7 tasks running 6 Astra Max this morning for an hour now and only burned 10% so far.",
+    "date": "2026-10-03 20:09:51 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2106464942723604533",
+    "urls": []
+  },
+  {
+    "id": "2106405334281752968",
+    "text": "RT @Nithya_Shrii: After traveling for awhile, you realize that the aisle seat is actually better than a window seat.",
+    "date": "2026-10-03 15:25:41 +0000",
+    "isReply": false,
+    "isRetweet": true,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2106237241324421224",
+    "text": "@Ren_Simmons Crazy, right? They’ve really found a great balance",
+    "date": "2026-10-03 04:17:44 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2106235249424482551",
+    "urls": []
+  },
+  {
+    "id": "2105784252822593804",
+    "text": "Jev released 15 days ago and already OpenAI, Cloudflare, and Perplexity have decision engine models. Insane market speed right now. \n\nhttps://x.com/OpenAIDevs/status/2105003318917697873?s=20 \n\nhttps://blog.cloudflare.com/clef-decision-models/\n\nhttps://x.com/perplexitydevs/status/2105725598882832414?s=20 https://twitter.com/OpenAIDevs/status/2105003318917697873",
+    "date": "2026-10-01 22:17:44 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://x.com/OpenAIDevs/status/2105003318917697873?s=20",
+      "https://blog.cloudflare.com/clef-decision-models/",
+      "https://x.com/perplexitydevs/status/2105725598882832414?s=20",
+      "https://twitter.com/OpenAIDevs/status/2105003318917697873"
+    ]
+  },
+  {
+    "id": "2105763593673379952",
+    "text": "@bradlawrence https://x.com/joshferrara/status/2105763593673379952/photo/1",
+    "date": "2026-10-01 20:55:38 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2105738409247678937",
+    "urls": [
+      "https://x.com/joshferrara/status/2105763593673379952/photo/1"
+    ]
+  },
+  {
+    "id": "2105503246781432311",
+    "text": "@Ren_Simmons Curious what you think! I think Muse is gonna be the perfect gateway for a lot of non-devs to try out an ai agent",
+    "date": "2026-10-01 03:41:07 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2105486612461391935",
+    "urls": []
+  },
+  {
+    "id": "2105486419691209069",
+    "text": "@Ren_Simmons Obviously still early, but my current experience is:\n\nMuse: personal assistant \n\nGrok Bot: work and/or personal assistant\n\nDot: codex orchestrator, less great assistant",
+    "date": "2026-10-01 02:34:15 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2105484961021079862",
+    "urls": []
+  },
+  {
+    "id": "2105467487286378929",
+    "text": "Muse is going to force a lot of people to reconsider their long-held feelings about Meta & Zuck. It’s very good. https://twitter.com/signulll/status/2105425160115212450",
+    "date": "2026-10-01 01:19:01 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/signulll/status/2105425160115212450"
+    ]
+  },
+  {
+    "id": "2105354955460911276",
+    "text": "@thsottiaux Multiple dots would be great for organization of tasks and focuses.",
+    "date": "2026-09-30 17:51:51 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2105348026416140781",
+    "urls": []
+  },
+  {
+    "id": "2105350895646953495",
+    "text": "@DrewDisneyDude Nah, it's pretty awesome. Looking forward to trying it out.",
+    "date": "2026-09-30 17:35:43 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2104715334540247223",
+    "urls": []
+  },
+  {
+    "id": "2101596921408196928",
+    "text": "@travismarceau @thorstenball Amazing! Thank you",
+    "date": "2026-09-20 08:58:46 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2101550537623916690",
+    "urls": []
+  },
+  {
+    "id": "2101143355648339982",
+    "text": "@jrudansky Just applied! \n\nMy wishlist item: viewing other people’s availability 🤞",
+    "date": "2026-09-19 02:56:27 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2101005736650179023",
+    "urls": []
+  },
+  {
+    "id": "2101035718139072771",
+    "text": "@NetworkChuck It's so good! Surprisingly good, even after coming from terminal.",
+    "date": "2026-09-18 19:48:45 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2101015102375829767",
+    "urls": []
+  },
+  {
+    "id": "2101029656522629413",
+    "text": "@panzer Does this mean we can expect a Disneyland review soon?",
+    "date": "2026-09-18 19:24:40 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2101019513022238877",
+    "urls": []
+  },
+  {
+    "id": "2101017775552495846",
+    "text": "@lindadong Thank you!",
+    "date": "2026-09-18 18:37:27 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2101004860917522891",
+    "urls": []
+  },
+  {
+    "id": "2100368502561317024",
+    "text": "@travismarceau @thorstenball Heard that. Let me know if/when it hits github, I'll drop a PR!",
+    "date": "2026-09-16 23:37:28 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2100367628405801190",
+    "urls": []
+  },
+  {
+    "id": "2100358371081650308",
+    "text": "@travismarceau @thorstenball Just had this realization this week after upgrading to MacOS 27. Great to find Snappy!\n\nAny chance you'll add the Divvy-style option to just draw your own window placement ad-hoc instead of using preset Placements?",
+    "date": "2026-09-16 22:57:13 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2098403898134560961",
+    "urls": []
+  },
+  {
+    "id": "2100332939091304729",
+    "text": "@notkevinzhang @typesafeai @CompleteSkeptic Mine from yesterday didn't make it!\n\nhttps://x.com/joshferrara/status/2100070831095271531?s=20",
+    "date": "2026-09-16 21:16:09 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2100299345220579751",
+    "urls": [
+      "https://x.com/joshferrara/status/2100070831095271531?s=20"
+    ]
+  },
+  {
+    "id": "2100070831095271531",
+    "text": "@notkevinzhang Building an app to help older folks detect catch scam emails and texts before they act on them. Have been work to reduce dependency on subjective LLM outputs, Jev would be fantastic for this.",
+    "date": "2026-09-16 03:54:38 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2100032100892393955",
+    "urls": []
+  },
+  {
+    "id": "2099162216880603242",
+    "text": "@aodhanpmoran @awilkinson People have been using it all summer on the dev and public betas",
+    "date": "2026-09-13 15:44:07 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2099161573411459407",
+    "urls": []
+  },
+  {
+    "id": "2099143374531944716",
+    "text": "@awilkinson And yet, iOS 27 just released with dictation that is still mediocre.",
+    "date": "2026-09-13 14:29:15 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2099133106825384137",
+    "urls": []
+  },
+  {
+    "id": "2098808870600573239",
+    "text": "🏈 Update for @MyFantasyLeague players 🏈 \n\nMFL Pro is now available on:\n\n📱 iPhone\n📱 iPad\n💻 Mac\n🤖 Android\n\nhttps://mflpro.app",
+    "date": "2026-09-12 16:20:03 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://mflpro.app"
+    ]
+  },
+  {
+    "id": "2098789893493170268",
+    "text": "@joshm Long time Arc fan here, trying (again) to make the jump to Dia. Lots of progress since my last attempt!\n\nWho should I bribe for Dia to get an option to hide the entire URL bar? I love/miss/need the fully minimal mode I can get with an Arc window for screensharing.",
+    "date": "2026-09-12 15:04:38 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2098478024521859298",
+    "text": "@WhosMaans @MyFantasyLeague Make sure you hit “Save Lineup” at the bottom once you’ve done all of your substitutions. If the Matchup tab isn’t reflecting the change you can pull down to refresh and it should pull the latest updated lineup again from MFL. \n\nI’ll see about doing an auto refresh after changes https://x.com/joshferrara/status/2098478024521859298/photo/1",
+    "date": "2026-09-11 18:25:23 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2098471689017270746",
+    "urls": [
+      "https://x.com/joshferrara/status/2098478024521859298/photo/1"
+    ]
+  },
+  {
+    "id": "2098188455142396297",
+    "text": "@WhosMaans @MyFantasyLeague The latest version just hit the app store, you should see live scoring once you update the app. \n\nLet me know if you see any other issues!",
+    "date": "2026-09-10 23:14:44 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2098180353684857167",
+    "urls": []
+  },
+  {
+    "id": "2098022431000535511",
+    "text": "@WhosMaans @MyFantasyLeague Yes, it’s actually in the next version that’s waiting on Apple for approval. Hopefully sometime today 🤞",
+    "date": "2026-09-10 12:15:01 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2098014041956347938",
+    "urls": []
+  },
+  {
+    "id": "2097041692318748876",
+    "text": "@robertcourson https://x.com/joshferrara/status/2097041692318748876/photo/1",
+    "date": "2026-09-07 19:17:55 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2096961135836545307",
+    "urls": [
+      "https://x.com/joshferrara/status/2097041692318748876/photo/1"
+    ]
+  },
+  {
+    "id": "2095573688296898631",
+    "text": "@briancromer @MyFantasyLeague Sent you a DM!",
+    "date": "2026-09-03 18:04:35 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2095569040047534174",
+    "urls": []
+  },
+  {
+    "id": "2095493846939431001",
+    "text": "@gupster99 @MyFantasyLeague Shoot me an email and let me know if you’re on iPhone or android: josh @ ferrara . co",
+    "date": "2026-09-03 12:47:20 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2095489109364294118",
+    "urls": []
+  },
+  {
+    "id": "2095480710039506967",
+    "text": "@WhosMaans @MyFantasyLeague Let me know if anything is out of place or you have ideas for improvement! There’s only so much I could test with my own leagues",
+    "date": "2026-09-03 11:55:08 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2095371136473145448",
+    "urls": []
+  },
+  {
+    "id": "2095342700266446974",
+    "text": "@briancromer @MyFantasyLeague Brian! Are you on MFL??",
+    "date": "2026-09-03 02:46:43 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2095337915379335601",
+    "urls": []
+  },
+  {
+    "id": "2095326955310584270",
+    "text": "@teprovichDPT @MyFantasyLeague DMing you!",
+    "date": "2026-09-03 01:44:10 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2095323090267804022",
+    "urls": []
+  },
+  {
+    "id": "2095282452402991189",
+    "text": "Hey @MyFantasyLeague players,\n\nI built the MFL mobile app I've always wanted.\n\nI need a few beta testers, especially dynasty, keeper, IDP, salary-cap, and other unique leagues.\n\niPhone + Android. DM me!\n\nhttps://mflpro.app",
+    "date": "2026-09-02 22:47:19 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://mflpro.app"
+    ]
+  },
+  {
+    "id": "2093815495950524661",
+    "text": "Built an @OmarchyLinux plugin for Slack-style emoji input (inspired by @_matthewpalmer's Rocket)\n\nhttps://github.com/joshferrara/quick-emoji https://x.com/joshferrara/status/2093815495950524661/photo/1",
+    "date": "2026-08-29 21:38:10 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://github.com/joshferrara/quick-emoji",
+      "https://x.com/joshferrara/status/2093815495950524661/photo/1"
+    ]
+  },
+  {
+    "id": "2090187269567025501",
+    "text": "@danielbelfort I love the concept! Any way we could get more automated input methods? Pull my X bookmarks, give me a webhook url I can have my agent POST to, pull from my existing read-it-later feeds, etc.",
+    "date": "2026-08-19 21:20:53 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2090134913366319115",
+    "urls": []
+  },
+  {
+    "id": "2088390704661749857",
+    "text": "RT @robertcourson: This is Joyflow -- an open source native Grok Bot. Mac is out now and mobile soon.\n\na main difference: agents are swappe…",
+    "date": "2026-08-14 22:21:59 +0000",
+    "isReply": false,
+    "isRetweet": true,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2087551725867544788",
+    "text": "@bradgessler 1. Gmail labels, not just folders.\n2. Bulk actions (archive, folder, etc)\n3. Create/manage filter rules \n4. CLI interface for agents",
+    "date": "2026-08-12 14:48:10 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2087391092073480654",
+    "urls": []
+  },
+  {
+    "id": "2086981900946575661",
+    "text": "The funniest part is the angry people in the comments that don’t realize we can already tell they used Claude. https://twitter.com/ns123abc/status/2086922991921664307",
+    "date": "2026-08-11 01:03:54 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/ns123abc/status/2086922991921664307"
+    ]
+  },
+  {
+    "id": "2086217634350092347",
+    "text": "@rfelix http://issued.dev \n\nhttp://mflpro.app\n\nhttps://joshferrara.com/puzzle-points/\n\nhttps://joshferrara.com/Trust-Check/",
+    "date": "2026-08-08 22:26:58 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2086205936000200888",
+    "urls": [
+      "http://issued.dev",
+      "http://mflpro.app",
+      "https://joshferrara.com/puzzle-points/",
+      "https://joshferrara.com/Trust-Check/"
+    ]
+  },
+  {
+    "id": "2086087297787691421",
+    "text": "5 sauces for 40 nuggets is a crazy ratio. This is why consumers don’t care about AI yet. https://twitter.com/jacobtpl/status/2085614333636255870",
+    "date": "2026-08-08 13:49:04 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://twitter.com/jacobtpl/status/2085614333636255870"
+    ]
+  },
+  {
+    "id": "2085797095315734958",
+    "text": "App Store review times are back in crazy town. \n\nI've got three waiting for review. App #2 has been reviewed, rejected, reviewed again, and approved... all before apps #1 and #3 have been reviewed. #1 hit seven days of waiting today.\n\n🙃",
+    "date": "2026-08-07 18:35:54 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2085561526941892854",
+    "text": "@phillipleblanc Isn’t Sol so refreshing? And agreed on both counts. Base Cursor plan is a killer value, you can get so much done with that. And Anthropic seems to be focusing on the wrong things.",
+    "date": "2026-08-07 02:59:50 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2085560254356750405",
+    "urls": []
+  },
+  {
+    "id": "2085436867491889365",
+    "text": "A few thoughts on models lately: http://x.com/i/article/2085396935620399104",
+    "date": "2026-08-06 18:44:29 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "http://x.com/i/article/2085396935620399104"
+    ]
+  },
+  {
+    "id": "2084430220677746689",
+    "text": "@thsottiaux Who should I bribe to get a larger icon set for styling projects in the desktop app sidebar?",
+    "date": "2026-08-04 00:04:26 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": []
+  },
+  {
+    "id": "2077816838843453729",
+    "text": "Everyone in earplugs and orthopedic insoles. Genuine relief that it ended by 10:30 because we've all got work in the morning. Running into music friends you haven't seen in a decade. It really is a vibe.",
+    "date": "2026-07-16 18:05:13 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2077816836066824530",
+    "urls": []
+  },
+  {
+    "id": "2077816836066824530",
+    "text": "If you're not going to 20th anniversary shows for your favorite bands from the mid-2000s, what are you even doing with your life? https://x.com/joshferrara/status/2077816836066824530/photo/1",
+    "date": "2026-07-16 18:05:12 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://x.com/joshferrara/status/2077816836066824530/photo/1"
+    ]
+  },
+  {
+    "id": "2077250139568091258",
+    "text": "@thsottiaux I love how diligent it is in pursuing a goal! With a clearly defined outcome it will chase down the result as long as needed.",
+    "date": "2026-07-15 04:33:21 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2077248807533003257",
+    "urls": []
+  },
+  {
+    "id": "2075567814631465126",
+    "text": "@realAkashAnand Video skills",
+    "date": "2026-07-10 13:08:23 +0000",
+    "isReply": true,
+    "isRetweet": false,
+    "inReplyTo": "2075481808993763833",
+    "urls": []
+  },
+  {
     "id": "2070995733944078365",
     "text": "I realize this probably seems extreme to people that haven’t lived here and also other places, but I’m fairly confident that Baton Rouge has the worst drivers in the entire country.",
     "date": "2026-06-27 22:20:34 +0000",
