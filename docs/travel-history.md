@@ -14,7 +14,7 @@ cmp "$store/candidate.json" public/data/travel-visits.json
 
 The private store holds `history.json` (approved check-in IDs, held IDs and reviewed places) and `manual.json` (independent stops and their evidence). Back up both before editing. If either file is missing, recover the private backup on Josh's machine. The public file cannot recreate the decisions. Investigate any unexpected difference before starting an update.
 
-The expanded December 2026 baseline contains 2,380 Swarm places from 6,503 visits plus 16 reconstructed or post-confirmed stops. Josh reviewed the eight location discrepancies and both Overture matches. Keep these choices across refreshes, even when a newer dataset moves, renames or removes a venue. The old scripts under `~/Downloads/Travel History Review/` were one-off experiments tied to a single export.
+The expanded December 2026 baseline contains all 7,019 venue check-ins at 2,473 Swarm places plus 16 reconstructed or post-confirmed stops. Josh reviewed the eight location discrepancies and both Overture matches. Keep these choices across refreshes, even when a newer dataset moves, renames or removes a venue. The old scripts under `~/Downloads/Travel History Review/` were one-off experiments tied to a single export.
 
 ## A fresh Swarm export
 
@@ -29,7 +29,7 @@ The expanded December 2026 baseline contains 2,380 Swarm places from 6,503 visit
 
 2. Review `pending.json` in the private store. Each new visit, even a repeat, needs a decision. Set `decision` to `include` or `hold`. Held IDs stay out of future imports. Review sharing per check-in, even at a venue that has other private visits. The `closeFriends` setting is eligible for the same review as `public` or unspecified visibility. Hold new private check-ins and unknown sharing modes by default. Never approve every visit to a venue as a unit.
 
-   Keep residences, residential amenities, private workplaces, inferred and unconfirmed activity out. Include reviewed hotels, resorts, public and resort pools, bars and other public destinations. Avoid revealing ongoing travel in real time. Check repeated visits for patterns that could identify home, family or work. Everyday stops, schools and medical facilities are in scope when reviewed. Omit personal reasons, names of people and precise times. Do not bulk approve by category.
+   The historical export was reviewed in full, including the remaining 516 visits. Its approvals apply to those individual check-ins only. Hold new residences, residential amenities and private workplaces for individual review. Exclude inferred and unconfirmed activity. Include reviewed hotels, resorts, public and resort pools, bars and other public destinations. Avoid revealing ongoing travel in real time. Check repeated visits for patterns that could identify home, family or work. Everyday stops, schools and medical facilities are in scope when reviewed. Omit personal reasons, names of people and precise times. Do not bulk approve by category.
 
    For the December 2026 export, the numbered list of explicitly private check-ins is in `~/Downloads/Travel History Review/Private Swarm check-ins.md`. The row-to-ID mapping stays alongside the private review in `expanded/private-row-ids.json`. Never put either file in the repo. A change to these decisions requires explicit direction on the individual records. Record an explicit private exception only in the local history’s `private_approvals` object. Each check-in ID maps to its reviewed `[venue_id, local_year]` pair. This permits a matching private record to pass import validation. Keep every other ID on hold unless separately approved. Never derive an exception from the venue alone.
 
@@ -41,6 +41,8 @@ The expanded December 2026 baseline contains 2,380 Swarm places from 6,503 visit
    ```
 
    Replace the example date with the actual release. `matches.json` contains suggestions only. Copy verified entries into `pending.json` under `places`, keyed by venue ID. Check historical names, city and pin position. For missing IDs try an older release or [Overture Places](https://docs.overturemaps.org/guides/places/). Check record-level licensing. Require confirmation for name and proximity matches. Hold ambiguous stops. Keep `name`, `area`, `lng`, `lat`, `source` (including release and provider), `method` and `reference` (source record ID). Never substitute phone GPS or cached paid Places API results. Archive any prior `matches.json` before matching again.
+
+   When the reviewed place has no reliable venue point, keep a separate, clearly labeled area marker. This export uses 13 block group points and one city point from [2025 Census TIGER/Line](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html). Use the published internal point for the area, retain the source and geography ID privately, and append “Approximate area” to the area label. Omit household names and unit numbers. Never publish raw device coordinates or send the private export to a geocoding service.
 
 4. Build privately. The importer checks decisions against the same export and writes `history.next.json` and `candidate.json`. Existing history is unchanged.
 
@@ -70,7 +72,7 @@ After review, set `approved` to `true` and run `python3 "$tool" build`. This pat
 ## Check and install the candidate
 
 - Inspect additions, removals, moved pins and counts locally. Only six fields may ship, in order — display name, area, longitude and latitude at the reviewed source precision, year or year range, visit count. Keep the open venue coordinates without rounding. Omit a location that should remain private. Keep deliberately approximate manual stops at their documented precision. Keep all private files, backups, credentials, evidence and identifiers outside the checkout, build, chat and external tools.
-- Check the printed compressed size against the previous feed (about 74 KB for the expanded feed). Investigate large increases. Keep [attribution](../src/pages/colophon.astro) and [licenses](../public/data/travel-licenses/) current when adding sources. No live places service is needed.
+- Check the printed compressed size against the previous feed (about 76 KB for the expanded feed). Investigate large increases. Keep [attribution](../src/pages/colophon.astro) and [licenses](../public/data/travel-licenses/) current when adding sources. No live places service is needed.
 - After review, copy only the candidate and test the site. Use the PyArrow environment for the optional matching test.
 
   ```sh
