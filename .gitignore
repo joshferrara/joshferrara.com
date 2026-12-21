@@ -43,3 +43,5 @@ worker-configuration.d.ts
 # superpowers
 .superpowers/
 docs/superpowers/
+
+.env.local
