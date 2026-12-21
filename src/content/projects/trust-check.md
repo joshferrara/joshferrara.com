@@ -5,7 +5,7 @@ url: /Trust-Check/
 status: active
 category: products
 tags: [ios, app]
-sortOrder: 4
+sortOrder: 3
 brandColor: '#0f766e'
 monogram: TC
 ---

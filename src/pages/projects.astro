@@ -1,43 +1,76 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { clientWork } from '../data/clientWork';
+import WorkInProgress from '../components/WorkInProgress.astro';
 import ProjectVisual from '../components/ProjectVisual.astro';
-import { contactHref } from '../lib/editorial';
+import SectionIntro from '../components/SectionIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contactHref, isDiscoverable } from '../lib/editorial';
 export const prerender = true;
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.{jpg,jpeg,png,webp,avif}',{eager:true});
 const coverFor = (id:string) => Object.entries(covers).find(([path])=>path.split('/').pop()!.replace(/\.[^.]+$/,'')===id)?.[1].default;
-const projects = (await getCollection('projects')).sort((a,b)=>a.data.sortOrder-b.data.sortOrder);
+const projects = (await getCollection('projects', isDiscoverable)).sort((a,b)=>a.data.sortOrder-b.data.sortOrder);
 const groups = [{key:'products',label:'Products'},{key:'open-source',label:'Open source'},{key:'fun',label:'Just for fun'}];
-const featured = projects.filter(p=>['issued','clientside'].includes(p.id));
+const stories: Record<string, { deck: string; body: string }> = {
+  hipshot: {
+    deck: 'A camera app for iPhone.',
+    body: 'Fold your phone halfway, look down at the screen, and take a picture. You can pick from three camera styles and put the controls where you want them.',
+  },
+  issued: {
+    deck: 'Customer support, right where the work happens.',
+    body: 'Turn support messages into Linear and GitHub issues, and keep the conversation connected. A smaller support workflow for people who build software.',
+  },
+  'mfl-pro': {
+    deck: 'A fantasy football app for MyFantasyLeague.',
+    body: 'Draft your team, pick up a player off waivers, and follow your matchup live on Sunday. MFL Pro works on iPhone, iPad, Mac, and Android.',
+  },
+};
+const featured = projects.filter(p => stories[p.id]);
 ---
-<BaseLayout title="Projects" description="Useful tools, small experiments, and things Josh Ferrara has built." wide>
-  <header class="page-intro"><p class="eyebrow">The workshop</p><h1>Things I've made.</h1><p>Useful tools, small experiments, and ideas I wanted to exist.</p></header>
+<BaseLayout title="Building" description="Useful tools, small experiments, and things Josh Ferrara has built." wide>
+  <SectionIntro art="computer" title="Things I've made."><p>Useful tools, small experiments, and ideas I wanted to exist.</p></SectionIntro>
   {featured.map((project,index)=><section class:list={['project-feature',{'project-feature--reverse':index===1}]} id={project.id} aria-labelledby={`${project.id}-title`}>
     <div class="project-feature__story">
       <p class="eyebrow">0{index+1} / Selected project</p>
       <h2 id={`${project.id}-title`}>{project.data.title}</h2>
-      <p class="project-feature__deck">{project.id==='issued'?'Customer support, right where the work happens.':'Better conversations with clients.'}</p>
-      <p>{project.id==='issued'?'Turn support messages into Linear and GitHub issues, and keep the conversation connected. A smaller support workflow for people who build software.':'Good work depends on how you communicate it. Clientside gives client-facing teams a place to learn, practice, and get feedback on the conversations that keep projects moving.'}</p>
+      <p class="project-feature__deck">{stories[project.id].deck}</p>
+      <p>{stories[project.id].body}</p>
       <a class="text-link" href={project.data.url}>Explore {project.data.title} <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="project-feature__visual" href={project.data.url} aria-label={`Visit ${project.data.title}`}><ProjectVisual project={project.id as 'issued'|'clientside'}/></a>
+    <a class="project-feature__visual" href={project.data.url} aria-label={`Visit ${project.data.title}`}><ProjectVisual cover={coverFor(project.id)!} priority={index === 0}/></a>
   </section>)}
   <section class="project-index section-block" aria-labelledby="index-title">
-    <div class="project-index__header"><h2 id="index-title">More from the workshop</h2><nav aria-label="Project categories">{groups.map(g=><a href={`#${g.key}`}>{g.label}</a>)}</nav></div>
-    {groups.map(group=><section id={group.key} class="project-group"><h3>{group.label}</h3><div class="project-list">{projects.filter(p=>p.data.category===group.key&&!['issued','clientside'].includes(p.id)).map(project=>{
+    <div class="project-index__header"><h2 id="index-title">More from the workshop</h2><nav aria-label="Project categories">{groups.map(g=><a href={`#${g.key}`}>{g.label}</a>)}<a href="#client-work">Client Work</a></nav></div>
+    {groups.map(group=><section id={group.key} class="project-group"><h3>{group.label}</h3><div class="project-list">{projects.filter(p=>p.data.category===group.key&&!stories[p.id]).map(project=>{
       const cover=coverFor(project.id);
       return <a class="project-row" href={project.data.url || '/about/#sayhello'}>
         {cover&&<Image src={cover} alt="" width={150} widths={[150,300]} sizes="(max-width:600px) 100px, 150px" loading="lazy"/>}
-        <div><h4>{project.data.title} <span aria-hidden="true">↗</span></h4><p>{project.data.description}</p>{project.data.status==='archived'&&<small>Archived project</small>}</div>
+        <div>{project.data.status === 'in-progress' && <WorkInProgress />}<h4 id={project.id}>{project.data.title} <span aria-hidden="true">↗</span></h4><p>{project.data.description}</p>{project.data.status==='archived'&&<small>Archived project</small>}</div>
       </a>;
     })}</div></section>)}
+  </section>
+  <section id="client-work" aria-labelledby="clients-title">
+    <h2 id="clients-title">Client work I’m proud of</h2>
+    <div class="clients">
+      {clientWork.map(client => (
+        <article>
+          <a class="client-image" href={client.href} aria-label={`Visit ${client.name}`}>
+            <Image src={client.image} alt="" widths={[400, 720, 1100]} sizes="(max-width:800px) 92vw, 540px" loading="lazy" />
+          </a>
+          <span class="eyebrow">{client.label}</span>
+          <h3 id={client.name.toLowerCase().replaceAll(' ','-')}><a href={client.href}>{client.name} <span aria-hidden="true">↗</span></a></h3>
+          <p>{client.description}</p>
+        </article>
+      ))}
+    </div>
   </section>
   <p class="project-contact">Have something in mind? <a href={contactHref}>Say hello ↗</a></p>
 </BaseLayout>
 <style>
-  .page-intro .eyebrow { margin-bottom:.75rem; }
-  .project-feature { border-top:1px solid var(--color-border); padding-block:2.5rem; display:grid; grid-template-columns:1fr 1.6fr; align-items:center; gap:3rem; }
+
+  :is(h2,h3,h4)[id] { scroll-margin-top:6rem; }
+  .project-feature { padding-block:2.5rem; display:grid; grid-template-columns:1fr 1.6fr; align-items:center; gap:3rem; }
   .project-feature--reverse { grid-template-columns:1.6fr 1fr; }
   .project-feature--reverse .project-feature__visual { grid-column:1; grid-row:1; }
   .project-feature h2 { margin:1rem 0 .5rem; font-size:2.5rem; }
@@ -53,9 +86,23 @@ const featured = projects.filter(p=>['issued','clientside'].includes(p.id));
   .project-list { display:grid; grid-template-columns:1fr 1fr; gap:0 2rem; }
   .project-row { display:flex; gap:1rem; align-items:center; color:inherit; text-decoration:none; padding:1rem 0; border-bottom:1px solid var(--color-border); }
   .project-row :global(img) { width:125px; aspect-ratio:1.65; object-fit:cover; border-radius:4px; flex-shrink:0; }
+  .project-row :global(.badge) { margin-bottom:.45rem; }
+  @media(max-width:390px) { .project-row :global(img) { width:88px; } }
   h4 { font-size:1.3rem; } h4 span { color:var(--color-accent); font:1rem var(--font-sans); }
   .project-row p { font-size:.9375rem; color:var(--color-text-muted); margin-top:.25rem; line-height:1.4; }
   .project-row:hover h4 { color:var(--color-accent); }
+  #client-work { padding-block:2.75rem 4rem; scroll-margin-top:6rem; }
+  #clients-title { font-size:clamp(1.9rem,4vw,2.5rem); margin-bottom:2rem; }
+  .clients { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:2.4rem 3rem; }
+  .client-image { display:block; overflow:hidden; border-radius:.65rem; margin-bottom:1.1rem; aspect-ratio:1.75; background:var(--color-bg-subtle); }
+  .client-image img { width:100%; height:100%; display:block; object-fit:cover; object-position:top; transition:transform .3s; }
+  .client-image[href="https://alphashakes.com/"] img { object-position:bottom; scale:1.06; }
+  .client-image:hover img { transform:scale(1.025); }
+  .clients h3 { margin:.45rem 0 .6rem; font-size:1.65rem; }
+  .clients a { text-decoration:none; color:inherit; }
+  .clients a:hover { text-decoration:underline; }
+  .clients h3 span { color:var(--color-accent); font:1.25rem var(--font-sans); }
+  .clients p { color:var(--color-text-muted); font-size:1rem; line-height:1.55; max-width:48ch; }
   .project-contact { text-align:center; margin-inline:auto; font-size:1.1rem; }
   @media(max-width:700px) { .project-feature,.project-feature--reverse { grid-template-columns:1fr; gap:1.5rem; } .project-feature__visual,.project-feature--reverse .project-feature__visual { grid-column:1; grid-row:1; } .project-list { grid-template-columns:1fr; } .project-feature h2 { font-size:2rem; } }
 </style>

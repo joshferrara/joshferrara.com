@@ -32,7 +32,7 @@ const projects = defineCollection({
     description: z.string(),
     url: z.string().optional(),
     image: z.string().optional(),
-    status: z.enum(['active', 'archived']).default('active'),
+    status: z.enum(['active', 'in-progress', 'archived']).default('active'),
     category: z.enum(['products', 'open-source', 'fun']).default('fun'),
     tags: z.array(z.string()).default([]),
     year: z.number().optional(),
