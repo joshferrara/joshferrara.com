@@ -98,13 +98,18 @@ function getCachedArtistImage(name: string, lastfmImage: string) {
   return promise;
 }
 
+// Last.fm counts audiobook chapters as tracks, including alternate punctuation.
+function isMusicArtist(name: string) {
+  return !/^c[.\s]*s[.\s]*lewis$/i.test(name.trim());
+}
+
 export async function getTopArtists(period = '7day', limit = 5): Promise<Artist[]> {
   // Fetch extra artists so we still have enough after filtering audiobooks
   const fetchLimit = limit + 10;
   const data = await fetchLastfm('user.gettopartists', { period, limit: String(fetchLimit) });
   if (!data?.topartists?.artist) return [];
 
-  const raw = data.topartists.artist.map((a: any) => ({
+  const raw = data.topartists.artist.filter((a: Artist) => isMusicArtist(a.name)).map((a: any) => ({
     name: a.name,
     playcount: a.playcount,
     url: a.url,
@@ -145,18 +150,21 @@ async function getTrackImage(trackName: string, artistName: string, lastfmImage:
 }
 
 export async function getRecentTracks(limit = 10): Promise<Track[]> {
-  const data = await fetchLastfm('user.getrecenttracks', { limit: String(limit) });
+  const data = await fetchLastfm('user.getrecenttracks', { limit: String(Math.max(limit, 100)) });
   if (!data?.recenttracks?.track) return [];
 
-  const raw = data.recenttracks.track.map((t: any) => ({
-    name: t.name,
-    artist: t.artist?.['#text'] || '',
-    album: t.album?.['#text'] || '',
-    url: t.url,
-    image: usableImage(t.image?.find((i: any) => i.size === 'medium')?.['#text'] || ''),
-    date: t.date?.['#text'] || '',
-    nowPlaying: t['@attr']?.nowplaying === 'true',
-  }));
+  const raw = data.recenttracks.track
+    .filter((t: any) => isMusicArtist(t.artist?.['#text'] || ''))
+    .slice(0, limit)
+    .map((t: any) => ({
+      name: t.name,
+      artist: t.artist?.['#text'] || '',
+      album: t.album?.['#text'] || '',
+      url: t.url,
+      image: usableImage(t.image?.find((i: any) => i.size === 'medium')?.['#text'] || ''),
+      date: t.date?.['#text'] || '',
+      nowPlaying: t['@attr']?.nowplaying === 'true',
+    }));
 
   const images = await Promise.all(
     raw.map((t: Track) => getTrackImage(t.name, t.artist, t.image))

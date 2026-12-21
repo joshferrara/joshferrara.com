@@ -3,6 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Prose from '../components/Prose.astro';
 import yaml from 'js-yaml';
 import podcastsRaw from '../data/podcasts.yaml?raw';
+import SectionIntro from '../components/SectionIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = true;
@@ -28,8 +29,7 @@ episodes.sort((a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf())
 ---
 
 <BaseLayout title="Podcasts" description="Podcast episodes Josh Ferrara has been listening to.">
-  <h1>Podcasts</h1>
-  <p class="page-description">Shows I enjoy and keep coming back to.</p>
+  <SectionIntro art="record" title="Podcasts"><p>Shows I enjoy and keep coming back to.</p></SectionIntro>
 
   <Prose><Content /></Prose>
   {episodes.length > 0 && (
@@ -50,8 +50,7 @@ episodes.sort((a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf())
 </BaseLayout>
 
 <style>
-  h1 { margin-bottom: var(--space-2); }
-  .page-description { color: var(--color-text-muted); margin-bottom: var(--space-8); }
+
   .empty-state { color: var(--color-text-muted); }
   .empty-state code { font-size: var(--text-sm); }
 

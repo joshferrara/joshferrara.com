@@ -1,4 +1,5 @@
 ---
+import SectionIntro from '../components/SectionIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getTopArtists, getRecentTracks } from '../lib/lastfm';
 
@@ -9,8 +10,7 @@ const hasData = topArtistsMonth.length > 0 || recentTracks.length > 0;
 ---
 
 <BaseLayout title="Listening" description="What Josh Ferrara has been listening to, powered by Last.fm." wide>
-  <h1>Listening</h1>
-  <p class="page-description">What I've been listening to, tracked via <a href="https://last.fm/user/joshferrara" target="_blank" rel="noopener noreferrer">Last.fm</a>.</p>
+  <SectionIntro art="record" title="Listening"><p>What I've been listening to, tracked via <a href="https://last.fm/user/joshferrara" target="_blank" rel="noopener noreferrer">Last.fm</a>.</p></SectionIntro>
 
   {!hasData ? (
     <div class="empty-state">
@@ -98,9 +98,7 @@ const hasData = topArtistsMonth.length > 0 || recentTracks.length > 0;
 </BaseLayout>
 
 <style>
-  h1 { margin-bottom: var(--space-2); }
-  .page-description { color: var(--color-text-muted); margin-bottom: var(--space-10); }
-  .page-description a { color: var(--color-accent); }
+
   .empty-state { color: var(--color-text-muted); }
   .empty-state code { font-size: var(--text-sm); }
 

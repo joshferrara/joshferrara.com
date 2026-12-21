@@ -1,4 +1,5 @@
 ---
+import SectionIntro from '../components/SectionIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCurrentlyReading, getReadBooks, getWantToRead } from '../lib/hardcover';
 import { getBooksReading, getBooksRead, getBooksWantToRead, type Book as LocalBook } from '../lib/books';
@@ -14,10 +15,9 @@ const hasData = reading.length > 0 || read.length > 0 || wantToRead.length > 0;
 ---
 
 <BaseLayout title="Reading" description="Books Josh Ferrara is reading, has read, and wants to read." wide>
-  <h1>Reading</h1>
-  <p class="page-description">
+  <SectionIntro art="books" title="Reading"><p>
     Tracked on <a href="https://hardcover.app/@josh.ferrara" target="_blank" rel="noopener noreferrer">Hardcover</a>.
-  </p>
+  </p></SectionIntro>
 
   {!hasData ? (
     <p class="empty-state">The reading shelf is temporarily unavailable. You can still find my books on <a href="https://hardcover.app/@josh.ferrara">Hardcover</a>.</p>
@@ -93,9 +93,7 @@ const hasData = reading.length > 0 || read.length > 0 || wantToRead.length > 0;
 </BaseLayout>
 
 <style>
-  h1 { margin-bottom: var(--space-2); }
-  .page-description { color: var(--color-text-muted); margin-bottom: var(--space-8); }
-  .page-description a { color: var(--color-accent); }
+
   .empty-state { color: var(--color-text-muted); }
 
   .book-section { margin-bottom: var(--space-12); }

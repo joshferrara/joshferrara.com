@@ -1,5 +1,7 @@
 ---
+import SectionIntro from '../components/SectionIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FilmRating from '../components/FilmRating.astro';
 import { getRecentFilms } from '../lib/letterboxd';
 
 export const prerender = true;
@@ -9,11 +11,10 @@ const hasData = films.length > 0;
 ---
 
 <BaseLayout title="Watching" description="Recently watched films, tracked on Letterboxd.">
-  <h1>Watching</h1>
-  <p class="page-description">
+  <SectionIntro art="television" title="Watching"><p>
     Films I've watched recently, tracked on
     <a href="https://letterboxd.com/joshferrara" target="_blank" rel="noopener noreferrer">Letterboxd</a>.
-  </p>
+  </p></SectionIntro>
 
   {!hasData ? (
     <div class="empty-state">
@@ -33,7 +34,7 @@ const hasData = films.length > 0;
           <div class="film-card__info">
             <span class="film-card__title">{film.title}</span>
             {film.year && <span class="film-card__year">{film.year}</span>}
-            {film.rating && <span class="film-card__rating">{'★'.repeat(Math.round(Number(film.rating)))}</span>}
+            {film.rating && <span class="film-card__rating"><FilmRating rating={Number(film.rating)} /></span>}
           </div>
         </a>
       ))}
@@ -42,9 +43,7 @@ const hasData = films.length > 0;
 </BaseLayout>
 
 <style>
-  h1 { margin-bottom: var(--space-2); }
-  .page-description { color: var(--color-text-muted); margin-bottom: var(--space-8); }
-  .page-description a { color: var(--color-accent); }
+
   .empty-state { color: var(--color-text-muted); }
 
   .film-grid {
