@@ -2,40 +2,29 @@
 title: "Santa Barbara"
 region: "California"
 country: "United States"
-coverImage: "https://s3-us-west-2.amazonaws.com/secure.notion-static.com/ed6792eb-d4a8-4d9e-b6a3-7f669b63480d/586F1476-0E8B-40F8-84DC-A541589690B9.jpeg"
-lastUpdated: 2026-06-01
+lastUpdated: 2026-12-20
 ---
-> This list is a work in progress.
 
-## Food & Drink
+I spent a few days in Santa Barbara in August of 2021 and saw a very small sliver of the city. I was there for work and we spent most of the week in meetings. Fortunately for me, the client’s office and our hotel were both right by the beach.
 
-#### Food
-- [La Super-Rica Taqueria](https://la.eater.com/maps/best-santa-barbara-restaurants-california/la-super-rica-taqueria)
-  - Its **alambre** is a great play on the popular Mexico City stir-fry involving grilled tri-tip, bell peppers, onions, and bacon. **Lomito suizo** is a mulita starring grilled marinated pork and molten cheese sandwiched between two tortillas.
-- [Honor Bar](http://www.honorbar.com/locations/montecito/)
-  - Head to this Hillstone Restaurant Group spot for casual bites and thoughtful drinks. You might be thinking of the Honor Bar in Beverly Hills and wondering if it’s Santa Barbara sister location also serves the highly-praised fried chicken sandwich. We’re here to tell you, yes, they do.
-- [Toma Restaurant & Bar](http://tomarestaurant.com/)
-  - While taking in the waterfront, dig into Italian/Mediterranean fare like grilled octopus, roasted lamb meatballs, and cioppino.
-- [Brophy Brothers](https://www.brophybros.com/)
-  - The family-operated bar and restaurant is situated on the harbor so you can grab a seat on the patio, feast on fish and enjoy the view while throwing back a cold one. The menu has an extensive list of fresh seafood but the grilled mahi mahi or Cajun sea bass are not to be missed. They don’t take reservations so expect to wait anywhere from 30-60 minutes for a table.
-- [Helena Avenue Bakery](https://www.helenaavenuebakery.com/)
-  - Pop in for a healthy breakfast or picnic sandwiches and goodies like the Cuban sandwich or Nashville hot chicken sandwich with sides like house pickled veggies or marinated olives.
-- [Boathouse At Hendry’s Beach](https://boathousesb.com/)
+## Where I’d stay
 
-#### Drinks
-- [Test Pilot](http://www.testpilotcocktails.com/)
-  - Cocktail bar Test Pilot reopened in January with its standard bounty of lesser-known rums and an amiable staff. Head in after dinner nearby for a taste of summer served in a speciality mug, and for a seat at the eclectic bar next to some of the city’s most interesting people. It’s a tucked-away tiki lover’s dream.
-- [Milk & Honey](http://milknhoneytapas.com/)
-  - Stop by Milk & Honey for award-winning caliber cocktails.
-- [The Good Lion](http://www.goodlioncocktails.com/)
+The client picked [Hotel Milo](https://www.themilo.com/), which I was pretty excited about before I even saw the place since I have a little boy at home named Milo.
 
-#### Coffee
-- [Dune Coffee Roasters](http://www.dunecoffee.com/)
-  - Opt for Dune’s chico iced americano and a sticky cinnamon roll.
+I’d stay there again. You walk out the front door and the beach is right across the street. We could walk to coffee and dinner and spend most of our time down by the water.
 
-## Activities
+## A walk before work
 
-## Lodging
-- Hotel Milo
+We got up early one morning and went for a run out on [Stearns Wharf](https://stearnswharf.org/). I liked it enough to go back one afternoon and walk it. We even got a workout in on the beach one morning.
 
-## Notes
+If you’ve only got a little time in Santa Barbara, I’d start right there. It’s gorgeous.
+
+## Food and drinks
+
+- **[Chad’s Café](https://www.chadscafe.com/location)** — We walked over here for breakfast one morning. It’s just a few doors down from Hotel Milo.
+- **[Dune Coffee Roasters](https://www.dunecoffee.com/pages/locations)** — We walked over from the office for coffee one day.
+- **[Flor de Maíz](https://flordemaizsb.com/location)** — We had a really good Mexican dinner here, right across from the water. One of my favorite things about Santa Barbara was how much of the dining was out in the open air. Spend an evening down here and you’ll understand why.
+
+We also had a great dinner at Bluewater Grill, but the Santa Barbara location has since closed.
+
+The one place I’m still a little bummed we didn’t get to was [Test Pilot](https://www.google.com/maps/search/?api=1&query=Test+Pilot+211+Helena+Ave+Santa+Barbara+CA). I’ll make time for a tiki drink there next trip.

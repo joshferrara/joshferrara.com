@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { isDiscoverable } from '../../lib/editorial';
+import SectionIntro from '../../components/SectionIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export const prerender = true;
@@ -9,9 +10,8 @@ const allCities = await getCollection('travel');
 const cities = allCities.filter(isDiscoverable).sort((a,b) => a.data.title.localeCompare(b.data.title));
 ---
 
-<BaseLayout title="Travel" description="City guides with recommendations — where to eat, drink, see, stay, and do." wide>
-  <h1>Travel</h1>
-  <p class="page-description">City guides with recommendations for where to eat, drink, see, stay, and do.</p>
+<BaseLayout title="Travel" description="Personal travel guides with favorite places to eat, stay and explore." wide>
+  <SectionIntro art="camera" title="Travel"><p>The places I’d send a friend, what I’d order again and a few things I wish I’d known before I went.</p></SectionIntro>
 
   {cities.length === 0 ? (
     <p class="empty-state">No city guides yet. Check back soon.</p>
@@ -28,8 +28,7 @@ const cities = allCities.filter(isDiscoverable).sort((a,b) => a.data.title.local
 </BaseLayout>
 
 <style>
-  h1 { margin-bottom: var(--space-2); }
-  .page-description { color: var(--color-text-muted); margin-bottom: var(--space-8); }
+
   .empty-state { color: var(--color-text-muted); font-style: italic; }
 
   .city-grid {
@@ -38,7 +37,7 @@ const cities = allCities.filter(isDiscoverable).sort((a,b) => a.data.title.local
     gap: var(--space-4);
   }
 
-  .city-card { text-decoration:none; padding:24px 0; border-top:1px solid var(--color-border); }
+  .city-card { text-decoration:none; padding:24px 0; }
   .city-card h2 { font-family: var(--font-serif); font-size: var(--text-2xl); color: var(--color-text-heading); transition: color var(--transition-fast); }
   .city-card:hover h2 { color: var(--color-accent); }
   .city-card__region { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-1); }

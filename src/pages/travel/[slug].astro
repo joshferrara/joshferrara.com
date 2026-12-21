@@ -8,17 +8,19 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const cities = await getCollection('travel');
+  const listed = cities.filter(isDiscoverable).sort((a, b) => a.data.title.localeCompare(b.data.title));
+  const nextById = new Map(listed.map((city, i) => [city.id, listed[i + 1]]));
   return cities.filter((c) => !c.id.startsWith('_')).map((city) => ({
     params: { slug: city.id },
-    props: { city },
+    props: { city, nextCity: nextById.get(city.id) },
   }));
 }
 
-const { city } = Astro.props;
+const { city, nextCity } = Astro.props;
 const { Content } = await render(city);
 ---
 
-<BaseLayout noindex={!isDiscoverable(city)} title={city.data.title} description={`City guide for ${city.data.title}`}>
+<BaseLayout noindex={!isDiscoverable(city)} title={city.data.title} description={`Travel guide for ${city.data.title}`}>
   <article>
     <header class="city-header">
       <h1>{city.data.title}</h1>
@@ -27,7 +29,10 @@ const { Content } = await render(city);
     </header>
     <Prose><Content /></Prose>
   </article>
-  <div class="back-link"><a href="/travel/">&larr; All Cities</a></div>
+  <nav class="guide-links" aria-label="Travel guides">
+    <a href="/travel/">&larr; All travel guides</a>
+    {nextCity && <a rel="next" href={`/travel/${nextCity.id}/`}>{nextCity.data.title} &rarr;</a>}
+  </nav>
 </BaseLayout>
 
 <style>
@@ -35,5 +40,5 @@ const { Content } = await render(city);
   .city-header h1 { font-size: var(--text-4xl); }
   .city-region { font-size: var(--text-lg); color: var(--color-accent); margin-top: var(--space-1); }
   .city-updated { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-2); }
-  .back-link { margin-top: var(--space-10); padding-top: var(--space-6); border-top: 1px solid var(--color-border-subtle); font-size: var(--text-sm); }
+  .guide-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-10); padding-top: var(--space-6); border-top: 1px solid var(--color-border-subtle); font-size: var(--text-sm); }
 </style>

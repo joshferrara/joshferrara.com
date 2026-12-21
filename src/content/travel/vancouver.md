@@ -1,14 +1,31 @@
 ---
-visibility: unlisted
 title: "Vancouver"
 region: "British Columbia"
 country: "Canada"
-lastUpdated: 2026-06-01
+lastUpdated: 2026-12-21
 ---
-## Food & Drink
 
-## Activities
+I think of Vancouver as [Toronto’s](/travel/toronto/) more European sibling.
 
-## Lodging
+I went with Jason in September of 2013. We were there for all of two nights and somehow managed to eat at two different Cactus Clubs. That should tell you a little about how I felt about the first one.
 
-## Notes
+## Cactus Club Cafe
+
+Our first stop after we landed was [Cactus Club in Richmond](https://www.cactusclubcafe.com/locations/richmond-centre/). The next night we ended up at the one in [Langley](https://www.cactusclubcafe.com/locations/langley/) for a late dinner.
+
+Get the chicken lettuce wraps and the calamari. Here’s the important part. Take some of the chili glaze that comes with the lettuce wraps and dip the calamari in it. You’re welcome!
+
+The ribs and burgers were great, but I’d go back for a steak with the Creole butter.
+
+## A little time in Gastown
+
+I loved Gastown. If you’ve got a little time to wander around, I’d start on Cambie Street. Grab coffee at [Revolver](https://revolvercoffee.ca/pages/contact-us) and you’re a few doors down from [Meat & Bread](https://www.meatandbread.com/cambie) for lunch.
+
+We ate at a place in Gastown called Chill Winston that’s since closed. I went back and looked at my notes and I’d recommended the bison burger and the kangaroo filet. Apparently I had kangaroo in both Vancouver and Toronto that year.
+
+## A few more favorites
+
+- [Japadog](https://japadog.com/location) for a Japanese take on a hot dog.
+- [The Flying Pig](https://theflyingpigvan.com/contact/) for dinner in Yaletown.
+- [White Spot](https://www.whitespot.ca/) for a casual meal.
+- [49th Parallel](https://49thcoffee.com/pages/locations) for coffee. There’s one downtown on Thurlow Street.
