@@ -1,0 +1,23 @@
+{
+  "title": "Better Than Ezra at L’Auberge",
+  "year": 2023,
+  "slug": "better-than-ezra-at-l-auberge",
+  "source": {
+    "type": "notion",
+    "pageId": "39f986eb-0c09-4d0d-96d2-6a4267339b62"
+  },
+  "items": [
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/better-than-ezra-at-l-auberge/001-bte-2.jpeg",
+      "alt": "bte - 2.HEIC",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/better-than-ezra-at-l-auberge/002-bte-1.jpeg",
+      "alt": "bte - 1.HEIC",
+      "caption": ""
+    }
+  ]
+}

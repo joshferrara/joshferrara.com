@@ -12,9 +12,9 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
   <div class="gallery-preview">
     {previews.map(({item, index}) => <button type="button" data-view={index} aria-label={`View ${title}, photo ${index + 1}`}><img src={photoUrl(item.src ?? '', 720)} alt={item.alt ?? `${title}, photo ${index + 1}`} width="720" height="540" loading="lazy" decoding="async" /></button>)}
   </div>
-  <button type="button" class="gallery-open text-link" data-open>See all {media.length} photos{media.some(i => i.type === 'video' || i.type === 'stream') ? ' & videos' : ''} <span aria-hidden="true">↗</span><span class="sr-only"> from {title}</span></button>
+  <button type="button" class="gallery-open text-link" data-open data-view={media.length === 1 ? 0 : undefined}>{media.length === 1 ? 'View photo' : `See all ${media.length} photos`}{media.some(i => i.type === 'video' || i.type === 'stream') ? ' & videos' : ''} <span aria-hidden="true">↗</span><span class="sr-only"> from {title}</span></button>
   <dialog aria-labelledby={`${id}-title`} data-dialog>
-    <header><div><h2 id={`${id}-title`}>{title}</h2>{description && <p>{description}</p>}<p data-position aria-live="polite">{media.length} items</p></div><button type="button" data-close aria-label="Close gallery">×</button></header>
+    <header><div><h2 id={`${id}-title`}>{title}</h2>{description && <p>{description}</p>}<p data-position aria-live="polite">{media.length} {media.length === 1 ? 'item' : 'items'}</p></div><button type="button" data-close aria-label="Close gallery">×</button></header>
     <div class="gallery-grid" data-grid>
       {media.map((item, index) => <button type="button" data-view={index} aria-label={`View ${title}, item ${index + 1}`}>
         {(!item.type || item.type === 'image') ? <img data-src={photoUrl(item.src ?? '', 360)} alt="" width="360" height="270" loading="lazy" /> : <span class="video-label">▶ Video</span>}
@@ -96,6 +96,8 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
   .gallery { margin:1.5rem 0 2.5rem; font-family:var(--font-sans); }
   .gallery-preview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
   .gallery-preview button { padding:0; border:0; border-radius:6px; overflow:hidden; background:var(--color-bg-subtle); cursor:zoom-in; }
+  .gallery-preview button:only-child { grid-column:1 / -1; }
+  .gallery-preview button:only-child img { aspect-ratio:auto; max-height:65vh; object-fit:contain; }
   .gallery-preview img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin:0!important; border-radius:0!important; }
   .gallery-open { margin-top:12px; padding:8px 0; border:0; background:none; font:inherit; font-size:15px; cursor:pointer; }
   dialog { width:min(1000px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:24px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-bg); color:var(--color-text); }

@@ -1,0 +1,23 @@
+{
+  "title": "Luca’s “I Am” Ceremony",
+  "year": 2024,
+  "slug": "luca-s-i-am-ceremony",
+  "source": {
+    "type": "notion",
+    "pageId": "1e9921af-0178-4bfe-923e-19e2714dbaeb"
+  },
+  "items": [
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2024/moments/luca-s-i-am-ceremony/001-img-6707.jpeg",
+      "alt": "IMG_6707.jpeg",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2024/moments/luca-s-i-am-ceremony/002-img-1078.jpeg",
+      "alt": "IMG_1078.jpeg",
+      "caption": ""
+    }
+  ]
+}

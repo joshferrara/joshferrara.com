@@ -1,0 +1,41 @@
+{
+  "title": "Dillon Living in Baton Rouge",
+  "year": 2023,
+  "slug": "dillon-living-in-baton-rouge",
+  "source": {
+    "type": "notion",
+    "pageId": "08c041ff-9d7c-4005-a2cf-b4735e2c985b"
+  },
+  "items": [
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/dillon-living-in-baton-rouge/001-dillon-1.jpeg",
+      "alt": "dillon - 1.HEIC",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/dillon-living-in-baton-rouge/002-dillon-2.jpeg",
+      "alt": "dillon - 2.heic",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/dillon-living-in-baton-rouge/003-dillon-3.jpeg",
+      "alt": "dillon - 3.jpeg",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/dillon-living-in-baton-rouge/004-dillon-4.jpeg",
+      "alt": "dillon - 4.HEIC",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/dillon-living-in-baton-rouge/005-dillon-5.jpeg",
+      "alt": "dillon - 5.HEIC",
+      "caption": ""
+    }
+  ]
+}

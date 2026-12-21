@@ -1,0 +1,142 @@
+---
+import { getImage } from 'astro:assets';
+import { cameraRolls, highlights } from '../lib/recapRoll';
+
+interface Props {
+  year: number;
+  preview?: boolean;
+}
+
+const { year, preview = false } = Astro.props;
+const href = `/recaps/${year}/`;
+const frames = await Promise.all((cameraRolls[year] ?? []).map(async frame => {
+  const [thumb, compact, wide] = await Promise.all(
+    [208, 840, 1800].map(width => getImage({ src: frame.image, width, format: 'webp', quality: 84 }))
+  );
+  return { ...frame, thumb: thumb.src, url: compact.src, srcset: `${compact.src} 840w, ${wide.src} 1800w` };
+}));
+const first = frames[0];
+const Heading = preview ? 'h2' : 'h1';
+---
+<header class:list={['cover', { 'has-roll': first }]} data-recap-cover>
+  {first && (
+    <img class="scene" src={first.url} srcset={first.srcset}
+      sizes="(min-width: 1180px) 1120px, 94vw" alt={first.alt}
+      style={{ objectPosition: first.focus }} fetchpriority="high" />
+  )}
+  <div class="title">
+    <Heading class="headline">Things I loved in <span>{year}</span></Heading>
+    {preview
+      ? <a href={href} class="read">Read the recap <span aria-hidden="true">→</span></a>
+      : !first && highlights[year] && <p>{highlights[year]}</p>}
+  </div>
+  {first && (
+    <div class="roll" data-pagefind-ignore>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <span class="counter">Camera roll · <span data-current>01</span> / {String(frames.length).padStart(2, '0')}</span>
+        <a data-story href={`${href}#${first.story}`}>{first.caption} ↗</a>
+      </div>
+      <div class="frames" role="group" aria-label={`Photos from ${year}`} hidden>
+        {frames.map((frame,i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-label={`Show ${frame.caption}`} data-caption={frame.caption}
+            data-link={`${href}#${frame.story}`} data-src={frame.url}
+            data-srcset={frame.srcset} data-focus={frame.focus} data-alt={frame.alt}>
+            <img alt="" src={frame.thumb} width="104" height="70" />
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+</header>
+<script>
+  function setupRecaps() {
+    for (const cover of document.querySelectorAll<HTMLElement>('[data-recap-cover]')) {
+      const controls = cover.querySelector<HTMLElement>('.frames');
+      const photo = cover.querySelector<HTMLImageElement>('.scene');
+      const story = cover.querySelector<HTMLAnchorElement>('[data-story]');
+      const current = cover.querySelector<HTMLElement>('[data-current]');
+      if (!controls || !photo || !story || !current) continue;
+      controls.hidden = false;
+      const frames = controls.querySelectorAll('button');
+      frames.forEach((button, i) => {
+        button.onclick = () => {
+          const { src, srcset, alt, focus, caption, link } = button.dataset;
+          if (!src || !srcset || !alt || !focus || !caption || !link) return;
+          frames.forEach(frame => frame.setAttribute('aria-pressed', String(frame === button)));
+          photo.srcset = srcset;
+          photo.src = src;
+          photo.alt = alt;
+          photo.style.objectPosition = focus;
+          current.textContent = String(i + 1).padStart(2, '0');
+          story.href = link;
+          story.textContent = caption + ' ↗';
+        };
+      });
+    }
+  }
+  setupRecaps();
+  document.addEventListener('astro:page-load', setupRecaps);
+</script>
+<style>
+  .cover { margin:0 0 clamp(2rem,5vw,4.5rem); }
+  .headline { font:620 clamp(1.8rem,3.3vw,3.2rem)/1 var(--font-serif); letter-spacing:-.045em; }
+  .headline span {
+    display:block; width:fit-content; position:relative; margin:.07em 0 .17em -.035em;
+    font-size:clamp(5.4rem,12vw,10.5rem); font-weight:750; line-height:.95;
+    font-variant-numeric:lining-nums; letter-spacing:-.075em;
+  }
+  .headline span::after {
+    position:absolute; content:''; inset:auto 0 -.015em 3%; height:.043em; background:#efb520;
+    transform:rotate(-3deg); border-radius:70% 55% 85% 45%;
+  }
+  .title p { font-size:1.2rem; color:var(--color-text-muted); max-width:34em; }
+  .has-roll {
+    position:relative; isolation:isolate; display:grid; grid-template-rows:1fr auto;
+    min-height:clamp(29rem,45vw,37rem); padding:clamp(1.35rem,3.6vw,3.25rem);
+    color:#fffaf0; background:#0c211c; border-radius:var(--radius-lg); overflow:hidden;
+  }
+  .scene, .has-roll::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+  .has-roll::after {
+    content:''; z-index:-1;
+    background:linear-gradient(to left, #061c18ce, #061c187d 37%, transparent 66%),
+      linear-gradient(transparent 53%, #041711e8);
+  }
+  .has-roll .title { place-self:center end; padding-block:1rem 2.5rem; }
+  .has-roll .headline { color:inherit; text-shadow:0 2px 14px #04171160; }
+  .read {
+    display:inline-flex; gap:1.1rem; align-items:center; font:700 1rem var(--font-sans);
+    margin-top:.45rem; background:#fffaf0; color:#062f24; padding:.7rem 1.2rem;
+    text-decoration:none; border-radius:2rem;
+  }
+  .cover:not(.has-roll) .read { color:var(--color-accent); background:var(--color-accent-bg); }
+  .read:hover { background:#ffcb46; color:#062f24; }
+  .roll { display:flex; gap:1.25rem; align-items:center; justify-content:space-between; }
+  .caption { display:grid; gap:.25rem; }
+  .counter { font:650 .75rem/1.4 var(--font-sans); letter-spacing:.1em; text-transform:uppercase; font-variant-numeric:tabular-nums; }
+  .counter::before { content:''; display:inline-block; width:.5rem; height:.5rem; margin-right:.55rem; background:#ffcb46; border-radius:50%; }
+  .caption a { color:inherit; font:550 clamp(1.2rem,2.2vw,1.65rem)/1.2 var(--font-serif); letter-spacing:-.025em; text-decoration:none; }
+  .caption a:hover { text-decoration:underline; text-decoration-color:#ffcb46; }
+  .frames:not([hidden]) { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); width:48%; gap:clamp(.6rem,1.25vw,1rem); }
+  button { border:0; background:transparent; cursor:pointer; opacity:.76; padding:0; border-radius:3px; }
+  button img { display:block; width:100%; height:auto; aspect-ratio:1.5; object-fit:cover; border-radius:inherit; }
+  button[aria-pressed="true"],button:hover { opacity:1; outline:2px solid #fffaf0; outline-offset:3px; }
+  .has-roll :is(button,a):focus-visible { outline:3px solid #ffcb46; outline-offset:5px; }
+  @media (prefers-reduced-motion:no-preference) {
+    button { transition:transform .18s,opacity .18s; }
+    button:hover { transform:translateY(-4px) rotate(-2deg); }
+  }
+  @media(max-width:720px) {
+    .has-roll { min-height:clamp(32rem,111vw,40rem); padding:1.3rem; }
+    .scene { height:72%; }
+    .has-roll::after { background:linear-gradient(transparent 24%, #0c211cbe 49%, #0c211c 72%); }
+    .has-roll .title { place-self:end start; padding:0 0 1.5rem; }
+    .has-roll .headline { font-size:clamp(1.35rem,5vw,2rem); }
+    .has-roll .headline span { font-size:clamp(4.4rem,15vw,6.5rem); }
+    .read { font-size:.9rem; padding:.55rem 1rem; }
+    .roll { flex-direction:column; align-items:stretch; gap:1rem; }
+    .frames:not([hidden]) { width:100%; }
+    button img { min-height:2rem; }
+    .counter { font-size:.67rem; }
+  }
+</style>

@@ -1,0 +1,35 @@
+{
+  "title": "Luca’s Kindergarten Graduation",
+  "year": 2023,
+  "slug": "luca-s-kindergarten-graduation",
+  "source": {
+    "type": "notion",
+    "pageId": "b536d8a4-f569-4d19-b8b4-49551ecb1f87"
+  },
+  "items": [
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/luca-s-kindergarten-graduation/001-luca-grad-1.jpg",
+      "alt": "luca-grad - 1.jpg",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/luca-s-kindergarten-graduation/002-69c0da58-f1e5-4f04-907f-4d076cabfa19-1-105-c.jpeg",
+      "alt": "69C0DA58-F1E5-4F04-907F-4D076CABFA19_1_105_c.jpeg",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/luca-s-kindergarten-graduation/003-luca-grad-3.jpeg",
+      "alt": "luca-grad - 3.HEIC",
+      "caption": ""
+    },
+    {
+      "type": "image",
+      "src": "https://images.joshferrara.com/recaps/2023/moments/luca-s-kindergarten-graduation/004-luca-grad-4.jpeg",
+      "alt": "luca-grad - 4.HEIC",
+      "caption": ""
+    }
+  ]
+}

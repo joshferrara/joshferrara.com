@@ -2,7 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prose from '../../components/Prose.astro';
-import { chapterId, snowPhoto, photoUrl } from '../../lib/editorial';
+import RecapRoll from '../../components/RecapRoll.astro';
+import { chapterId, isDiscoverable } from '../../lib/editorial';
+import { cameraRolls } from '../../lib/recapRoll';
 export const prerender = true;
 export async function getStaticPaths() {
   return (await getCollection('recaps')).map(recap => ({ params: { year: String(recap.data.year) }, props: { recap } }));
@@ -10,12 +12,12 @@ export async function getStaticPaths() {
 const { recap } = Astro.props;
 const { Content } = await render(recap);
 const chapters = [...(recap.body ?? '').matchAll(/<Accordion\s+title="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'"));
-const years = (await getCollection('recaps')).sort((a,b) => b.data.year-a.data.year);
+const years = (await getCollection('recaps', isDiscoverable)).sort((a,b) => b.data.year-a.data.year);
 ---
-<BaseLayout title={recap.data.title} description={recap.data.description} image={recap.data.year === 2025 ? snowPhoto : undefined} wide>
+<BaseLayout title={recap.data.title} description={recap.data.description} image={cameraRolls[recap.data.year]?.[0]?.image.src} wide>
   <article>
-    <header class="recap-header"><a class="eyebrow" href="/recaps/">A year worth remembering</a><h1>Things I loved<br/>in <em>{recap.data.year}.</em></h1><p>Moments, meals, books, music, and the little things that made a year.</p></header>
-    {recap.data.year === 2025 && <figure class="recap-cover"><img src={photoUrl(snowPhoto,1600)} width="1600" height="1000" alt="Snow covering our backyard in Baton Rouge" fetchpriority="high"/><figcaption>A rare snow day in Baton Rouge, 2025.</figcaption></figure>}
+    <a class="all-recaps" href="/recaps/" data-pagefind-ignore>← Annual recaps</a>
+    <RecapRoll year={recap.data.year} />
     <div class="recap-layout">
       <aside data-pagefind-ignore><nav aria-label="Chapters in this recap"><span class="eyebrow">In this year</span>{chapters.map(title => <a href={`#${chapterId(title)}`}>{title}</a>)}</nav></aside>
       <div class="recap-body"><Prose><Content /></Prose></div>
@@ -24,13 +26,9 @@ const years = (await getCollection('recaps')).sort((a,b) => b.data.year-a.data.y
   <nav class="other-years" aria-label="More annual recaps"><a href="/recaps/">← All recaps</a><div>{years.filter(r => r.id !== recap.id).map(r => <a href={`/recaps/${r.data.year}/`}>{r.data.year} →</a>)}</div></nav>
 </BaseLayout>
 <style>
-  .recap-header { padding:1rem 0 2.5rem; max-width:780px; }
-  .recap-header h1 { font-size:clamp(3rem,7vw,5.5rem); line-height:1.02; letter-spacing:-.05em; margin:1rem 0 1.5rem; }
-  .recap-header em { font-weight:400; color:var(--color-accent); }
-  .recap-header p { color:var(--color-text-muted); font-size:1.15rem; }
-  .recap-cover { margin:0 0 3rem; }
-  .recap-cover img { display:block; width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; border-radius:8px; }
-  .recap-cover figcaption { margin-top:8px; color:var(--color-text-muted); font-size:14px; }
+  .all-recaps { display:inline-block; margin-bottom:1.5rem; font-size:1rem; font-weight:650; text-decoration:none; }
+  .all-recaps:hover { text-decoration:underline; }
+  .recap-body :global(.chapter h3) { scroll-margin-top:calc(var(--nav-height) + 1.5rem); }
   .recap-layout { display:grid; grid-template-columns:180px minmax(0,740px); gap:60px; }
   aside nav { position:sticky; top:6.5rem; display:flex; flex-direction:column; gap:8px; font-size:15px; max-height:calc(100dvh - 8rem); overflow:auto; }
   aside nav .eyebrow { margin-bottom:8px; }
@@ -39,5 +37,5 @@ const years = (await getCollection('recaps')).sort((a,b) => b.data.year-a.data.y
   .recap-body { min-width:0; }
   .other-years { display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; border-top:1px solid var(--color-border); padding-top:24px; margin-top:48px; }
   .other-years div { display:flex; gap:24px; }
-  @media(max-width:800px) { .recap-layout { grid-template-columns:1fr; gap:32px; } aside nav { position:static; display:flex; flex-direction:row; flex-wrap:wrap; gap:8px 20px; max-height:none; } aside .eyebrow { width:100%; } .recap-cover img { aspect-ratio:4/3; } }
+  @media(max-width:800px) { .recap-layout { grid-template-columns:1fr; gap:32px; } aside nav { position:static; display:flex; flex-direction:row; flex-wrap:wrap; gap:8px 20px; max-height:none; } aside .eyebrow { width:100%; } }
 </style>

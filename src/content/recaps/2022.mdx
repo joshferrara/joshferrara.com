@@ -6,6 +6,9 @@ coverImage: "https://images.unsplash.com/photo-1513151233558-d860c5398176?ixlib=
 ---
 
 import Accordion from '../../components/Accordion.astro';
+import MediaGallery from '../../components/MediaGallery.astro';
+import newOrleansWTheBoysGallery from '../recap-media/2022/new-orleans-w-the-boys.json';
+import miloSBirthdayGallery from '../recap-media/2022/milo-s-birthday.json';
 
 > **Happy New Year!**
 > Inspired by internet friends, I thought it would be fun to document the things I enjoyed in 2022. This isn’t a complete list, just some things that felt worth documenting and looking back on later. Enjoy!
@@ -17,7 +20,7 @@ import Accordion from '../../components/Accordion.astro';
 
 Before my son, Luca, started kindergarten in August, we took the boys for a weekend trip to New Orleans. They love cities, and the hotel might have been their favorite part. Traveling with them is so fun lately.
 
-*Pictures: 19 media items kept in the original Notion picture page.*
+<MediaGallery gallery={newOrleansWTheBoysGallery} />
 
 ### New York City
 
@@ -27,9 +30,7 @@ We went to see John Mayer at Madison Square Garden with 4 of our best friends, a
 
 Milo turned 3 this year, and he was old enough to get excited and enjoy his party. There’s a photo of him blowing out his candle that may be my single favorite photo of the year.
 
-### The Photo
-
-*This imported Notion page is empty; add details later.*
+<MediaGallery gallery={miloSBirthdayGallery} />
 
 ### Visiting San Francisco
 
