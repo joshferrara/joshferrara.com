@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josh Ferrara • Baton Rouge, LA</title>
+<style>
+@font-face{font-family:Fraunces;src:url(fraunces.woff2)}
+@font-face{font-family:DM;src:url(dm-sans.woff2)}
+:root{--ink:#062f24;--accent:#215c41;--rule:#d9d9cb;--sun:#ffcb46;background:#fffaf0;color:var(--ink);font:16px DM, sans-serif}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5%;max-width:1350px}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,footer,.bar,.item{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:32px 0 0;font-weight:650;font-size:15px}
+.place,.hello{display:flex;align-items:center;gap:9px}
+time{font-weight:450;color:#5d6372;font-variant-numeric:tabular-nums}
+.hello{border:1.6px solid;border-radius:30px;padding:9px 18px;box-shadow:0 2px;transition:.2s}
+.hello:hover{background:var(--sun);color:var(--ink);transform:rotate(-3deg)}
+main{max-width:790px;margin:0 auto;text-align:center}
+.spot{display:block;width:106px;aspect-ratio:1;background:url(forest.png) 0 0 /300% 200%;mix-blend-mode:multiply;transition:transform .27s cubic-bezier(.2,.85,.3,1.6)}
+.face{position:relative;width:146px;margin:-18px auto 4px;transform:rotate(-8deg)}
+.face:hover{transform:rotate(8deg)}
+.face svg{position:absolute;top:21%;right:-5%;width:24%}
+h1,h2,.item b{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 70,"opsz" 120,"WONK" 1}
+h1{font-size:clamp(56px,9vw,118px);letter-spacing:-.046em;word-spacing:.055em;line-height:1.02;margin:0;font-weight:770}
+p{max-width:630px;margin:22px auto 0;font-size:clamp(19px,2vw,23px);line-height:1.55;letter-spacing:-.028em;text-wrap:balance}
+p a,.bar a{color:var(--accent);font-weight:620;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line,#8fab91);text-decoration-thickness:1.5px}
+p a:hover,.bar a:hover{background:#ffdf89;color:var(--ink);text-decoration:none}
+nav{display:flex;justify-content:space-between;margin:48px auto 42px;max-width:746px}
+nav a{width:19%;display:grid;justify-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.025em}
+nav a:hover .spot,nav a:focus-visible .spot{transform:translateY(-7px) rotate(-9deg) scale(1.08)}
+nav a:nth-child(even):hover .spot{transform:translateY(-7px) rotate(8deg) scale(1.08)}
+nav span{position:relative}
+nav [aria-current] span:after{content:"";position:absolute;inset:auto -5px -7px;border-top:5px solid #efb520;transform:rotate(-3deg);border-radius:100% 60% 40% 100%}
+section{text-align:left;border-top:2px solid;padding:26px 0 32px}
+.bar{margin-bottom:15px}
+h2{font-size:34px;letter-spacing:-.026em;margin:0;font-weight:640}
+.bar a{font-size:15px}
+.item{border-top:1px solid var(--rule);padding:18px 0}
+.item b{font-size:23px;letter-spacing:-.016em;font-weight:530}
+.item small{margin-left:auto;color:#555e70;font-size:14px}
+.item i{font:20px DM;transition:transform .2s}
+.item:hover i{transform:translateX(4px)}
+footer{font-size:15px;max-width:790px;margin:auto;padding:24px 0 60px;border-top:2px solid;flex-wrap:wrap;font-weight:600}
+footer a:last-child{margin-left:auto}
+@media(max-width:730px){
+body{padding:0 4%}header{padding-top:18px;font-size:13px}.hello{padding:7px 12px}.place{gap:5px}.place svg{width:20px}time{display:none}
+.face{margin:31px auto 7px;width:115px}h1{font-size:14.1vw}p{font-size:18px;margin-top:18px}
+nav{margin:32px auto 31px}nav a{font-size:clamp(11px,3.35vw,17px);gap:5px}
+nav .spot{width:min(16vw,90px)}h2{font-size:26px}.bar a{font-size:13px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:14px 0}.item small{margin:0;grid-row:2}.item i{grid-area:1/2/3/3}.item b{font-size:21px}footer{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[data-palette="navy"]{--ink:#101f40;--accent:#264db1;--line:#94abdb}
+[data-palette="sage"] nav a:is(:nth-child(2),:nth-child(4),:nth-child(5)) .spot{background-image:url(forest-sage.png)}
+[data-palette="navy"] .spot{background-image:url(spots.png)}
+[data-look="a"] .face,[data-look="b"] .face,[data-look="c"] .face{background-image:url(portraits.png);background-size:300% 100%}
+[data-look="a"] .face{background-position:3% 0;transform:rotate(-3deg)}
+[data-look="b"] .face{background-position:48.5% 0;transform:rotate(-3deg)}
+[data-look="c"] .face{background-position:96.5% 0;transform:rotate(-5deg)}
+[data-look] .face:hover{transform:rotate(6deg)}
+aside{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding-top:14px}
+aside[hidden]{display:none}
+aside button{cursor:pointer;color:inherit;font:600 13px DM,sans-serif;border:1px solid var(--rule);background:transparent;border-radius:20px;padding:7px 12px}
+aside button[aria-pressed=true]{background:var(--ink);color:white}
+
+[data-look^="A"] .face,[data-look^="B"] .face{background-size:300% auto;background-repeat:no-repeat;background-position:0 center;transform:none}
+[data-look^="A"] .face{background-image:url(engraved.png)}
+[data-look^="B"] .face{background-image:url(brush.png)}
+[data-look$="2"] .face{background-position:50% center}
+[data-look$="3"] .face{background-position:100% center}
+[data-look="photo"] .face{background:url(josh.jpg) center/cover;border-radius:50%;mix-blend-mode:normal;transform:none}
+
+[data-look^="B-new"] .face{background-image:url(brush-adjusted.png)}
+[data-palette="navy"]:not([data-look="photo"],[data-look="green"]) .face::before{
+ content:"";position:absolute;inset:0;background:inherit;background-color:white;filter:url(#navy-ink)
+}
+aside{flex-direction:column;align-items:center;gap:8px}
+aside div,details>div{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+aside summary{cursor:pointer;text-align:center;font-size:13px;margin-bottom:5px}
+</style>
+<link rel="stylesheet" href="night.css">
+<script>
+const deviceTheme = matchMedia('(prefers-color-scheme: dark)')
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  document.querySelector('.theme')?.setAttribute('aria-pressed', String(dark))
+}
+setTheme(location.hash === '#dark' || (location.hash !== '#light' && deviceTheme.matches))
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="navy-ink" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values=".937 0 0 0 .063  .878 0 0 0 .122  .749 0 0 0 .251  0 0 0 1 0"/>
+</filter>
+<clipPath id="paper-pen" clipPathUnits="objectBoundingBox">
+  <path transform="scale(0.0047169811320754715)" d="M 9 129 C 22 108 38 114 49 94 S 70 65 86 65 C 108 65 131 6 163 6 C 187 6 202 27 190 49 C 180 69 151 89 149 104 C 147 123 198 147 197 167 C 196 194 177 202 153 199 C 115 194 91 211 64 211 C 50 211 43 202 31 185 C 17 165 -3 148 9 129 Z"/>
+</clipPath>
+<clipPath id="paper-computer" clipPathUnits="objectBoundingBox">
+  <path transform="scale(0.0047169811320754715)" d="M 10 140 L 17 73 C 19 53 43 29 66 26 L 124 22 C 154 20 190 37 190 67 C 190 90 166 95 165 111 C 164 130 198 124 206 163 C 212 192 190 203 167 192 C 146 182 97 204 62 205 C 36 206 7 166 10 140 Z"/>
+</clipPath>
+<clipPath id="paper-record" clipPathUnits="objectBoundingBox">
+  <path transform="scale(0.0047169811320754715)" d="M 4 103 L 12 51 C 15 36 22 29 39 27 L 93 15 C 123 8 131 24 155 17 C 184 8 203 26 202 60 C 201 87 181 90 184 104 C 187 116 201 113 193 151 C 188 177 181 181 156 186 L 85 204 C 66 209 58 199 35 185 C 12 172 10 168 10 145 C 10 129 1 122 4 103 Z"/>
+</clipPath>
+<clipPath id="paper-camera" clipPathUnits="objectBoundingBox">
+  <path transform="scale(0.0047169811320754715)" d="M 1 133 C 1 95 14 47 44 42 C 68 37 84 49 111 47 C 138 45 167 26 186 55 C 197 71 207 100 207 132 C 207 169 185 195 143 187 C 106 180 102 177 69 184 C 24 194 1 171 1 133 Z"/>
+</clipPath>
+<clipPath id="paper-books" clipPathUnits="objectBoundingBox">
+  <path transform="scale(0.0047169811320754715)" d="M 2 166 C 5 141 8 111 20 94 C 32 77 50 86 55 64 C 61 34 78 2 105 2 C 125 2 129 19 142 30 C 158 44 159 54 165 70 C 169 81 182 79 186 99 L 199 161 C 203 179 195 185 177 190 L 133 203 C 114 209 98 206 81 203 L 23 195 C 7 193 0 183 2 166 Z"/>
+</clipPath>
+<clipPath id="paper-portrait" clipPathUnits="objectBoundingBox">
+  <path transform="scale(0.003424657534246575) translate(-34 -16)" d="M 114 230 C 93 230 88 195 88 177 Q 88 165 94 161 L 90 138 Q 80 123 86 106 Q 81 81 102 68 Q 109 43 131 35 Q 152 15 173 18 C 183 18 187 37 222 47 Q 270 56 275 99 Q 279 125 268 163 Q 281 167 274 194 Q 269 227 251 230 C 239 274 211 304 181 304 Q 135 303 114 230 Z"/>
+</clipPath>
+</svg>
+<aside aria-label="Compare homepage portraits" hidden>
+<div role="group" aria-label="Palette">
+<button data-color="green">Forest</button>
+<button data-color="navy">Original blue</button>
+<button data-color="sage">Forest + sage</button>
+</div>
+<div role="group" aria-label="Portrait">
+<button data-key="photo">Photo</button>
+<button data-key="A3">A3</button>
+<button data-key="B-new1">B1 adjusted</button>
+<button data-key="B-new2">B2 adjusted</button>
+</div>
+<details><summary>Earlier portraits</summary><div>
+<button data-key="A1">A1</button>
+<button data-key="A2">A2</button>
+<button data-key="B1">B1</button>
+<button data-key="B2">B2</button>
+<button data-key="B3">B3</button>
+<button data-key="a">A · Engraved</button>
+<button data-key="b">B · Brush</button>
+<button data-key="c">C · Minimal</button>
+<button data-key="green">Original</button>
+</div></details>
+</aside>
+<script>
+const picker=document.querySelector('aside')
+picker.hidden=location.hash!=='#compare'
+function bindOptions(attribute, property, initial){
+ const options=picker.querySelectorAll('[data-'+attribute+']')
+ function select(value){
+  document.documentElement.dataset[property]=value
+  for(const button of options)button.setAttribute('aria-pressed',button.dataset[attribute]===value)
+ }
+ for(const button of options)button.onclick=()=>select(button.dataset[attribute])
+ select(initial)
+}
+bindOptions('key','look','B-new2')
+bindOptions('color','palette','sage')
+</script>
+<header>
+<div class="place"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="#ffcb46" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3" fill="#0c211c" stroke="none"/></svg>Baton Rouge, LA <time></time></div>
+<button class="theme" aria-label="Dark mode" type="button">
+  <svg class="moon" viewBox="0 0 24 24" fill="#ffcb46" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="#ffcb46" stroke="#ffcb46" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+</button>
+<script>
+const themeButton = document.querySelector('.theme')
+themeButton.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'))
+let manualTheme = ['#dark','#light'].includes(location.hash)
+themeButton.onclick = () => {
+  manualTheme = true
+  setTheme(document.documentElement.dataset.theme !== 'dark')
+}
+deviceTheme.onchange = event => { if (!manualTheme) setTheme(event.matches) }
+</script>
+<a class="hello" href="mailto:joshferrara@gmail.com">Say hello <span>↗</span></a>
+</header>
+<main>
+<a class="spot face" href="/about/" aria-label="About Josh"><svg viewBox="0 0 40 50" fill="none" stroke="#edac13" stroke-width="5" stroke-linecap="round"><path d="M3 17 10 3M13 26 31 15M18 38 36 40"/></svg></a>
+<h1>Josh Ferrara</h1>
+<p>Hey, I’m Josh. I’m a husband, dad, musician, and <a href="https://letsmake.com">product strategist at Make</a>. I <a href="/writing/">write</a>, <a style="white-space:nowrap" href="/projects/">build things</a>, and <a href="/recaps/">keep track of the stuff I love</a>.</p>
+<nav aria-label="Browse by interest">
+<a href="/writing/" aria-current="true"><i class="spot" style="background-position:50% 0"></i><span>Writing</span></a>
+<a href="/projects/"><i class="spot" style="background-position:100% 0"></i><span>Projects</span></a>
+<a href="/listening/"><i class="spot" style="background-position:0 100%"></i><span>Listening</span></a>
+<a href="/recaps/"><i class="spot" style="background-position:50% 100%"></i><span>Life</span></a>
+<a href="/reading/"><i class="spot" style="background-position:100% 100%"></i><span>Library</span></a>
+</nav>
+<section aria-live="polite"></section>
+</main>
+<footer><a href="/about/">About me</a><a href="/travel/">Travel</a><a href="/favorites/">Favorites</a><a href="/explore/">Explore everything →</a></footer>
+<script>
+const entries=[
+ ['Recent writing','All writing',[
+ ['A Little Late to Country Music','May 17, 2026','/writing/a-little-late-to-country-music/'],
+ ['AI That Actually Works','Apr 26, 2026','/writing/ai-that-actually-works/'],
+ ['Sharp Tools and Interesting Problems','Mar 29, 2026','/writing/sharp-tools-and-interesting-problems/']]],
+ ['Things I’ve made','All projects',[
+ ['Issued','Support for Linear & GitHub','https://issued.dev'],
+ ['Life Clock','Your place in time','https://lifeclockapp.com'],
+ ['Puzzle Points','Jigsaw puzzle scorekeeping','/puzzle-points/']]],
+ ['In rotation','Listening history',[
+ ['Hayley Williams','64 plays','/listening/'],['deadmau5','61 plays','/listening/'],['Underoath','39 plays','/listening/']]],
+ ['Life lately','All recaps',[
+ ['Things I Loved in 2025','Year in review','/recaps/2025/'],['Places worth a visit','Travel notes','/travel/'],['A few of my photos','Flickr ↗','https://flickr.com/joshferrara']]],
+ ['Books & movies','All books',[
+ ['The Secret Life of Groceries','Reading · Benjamin Lorr','/reading/'],['That Thing You Do!','Watched · ★★★★★','/watching/'],['Project Hail Mary','Watched · ★★★★★','/watching/'],['Film diary','All movies','/watching/']]]
+]
+const choices=[...document.querySelectorAll('nav a')]
+function select(index){
+ choices.forEach((a,i)=>i===index?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))
+ const [title,all,items]=entries[index]
+ document.querySelector('section').innerHTML='<div class="bar"><h2>'+title+'</h2><a href="'+choices[index].getAttribute('href')+'">'+all+' →</a></div>'+items.map(([name,meta,url])=>'<a class="item" href="'+url+'"><b>'+name+'</b><small>'+meta+'</small><i>→</i></a>').join('')
+}
+choices.forEach((link,i)=>link.onclick=e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();select(i)}})
+select(0)
+function tick(){document.querySelector('time').textContent=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'}).format(new Date())}
+tick();setInterval(tick,10000)
+</script>
+<script src="../links.js"></script></body></html>

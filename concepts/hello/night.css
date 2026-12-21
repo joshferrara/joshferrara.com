@@ -1,0 +1,73 @@
+.theme {
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  margin-left:auto;
+  padding:0;
+  color:inherit;
+  border:1px solid var(--rule);
+  background:transparent;
+  border-radius:50%;
+  cursor:pointer;
+}
+.theme:hover {border-color:currentColor}
+.theme svg {width:21px;height:21px}
+.theme .sun, [data-theme="dark"] .moon {display:none}
+[data-theme="dark"] .sun {display:block}
+@media (max-width:730px) {
+  .theme {width:35px;height:35px}
+  header {gap:8px}
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  background:#0c211c;
+  --ink:#fcf4df;
+  --accent:#a8d7b6;
+  --line:#618d75;
+  --rule:#355047;
+}
+:root[data-theme="dark"][data-palette="navy"] {
+  background:#101b30;
+  --accent:#b1c9ff;
+  --line:#6989b8;
+  --rule:#384764;
+}
+[data-theme="dark"] :is(time,.item small) {color:#b4c4bc}
+[data-theme="dark"] :is(.hello:hover,p a:hover,.bar a:hover,aside button[aria-pressed=true]) {color:#092a1e}
+[data-theme="dark"] :is(section,footer) {border-color:var(--line)}
+[data-theme="dark"] .hello {box-shadow:0 2px var(--line)}
+[data-theme="dark"] .spot {mix-blend-mode:normal}
+[data-theme="dark"] .face svg {stroke:#ffcd54}
+[data-theme="dark"] .place svg {stroke:var(--sun)}
+
+/* Scale the rounded paper silhouettes with the original sprite cells. */
+[data-theme="dark"] nav .spot {
+  background-color:#fff7e5;
+  background-blend-mode:multiply;
+}
+[data-theme="dark"] nav a[href="/writing/"] .spot {clip-path:url(#paper-pen)}
+[data-theme="dark"] nav a[href="/projects/"] .spot {clip-path:url(#paper-computer)}
+[data-theme="dark"] nav a[href="/listening/"] .spot {clip-path:url(#paper-record)}
+[data-theme="dark"] nav a[href="/recaps/"] .spot {clip-path:url(#paper-camera)}
+[data-theme="dark"] nav a[href="/reading/"] .spot {clip-path:url(#paper-books)}
+
+/* Keep the gold rays outside the portrait's paper edge. */
+:root[data-theme="dark"]:not([data-look="photo"]) .face {
+  --portrait:url(brush-adjusted.png);
+  background-image:none;
+}
+:root[data-theme="dark"]:not([data-look="photo"]) .face::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:inherit;
+  background-image:var(--portrait);
+  background-color:#fff7e5;
+  background-blend-mode:multiply;
+  clip-path:url(#paper-portrait);
+}
+:root[data-theme="dark"][data-look^="A"] .face {--portrait:url(engraved.png)}
+:root[data-theme="dark"]:is([data-look="B1"],[data-look="B2"],[data-look="B3"]) .face {--portrait:url(brush.png)}
+:root[data-theme="dark"]:is([data-look="a"],[data-look="b"],[data-look="c"]) .face {--portrait:url(portraits.png)}
+:root[data-theme="dark"][data-look="green"] .face {--portrait:url(forest.png)}

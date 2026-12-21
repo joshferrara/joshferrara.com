@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josh Ferrara • Homepage studies</title>
+<style>
+body{margin:0;background:#212123;color:white;font:14px system-ui}
+nav{display:flex;gap:4px;align-items:center;justify-content:center;height:52px}
+button,a{background:none;border:0;color:#ccc;padding:7px 12px;cursor:pointer;font:inherit;border-radius:7px;text-decoration:none}
+button:hover,a:hover{background:#363639;color:white}
+[aria-pressed=true]{background:white;color:#171717}
+iframe{width:100%;border:0;display:block;height:calc(100dvh - 52px);margin:auto;background:white}
+[hidden]{display:none}
+@media(max-width:600px){button,a{padding:7px 6px;font-size:12px}}
+</style></head>
+<body><nav aria-label="Choose a homepage"><button>Illustrated</button><button>Camera Roll</button><button>Index</button><a target="_blank" rel="noopener">Open ↗</a></nav>
+<script>
+const ids=['hello','film','indexed']
+const options=[...document.querySelectorAll('button')]
+const frames=ids.map((id,i)=>{
+ const iframe=document.createElement('iframe')
+ iframe.title=options[i].textContent
+ iframe.src=id+'/index.html'
+ options[i].onclick=()=>{location.hash=id}
+ return document.body.appendChild(iframe)
+})
+function change(){
+ const current=Math.max(ids.indexOf(location.hash.slice(1)),0)
+ frames.forEach((el,i)=>{
+  el.hidden=current!==i
+  options[i].setAttribute('aria-pressed',i===current)
+ })
+ document.querySelector('a').href=frames[current].src
+}
+window.onhashchange=change
+change()
+</script></body></html>

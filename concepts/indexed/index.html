@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josh Ferrara • Personal Index</title>
+<style>
+*{box-sizing:border-box}
+:root{--red:#ff4825;--ink:#141411;--paper:#f8f8f4;--rule:#d6d6cf}
+body{margin:0 auto;color:var(--ink);background:var(--paper);width:min(91%,1430px);font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;padding:0;cursor:pointer;border:none;background:none}
+::selection{background:#ffb7a6}
+a:focus-visible,button:focus-visible{outline:2px solid #cf2a10;outline-offset:4px}
+.mono,small,footer{font:12px/1.25 "SFMono-Regular",Consolas,"Liberation Mono",monospace;text-transform:uppercase;letter-spacing:.015em}
+header,header div,nav,footer,.tools,.tabs,.switch{display:flex;align-items:center}
+header,footer,.tools{justify-content:space-between}
+header{height:64px;border-bottom:1px solid}
+header div{gap:12px}nav{gap:26px}
+.dot{display:inline-block;background:var(--red);height:10px;width:10px;border-radius:50%}
+time{color:#62625d}
+h1{display:flex;align-items:center;margin:2.45% 0 3.65%;justify-content:space-between}
+h1 .name{width:84.3%;display:block;overflow:visible}
+.sun{width:12.7%;transform:rotate(10deg);overflow:visible}
+.rays{transform-origin:center;animation:turn 65s linear infinite}
+.eyes{transform-origin:center}
+.sun:hover .eyes{animation:blink .5s ease}
+@keyframes turn{to{transform:rotate(360deg)}}@keyframes blink{50%{transform:scaleY(.03)}}
+main{display:grid;grid-template-columns:25% 1fr;gap:7%;padding-top:28px;border-top:2px solid}
+aside{align-self:start;position:sticky;top:28px}
+aside img{display:block;width:60%;max-width:205px;aspect-ratio:1;object-fit:cover}
+aside p{font-size:clamp(22px,1.95vw,31px);line-height:1.12;letter-spacing:-.037em;font-weight:500;margin:24px 0 26px;max-width:14em}
+aside p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+aside .mono{display:inline-flex;gap:8px;align-items:center}
+aside .mono:before{content:"";background:var(--red);width:16px;height:2px}
+nav a:hover,aside a:hover,footer a:hover,.more:hover{color:#c22a0f}
+.tools{padding:0 0 18px;border-bottom:1px solid;gap:18px}
+.tabs{gap:clamp(16px,1.95vw,33px);flex-wrap:wrap}
+.tabs button{font-size:clamp(15px,1.23vw,20px);font-weight:500;letter-spacing:-.035em;color:#61615d;padding:4px 0}
+.tabs button[aria-pressed=true],.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{font-weight:700}
+.tabs button[aria-pressed=true]:before{content:'';display:inline-block;width:.58em;height:.58em;background:var(--red);border-radius:50%;margin-right:.35em;vertical-align:.06em}
+.switch{gap:14px}
+.switch button{display:flex;color:#888883;padding:5px 0}
+.switch [aria-pressed=true],.switch button:hover{color:var(--ink)}
+.entry{display:grid;align-items:center;grid-template-columns:84px minmax(0,1fr) 16% 14% 25px;gap:12px;padding:15px 0;border-bottom:1px solid var(--rule)}
+.entry[hidden]{display:none}
+.art{display:grid;place-items:center;position:relative;height:62px;width:72px}
+.art>*{grid-area:1/1}
+.art img,.art svg{max-height:100%;max-width:100%;display:block;box-shadow:0 2px 4px #0002,0 1px 1px #0001;border-radius:2px;transition:transform .25s ease}
+.art img{height:62px}
+.Projects img{height:auto;width:100%;border-radius:4px}
+.Listening img{height:53px;margin-right:16px;z-index:1}
+.Listening .art:before{content:"";width:51px;height:51px;background:radial-gradient(circle,var(--paper) 2%,var(--red) 3% 27%,transparent 28%),repeating-radial-gradient(circle,#161616 0 1px,#383838 1px 2px);border-radius:100%;grid-area:1/1;justify-self:end;transition:transform .25s}
+.art svg{height:58px;transform:rotate(-6deg)}
+strong{display:block;font-size:clamp(20px,1.68vw,27px);font-weight:500;line-height:1.09;letter-spacing:-.04em;text-wrap:pretty}
+.detail{display:block;color:#63635e;font-size:14px;margin-top:5px;letter-spacing:-.015em}
+small{color:#595953}
+.arrow{justify-self:end;transition:transform .2s;width:21px}
+.entry:hover .arrow{color:var(--red);transform:translate(3px,-3px)}
+.entry:hover strong{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red)}
+.entry:hover .art>*{transform:rotate(7deg) scale(1.2)}
+.Listening:hover .art:before{transform:translateX(13px)}
+.more{display:inline-block;margin:22px 0}
+footer{border-top:1px solid;margin:55px 0 90px;padding-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 18px;margin-top:18px}
+.grid .entry{display:block;padding:0 0 18px}
+.grid .entry[hidden],.grid .arrow{display:none}
+.grid .art{width:100%;height:clamp(130px,14vw,215px);background:#eeeee8;margin-bottom:16px;overflow:hidden}
+.grid .art>*{scale:1.7}
+.grid .Listening .art:before{justify-self:center;scale:1.7;margin-left:43px}
+.grid strong{font-size:20px}
+.grid small{display:inline-block;margin:12px 12px 0 0}
+@media(max-width:1050px){
+main{gap:4%;grid-template-columns:26% minmax(0,1fr)}
+.entry{grid-template-columns:70px minmax(0,1fr) 15% 22px}
+.entry small:nth-last-child(2){display:none}
+.grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:830px){
+body{width:92%}main{display:block;padding-top:20px}aside{position:static;display:grid;grid-template-columns:21% 1fr;gap:10px 20px;align-items:center;margin-bottom:28px}aside img{width:100%;grid-row:1/3}aside p{margin:0;max-width:24em;font-size:clamp(18px,3.35vw,26px);align-self:end}aside .mono{align-self:start}
+header{height:50px}h1{margin:4% 0 5%}.mono,small,footer{font-size:11px}.tabs{gap:10px 18px}
+}
+@media(max-width:600px){
+body{width:91%}nav{gap:14px}header div{gap:6px}header time,nav a:first-child{display:none}
+aside{grid-template-columns:24% 1fr;gap:12px 16px;align-items:start}
+aside img{grid-row:auto}aside .mono{grid-column:2}aside p{font-size:clamp(18px,4.6vw,23px)}
+.tools{align-items:start;padding-bottom:13px;gap:12px}.tabs{gap:5px 16px}.tabs button{font-size:15px}.switch{gap:12px}
+.entry{grid-template-columns:60px 1fr 22px;gap:5px 14px;padding:15px 0}
+.art,.arrow{grid-row:1/3}.arrow{grid-column:3;width:18px}
+.art{width:60px}.Listening img{height:45px}.Listening .art:before{width:44px;height:44px}
+.entry small{grid-column:2;font-size:10px;align-self:start}
+strong{font-size:19px}.detail{font-size:13px}
+.grid .art>*{scale:1.4}.grid .Listening .art:before{scale:1.4;margin-left:30px}
+.grid strong{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="mono">
+<div><span class="dot"></span>Baton Rouge, LA <time></time></div>
+<nav><a href="/explore/">Explore</a><a href="/about/">About</a><a href="mailto:joshferrara@gmail.com">Say hello ↗</a></nav>
+</header>
+<h1 aria-label="Josh Ferrara">
+<svg aria-hidden="true" class="name" viewBox="0 0 1000 150"><text x="-6" y="146" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="200" letter-spacing="-12" word-spacing="-1" fill="currentColor" textLength="1008" lengthAdjust="spacingAndGlyphs">Josh Ferrara</text></svg>
+<svg class="sun" aria-hidden="true" viewBox="0 0 100 100">
+<g class="rays" fill="var(--red)" stroke="var(--red)" stroke-width="6.5">
+<circle cx="50" cy="50" r="31"/>
+<path id="spoke" d="M50 0V100 M0 50H100"/>
+<use href="#spoke" transform="rotate(18 50 50)"/><use href="#spoke" transform="rotate(36 50 50)"/><use href="#spoke" transform="rotate(54 50 50)"/><use href="#spoke" transform="rotate(72 50 50)"/>
+</g>
+<g class="eyes" fill="currentColor"><ellipse cx="40" cy="42" rx="3.7" ry="8"/><ellipse cx="60" cy="42" rx="3.7" ry="8"/></g>
+<path d="M31 55Q49 82 69 55" stroke="currentColor" fill="none" stroke-width="4.5"/>
+</svg>
+</h1>
+<main>
+<aside>
+<img src="josh.webp" alt="Josh Ferrara">
+<p>Hey, I’m Josh. I’m a husband, dad, musician, and product strategist at <a href="https://letsmake.com">Make</a>. I like building things and keeping track of what I love.</p>
+<a class="mono" href="/now/">What I’m up to now ↗</a>
+</aside>
+<section aria-label="Personal index">
+<div class="tools">
+<div class="tabs" role="group" aria-label="Filter by topic"></div>
+<div class="switch" role="group" aria-label="Layout">
+<button aria-label="List" aria-pressed="true"><svg width="20" height="18" viewBox="0 0 20 18"><path d="M0 3H20M0 9H20M0 15H20" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<button aria-label="Grid" aria-pressed="false"><svg width="18" height="18" fill="currentColor"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"/></svg></button>
+</div>
+</div>
+<div id="entries"></div>
+<a class="more mono" href="/explore/">Explore everything ↗</a>
+</section>
+</main>
+<footer><span>© Josh Ferrara</span><a href="/feed.xml">RSS ↗</a><a href="#">Back to top ↑</a></footer>
+<script>
+const clock=document.querySelector('time')
+const updateTime=()=>clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})
+updateTime(); setInterval(updateTime,15000)
+const entries=[
+['Writing','A Little Late to Country Music','On music and changing my mind','May 17 ’26','#ff572d','/writing/a-little-late-to-country-music/'],
+['Projects','Issued','Support tickets for Linear and GitHub','Web app','issued','/projects/#issued'],
+['Listening','Mirtazapine','Hayley Williams','Sep 05 ’26','mirt'],
+['Watching','That Thing You Do!','1996 · ★★★★★','Film','thing'],
+['Reading','The Secret Life of Groceries','Benjamin Lorr','In progress','groceries'],
+['Writing','AI That Actually Works','A few practical workflows','Apr 26 ’26','#4c63ec','/writing/ai-that-actually-works/'],
+['Projects','Life Clock','Your place in time','iOS & web','life-clock','https://lifeclockapp.com'],
+['Watching','Project Hail Mary','2026 · ★★★★★','Film','hail'],
+['Reading','Sourdough','Robin Sloan · ★★★★','Finished','sourdough'],
+['Listening','Most Good Things Do (Acoustic)','Ella Langley','Sep 05 ’26','ella'],
+['Writing','Sharp Tools and Interesting Problems','On craft and management','Mar 29 ’26','#f7c830','/writing/sharp-tools-and-interesting-problems/']
+]
+const container=document.querySelector('#entries')
+const tabs=document.querySelector('.tabs')
+const more=document.querySelector('.more')
+function cover(color,i){
+ const patterns=['<path d="M5 32Q15 7 25 32T45 32T65 32M5 42Q15 17 25 42T45 42T65 42M5 52Q15 27 25 52T45 52T65 52"/>','<circle cx="25" cy="43" r="19"/><circle cx="43" cy="43" r="19"/>','<path d="M10 59L38 15M22 59L50 15M34 59L62 15"/>']
+ return '<svg viewBox="0 0 70 92" aria-hidden="true"><rect width="70" height="92" fill="'+color+'"/><g fill="none" stroke="black" stroke-width="4">'+patterns[i]+'<path d="M6 7H30M6 83H64"/></g></svg>'
+}
+entries.forEach(([topic,title,detail,date,image,link],i)=>{
+ const item=document.createElement('a')
+ item.href=link||'/'+topic.toLowerCase()+'/'
+ item.className='entry '+topic
+ item.innerHTML=`<span class="art">${image.startsWith('#')?cover(image,entries.slice(0,i).filter(([category])=>category==='Writing').length % 3):'<img alt="" src="'+image+'.webp">'}</span><span><strong>${title}</strong><span class="detail">${detail}</span></span><small>${topic}</small><small>${date}</small><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L20 4M4 4H20V20" stroke="currentColor" stroke-width="2" fill="none"/></svg>`
+ container.append(item)
+})
+for(const topic of ['All','Writing','Projects','Listening','Watching','Reading']){
+ const button=document.createElement('button')
+ button.textContent=topic
+ button.setAttribute('aria-pressed',topic==='All')
+ button.onclick=()=>{
+  for(const tab of tabs.children)tab.setAttribute('aria-pressed',tab===button)
+  for(const entry of container.children)entry.hidden=topic!=='All'&&!entry.classList.contains(topic)
+  more.textContent=topic==='All'?'Explore everything ↗':'All '+topic.toLowerCase()+' ↗'
+  more.href=topic==='All'?'/explore/':'/'+topic.toLowerCase()+'/'
+ }
+ tabs.append(button)
+}
+const layouts=document.querySelectorAll('.switch button')
+layouts.forEach((button,i)=>button.onclick=()=>{
+ container.classList.toggle('grid',i===1)
+ layouts.forEach(b=>b.setAttribute('aria-pressed',b===button))
+})
+</script>
+<script src="../links.js"></script></body>
+</html>

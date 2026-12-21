@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josh Ferrara • Camera Roll</title>
+<style>
+@font-face{font-family:Book;src:url(newsreader.woff2)}
+@font-face{font-family:Book;font-style:italic;src:url(newsreader-italic.woff2)}
+@font-face{font-family:Mono;src:url(dm-mono-400.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f1;color:#191818;font:16px/1.45 'Helvetica Neue',Arial,sans-serif;--edge:5vw}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.23em}
+header,nav,.roll,.frames,.brand,.bar,footer{display:flex;align-items:center}
+header,.roll,.bar,footer{justify-content:space-between}
+.hero{isolation:isolate;position:relative;background:#141e2c;color:#fffcf4;height:clamp(685px,87svh,1120px);padding:0 var(--edge);display:grid;grid-template-rows:auto 1fr auto}
+.scene,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:55% 22%}
+.hero:after{content:'';background:linear-gradient(180deg,#0611218a,transparent 24%,transparent 61%,#02070acc),linear-gradient(90deg,transparent 29%,#06132573 71%,#050f1c86);z-index:-1}
+header{padding:28px 0;gap:12px}
+.brand{gap:14px;font:italic 30px Book;letter-spacing:-2px}
+.brand svg{width:42px}
+nav{gap:clamp(18px,2.8vw,60px);font-size:15px;font-weight:500}
+.hello{border:1px solid #fff8;padding:9px 18px;border-radius:30px}
+.hello:hover{color:#172746;background:white;text-decoration:none}
+.identity{width:36%;margin-left:auto;align-self:center;padding:2vh 0}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font:400 min(11.7vw,19svh)/.79 Book;letter-spacing:-.067em;margin-left:-.025em}
+h1 i{display:block;letter-spacing:-.077em}
+.identity p{font-size:clamp(18px,1.5vw,25px);line-height:1.42;max-width:22em;letter-spacing:-.025em;margin-top:26px;text-shadow:0 1px 12px #131519}
+.identity a{border-bottom:1px solid #fff9}
+.roll{padding:30px 0 36px;gap:16px}
+small,.bar,footer,.date{font:12px/1.5 Mono;letter-spacing:.075em;text-transform:uppercase}
+small{display:flex;align-items:center;gap:10px}
+small:before{content:'';width:8px;height:8px;background:#ffb23c;border-radius:100%}
+.caption{font:italic 25px Book;display:block;margin-top:8px;letter-spacing:-.02em}
+.frames{gap:12px}
+button{border:0;padding:0;background:none;cursor:pointer;opacity:.72}
+button img{display:block;width:clamp(70px,6.5vw,106px);aspect-ratio:1.52;object-fit:cover;border-radius:2px}
+button[aria-pressed=true],button:hover{opacity:1;outline:1.5px solid white;outline-offset:4px}
+button:focus-visible{outline:3px solid #ffb23c;outline-offset:4px}
+main,footer{width:min(90%,1420px);margin:auto}
+section{margin:68px 0}
+.bar{padding-bottom:17px;border-bottom:1.5px solid}
+h2{font:inherit}
+h2 span{margin-right:18px;color:#965022}
+.essay{display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-bottom:1px solid #0003;padding:28px 0 20px;font:clamp(29px,4vw,72px)/1.1 Book;letter-spacing:-.05em}
+.essay:hover,.projects a:hover,.log a:hover{color:#a23a13;text-decoration:none}
+.date{flex:none}
+.projects,.log{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+.projects img{width:100%;aspect-ratio:2;object-fit:cover}
+.projects h3,.log h3{font:42px/1.1 Book;letter-spacing:-.04em;margin:20px 0 4px}
+.log{grid-template-columns:repeat(3,1fr)}
+.log a{border-left:1px solid #0003;padding-left:22px}
+footer{border-top:1px solid;padding:30px 0 90px}
+@media(max-width:950px){
+.identity{width:36%}.identity p{font-size:18px}.scene{object-position:55% 25%}
+}
+@media(max-width:740px){
+.hero{height:clamp(680px,95svh,950px);display:flex;flex-direction:column}
+.scene{height:76%;object-position:29% 25%}
+.hero:after{background:linear-gradient(#02091c99,transparent 20%,#07111e12 32%,#09121ce6 69%,#09121c 76%)}
+header{padding:20px 0}.brand svg{width:32px}nav{font-size:13px;gap:3.2vw}.hello{padding:6px 10px}
+.identity{margin:auto 0 0;width:100%;padding:0}
+h1{font-size:16vw;line-height:1}h1 i{display:inline}
+.identity p{margin-top:6px;font-size:clamp(16px,4.5vw,20px)}
+.roll{flex-direction:column;align-items:start;padding:26px 0;gap:14px}
+.roll>div:first-child{display:flex;align-items:center;gap:12px}
+.caption{font-size:17px;margin:0}
+small,.bar,.date,footer{font-size:10px}
+.frames{width:100%;gap:3.5%}button{width:17.2%}button img{width:100%}
+.essay{flex-direction:column;gap:10px;padding:24px 0}
+.projects,.log{grid-template-columns:1fr;gap:34px}
+.projects h3,.log h3{font-size:32px;margin-top:10px}
+section{margin:43px 0}
+}
+@media(max-width:385px){nav{font-size:12px}.hello{padding:5px}small{gap:4px}.caption{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){button{transition:.2s}button:hover{transform:translateY(-4px)}html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="hero">
+<img class="scene" src="29.webp" alt="The boys sitting on a glowing bench by the beach at dusk">
+<header>
+<a class="brand" href="/about/" aria-label="About Josh Ferrara"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 13V4h10m20 0h10v9m0 16v9H31m-20 0H1v-9"/><text x="9" y="29" fill="currentColor" stroke="none" style="font:italic 23px Book">JF</text></svg></a>
+<nav><a href="#writing">Writing</a><a href="#projects">Projects</a><a href="#log">Media log</a><a class="hello" href="mailto:joshferrara@gmail.com">Say hello ↗</a></nav>
+</header>
+<div class="identity">
+<h1>Josh <i>Ferrara</i></h1>
+<p>Husband, dad, and product strategist at <a href="https://letsmake.com">Make</a>. I live in Baton Rouge, take a lot of pictures, and occasionally <a href="#writing">write things down</a>.</p>
+</div>
+<div class="roll">
+<div aria-live="polite"><small>Camera roll &nbsp; 01 / 05</small><a class="caption" href="/recaps/2025/">WaterColor, Florida ↗</a></div>
+<div class="frames" role="group" aria-label="Choose a photo">
+<button aria-pressed="true" data-place="WaterColor, Florida"><img src="29.webp" alt="The boys sitting on a glowing bench by the beach at dusk"></button>
+<button aria-pressed="false" data-place="Colorado Springs"><img src="32.webp" alt="A mountain reflected in a lake"></button>
+<button aria-pressed="false" data-place="As Cities Burn &amp; Emery"><img src="68.webp" alt="The reunion show under red and blue lights"></button>
+<button aria-pressed="false" data-place="Snow in Baton Rouge"><img src="59.webp" alt="A dog running in the snow"></button>
+<button aria-pressed="false" data-place="The Broadmoor"><img src="38.webp" alt="The Broadmoor at sunset"></button>
+</div>
+</div>
+</div>
+<main>
+<section id="writing">
+<div class="bar"><h2><span>01</span>Writing</h2><a href="/writing/">All essays ↗</a></div>
+<a class="essay" href="/writing/a-little-late-to-country-music/">A Little Late to Country Music <span class="date">May 17, 2026</span></a>
+<a class="essay" href="/writing/ai-that-actually-works/">AI That Actually Works <span class="date">Apr 26, 2026</span></a>
+<a class="essay" href="/writing/sharp-tools-and-interesting-problems/">Sharp Tools and Interesting Problems <span class="date">Mar 29, 2026</span></a>
+</section>
+<section id="projects">
+<div class="bar"><h2><span>02</span>Projects</h2><a href="/projects/">All projects ↗</a></div>
+<div class="projects">
+<a href="https://issued.dev"><img src="issued.webp" loading="lazy" alt=""><h3>Issued ↗</h3>Turn support tickets into Linear and GitHub issues.</a>
+<a href="https://getclientside.co"><img src="clientside.webp" loading="lazy" alt=""><h3>Clientside ↗</h3>Communication training for client-facing teams.</a>
+</div>
+</section>
+<section id="log">
+<div class="bar"><h2><span>03</span>Media log</h2><a href="/recaps/2025/">Favorites of 2025 ↗</a></div>
+<div class="log">
+<a href="/watching/"><span class="date">Watching ↗</span><h3>Rear Window</h3>Alfred Hitchcock</a>
+<a href="/listening/"><span class="date">Listening ↗</span><h3>Tycho</h3>Scott Hansen</a>
+<a href="/reading/"><span class="date">Reading ↗</span><h3>The Bezzle</h3>Cory Doctorow</a>
+</div>
+</section>
+</main>
+<footer><a href="/about/">About Josh ↗</a><a href="/explore/">Explore ↗</a><a href="mailto:joshferrara@gmail.com">Email ↗</a></footer>
+<script>
+const scene=document.querySelector('.scene');
+const frames=document.querySelectorAll('button');
+frames.forEach((frame,i)=>frame.addEventListener('click',()=>{
+  frames.forEach(button=>button.setAttribute('aria-pressed',String(button===frame)));
+  scene.src=frame.firstElementChild.src;
+  scene.alt=frame.firstElementChild.alt;
+  document.querySelector('small').textContent='Camera roll   0'+(i+1)+' / 05';
+  document.querySelector('.caption').textContent=frame.dataset.place+' ↗';
+}));
+</script>
+<script src="../links.js"></script></body>
+</html>
