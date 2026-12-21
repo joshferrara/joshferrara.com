@@ -5,13 +5,14 @@ export const prerender = true;
 <BaseLayout title="Search" description="Find writing, projects, recommendations, and memories from Josh Ferrara.">
   <header class="page-intro"><p class="eyebrow">Find something good</p><h1>Search the site.</h1><p>Essays, projects, places, and things I've collected along the way.</p></header>
   <section class="search-page" data-search>
-    <form role="search"><div><label for="query">What are you looking for?</label><input id="query" name="q" type="search" placeholder="Try AI, packing, or New York…" autocomplete="off" /></div><div><label for="scope">Look in</label><select id="scope" name="type"><option value="current">Writing & collections</option><option value="all">Everything, including archives</option>{['Writing','Projects','Guides','Travel','Recaps','Favorites','Archive','Tweets'].map(t => <option value={t}>{t}</option>)}</select></div><button class="search-submit" type="submit">Search</button></form>
+    <form role="search"><div><label for="query">What are you looking for?</label><input id="query" name="q" type="search" placeholder="Try AI, packing, or New York…" autocomplete="off" /></div><div><label for="scope">Look in</label><select id="scope" name="type"><option value="current">Writing & collections</option><option value="all">Everything, including archives</option>{['Writing','Projects','Guides','Travel','Recaps','Favorites','Archive','Tweets'].map(t => <option value={t}>{t === 'Projects' ? 'Building' : t}</option>)}</select></div><button class="search-submit" type="submit">Search</button></form>
     <p class="search-status" role="status" aria-live="polite" data-status>Type a few words to get started.</p>
     <div data-results></div><button class="load-more text-link" type="button" data-more hidden>Show more results ↓</button>
     <noscript>Search needs JavaScript. You can also browse <a href="/explore/">all collections</a>.</noscript>
   </section>
 </BaseLayout>
 <script>
+  import { searchSite, resultTitle, matchingSection, type SearchResult } from '../lib/siteSearch';
   let cleanup = () => {};
   function initSearch() {
     cleanup();
@@ -26,24 +27,18 @@ export const prerender = true;
     const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
     let timer: ReturnType<typeof setTimeout>;
     let version = 0;
-    let found: any[] = [];
+    let found: SearchResult[] = [];
     let shown = 0;
-    let pagefind: Promise<any> | undefined;
-    const loadPagefind = () => pagefind ??= (async () => {
-      const path = '/pagefind/pagefind.js';
-      const module = await import(/* @vite-ignore */ path);
-      await module.init();
-      return module;
-    })().catch(error => { pagefind = undefined; throw error; });
     async function renderMore(token: number) {
       more.disabled = true;
       const items = await Promise.all(found.slice(shown, shown + 20).map(result => result.data()));
       if (token !== version || signal.aborted) return;
-      for (const item of items) {
+      for (const hit of items) {
+        const item = matchingSection(hit);
         const article = document.createElement('article'); article.className = 'search-result';
         const type = document.createElement('p'); type.className = 'result-type'; type.textContent = item.filters?.type?.[0] ?? '';
         const heading = document.createElement('h2'); const link = document.createElement('a');
-        link.href = item.url; link.textContent = (item.meta?.title || item.url).replace(/ — Josh Ferrara$/, ''); heading.append(link);
+        link.href = item.url; link.textContent = resultTitle(item); heading.append(link);
         const excerpt = document.createElement('p');
         // Pagefind returns highlighted HTML; only text and mark elements enter the page.
         const doc = new DOMParser().parseFromString(item.excerpt ?? '', 'text/html');
@@ -62,10 +57,7 @@ export const prerender = true;
       if (!query) { status.textContent = 'Type a few words to get started.'; return; }
       status.textContent = 'Searching…';
       try {
-        const pf = await loadPagefind();
-        if (token !== version || signal.aborted) return;
-        const types = scope.value === 'current' ? ['Writing','Projects','Guides','Travel','Recaps','Favorites','Elsewhere'] : [scope.value];
-        const response = await pf.search(query, scope.value === 'all' ? {} : { filters: { type: { any: types } } });
+        const response = await searchSite(query, scope.value);
         if (token !== version || signal.aborted) return;
         found = response.results; await renderMore(token);
       } catch { if (token === version && !signal.aborted) status.textContent = 'Search could not load. Please try again, or browse Explore.'; }

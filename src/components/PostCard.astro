@@ -1,10 +1,11 @@
 ---
+import WorkInProgress from './WorkInProgress.astro';
 import { formatDate } from '../lib/editorial';
 interface Props { title:string; date:Date; description?:string; tags?:string[]; growthStage?:'draft'|'published'; href:string; class?:string; readingTime?:number }
 const { title, date, description, growthStage = 'published', href, class:className, readingTime } = Astro.props;
 ---
 <article class:list={['post-card',className]}>
-  <div class="post-meta"><time datetime={date.toISOString()}>{formatDate(date)}</time>{readingTime && <span>· {readingTime} min read</span>}{growthStage === 'draft' && <span class="badge badge--draft">Work in progress</span>}</div>
+  <div class="post-meta"><time datetime={date.toISOString()}>{formatDate(date)}</time>{readingTime && <span>· {readingTime} min read</span>}{growthStage === 'draft' && <WorkInProgress />}</div>
   <h3><a href={href}>{title}</a></h3>
   {description && <p>{description}</p>}
 </article>

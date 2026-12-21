@@ -1,0 +1,360 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import hipshotIcon from '../assets/hipshot-icon.png';
+import { illustrated } from '../lib/navigation';
+import Spot from './Spot.astro';
+import { cameraRolls } from '../lib/recapRoll';
+import { formatDate, isDiscoverable, readingTime } from '../lib/editorial';
+import { getBooksReading, getBooksRead, type Book as LocalBook } from '../lib/books';
+import { getCurrentlyReading, getReadBooks } from '../lib/hardcover';
+import { getRecentTracks } from '../lib/lastfm';
+import FilmRating from '../components/FilmRating.astro';
+import { getRecentFilms } from '../lib/letterboxd';
+
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+
+const [writing, projects, recaps, tracks, films, reading, finished] = await Promise.all([
+  getCollection('writing', isDiscoverable),
+  getCollection('projects', isDiscoverable),
+  getCollection('recaps', isDiscoverable),
+  getRecentTracks(6),
+  getRecentFilms(4),
+  getCurrentlyReading(),
+  getReadBooks(4),
+]);
+
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const projectArt = new Map(Object.entries(covers).map(([file, image]) => [file.split('/').pop()!.split('.')[0], image.default]));
+const topics = ['Writing', 'Projects', 'Listening', 'Watching', 'Reading', 'Recaps'] as const;
+type Topic = typeof topics[number];
+interface Entry {
+  title: string;
+  detail: string;
+  rating?: number | null;
+  href: string;
+  art?: string | ImageMetadata | null;
+}
+
+const shortDate = (date: Date) => formatDate(date, { month:'short', day:'numeric', year:'numeric' });
+const localBooks = (items: LocalBook[]) => items
+  .map(book => ({ ...book, slug:'', coverUrl:null }));
+// Alternate finished and current books so both appear in the short reading list.
+const readBooks = finished.length ? finished : localBooks(getBooksRead());
+const currentBooks = reading.length ? reading : localBooks(getBooksReading());
+const books = Array.from({ length: Math.max(readBooks.length, currentBooks.length) }, (_, i) => [
+  ...(readBooks[i] ? [{ ...readBooks[i], status: 'Finished' }] : []),
+  ...(currentBooks[i] ? [{ ...currentBooks[i], status: 'In progress' }] : []),
+]).flat();
+
+const shelves: Record<Topic, Entry[]> = {
+  Writing: writing.sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf()).map(({ data, id, body }) => ({
+    title: data.title,
+    detail: [shortDate(data.date), readingTime(body) + ' min read', data.growthStage === 'draft' && 'In progress'].filter(Boolean).join(' · '),
+    href: `/writing/${id}/`,
+    art: data.coverImage,
+  })),
+  Projects: projects.filter(p => p.data.status === 'active').sort((a,b) => a.data.sortOrder - b.data.sortOrder).map(({ data, id }) => ({
+    title: data.title,
+    detail: data.description,
+    href: data.url || '/projects/',
+    art: home && id === 'hipshot' ? hipshotIcon : projectArt.get(id),
+  })),
+  Listening: tracks.filter((t, i) => i === tracks.findIndex(other => other.name === t.name && other.artist === t.artist)).map(track => ({
+    title: track.name,
+    detail: track.artist,
+    href: track.url || '/listening/',
+    art: track.image,
+  })),
+  Watching: films.map(film => ({
+    title: film.title.replaceAll('&amp;', '&'),
+    detail: film.year,
+    rating: Number(film.rating),
+    href: film.link || '/watching/',
+    art: film.image,
+  })),
+  Reading: books.map(book => ({
+    title: book.title,
+    detail: [book.author, book.status].filter(Boolean).join(' · '),
+    rating: book.rating,
+    href: book.slug ? `https://hardcover.app/books/${book.slug}` : '/reading/',
+    art: book.coverUrl,
+  })),
+  Recaps: recaps.sort((a,b) => b.data.year - a.data.year).map(({ data }) => ({
+    title: data.title,
+    detail: 'Annual recap',
+    href: `/recaps/${data.year}/`,
+    art: cameraRolls[data.year]?.[0]?.image ?? data.coverImage,
+  })),
+};
+
+// A feed outage shouldn't remove a destination or show a made-up entry.
+if (!shelves.Listening.length) shelves.Listening.push({
+  title: 'Listening history', detail: 'Last.fm', href: 'https://last.fm/user/joshferrara',
+});
+if (!shelves.Watching.length) shelves.Watching.push({
+  title: 'Film diary', detail: 'Letterboxd', href: 'https://letterboxd.com/joshferrara',
+});
+if (!shelves.Reading.length) shelves.Reading.push({
+  title: 'Bookshelves', detail: 'Hardcover', href: 'https://hardcover.app/@josh.ferrara',
+});
+
+// Interleave each shelf's own ordering. A project's sort order and a play date
+// don't share a timeline, and a run of songs shouldn't bury everything else.
+const available = topics.filter(topic => shelves[topic].length);
+const entries = Array.from({ length: home ? 1 : 4 }, (_, rank) =>
+  available.flatMap(topic => {
+    const entry = shelves[topic][rank];
+    return entry ? [{ ...entry, topic, rank }] : [];
+  })
+).flat();
+
+
+// Keep existing section URLs and topic query parameters stable.
+const labels: Record<string, string> = { Projects: 'Building', Recaps: 'Recapping' };
+const labelFor = (topic: string) => labels[topic] ?? topic;
+// Simplified line drawings stay legible inside the small section labels.
+const marks: Record<Topic,string> = {
+  Writing: 'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4M4 16l4 4',
+  Projects: 'M5 3h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM12 17v4M7 21h10M8 9h.2M16 9h.2M9 12q3 3 6 0',
+  Listening: 'M9 17V6l11-2v11M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M20 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
+  Watching: 'M5 7h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3v-8q0-3 3-3ZM7 2l5 5 5-5M17 8v12',
+  Reading: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  Recaps: 'M4 7h4l2-3h4l2 3h4q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+};
+const patterns = [
+  'M5 32Q15 7 25 32T45 32T65 32M5 42Q15 17 25 42T45 42T65 42M5 52Q15 27 25 52T45 52T65 52',
+  'M5 43a19 19 0 1 0 38 0a19 19 0 1 0 -38 0M27 43a19 19 0 1 0 38 0a19 19 0 1 0 -38 0',
+  'M10 59L38 15M22 59L50 15M34 59L62 15',
+  'M6 47Q35 0 64 47Q35 88 6 47M21 47Q35 25 49 47Q35 68 21 47',
+];
+---
+
+<section class:list={['personal-index', { home }]} aria-label="Personal index">
+  {home && (
+    <nav class="illustrated" aria-label="Browse by interest">
+      {illustrated.map(({ icon, topic }) =>
+        <a href={'/' + topic.toLowerCase() + '/'} title={topic === 'Recaps' ? 'Annual recaps' : undefined}>
+          <Spot name={icon}/><span>{labelFor(topic)}</span>
+        </a>
+      )}
+    </nav>
+  )}
+  <div class="controls">
+    {home ? (
+      <div class="selection">
+        <h2>Lately</h2>
+        <svg aria-hidden="true" viewBox="0 0 620 22" preserveAspectRatio="none">
+          <path d="M2 12 C64 9 110 15 148 10 S188 3 188 10 C188 20 166 18 173 11 C182 2 210 12 253 11 S362 8 417 11 S557 8 618 10" />
+        </svg>
+      </div>
+    ) : (
+      <div class="filters" hidden role="group" aria-label="Filter by topic">
+        {['All', ...available].map(topic => (
+          <button data-filter={topic.toLowerCase()} aria-pressed={String(topic === 'All')}>{labelFor(topic)}</button>
+        ))}
+      </div>
+    )}
+      {!home && <div class="modes" hidden role="group" aria-label="Layout">
+        <button aria-label="List" data-mode="list" aria-pressed="true"><svg aria-hidden="true" width="20" height="20"><path d="M1 4H19M1 10H19M1 16H19" stroke="currentColor" stroke-width="2.5"/></svg></button>
+        <button aria-label="Grid" data-mode="grid" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"/></svg></button>
+      </div>}
+    </div>
+    <p class="sr-only" role="status"></p>
+    <ul class="entries" role="list">
+      {entries.map(({topic, title, detail, href, art, rank, rating}) => (
+        <li data-topic={topic.toLowerCase()} data-rank={rank}>
+          <div class="entry">
+            <span class="art" aria-hidden="true" data-letter={title.slice(0,1)}>
+              {art ? typeof art === 'string' ? (
+                <img src={art} alt="" loading="lazy" />
+              ) : (
+                <Image src={art} class:list={{ appIcon: art === hipshotIcon }} alt="" width={art === hipshotIcon ? 180 : 500} loading="lazy" />
+              ) : topic === 'Writing' && (
+                <svg viewBox="0 0 70 92" fill={['#ffd263','#afd2b6','#efab7a','#afd0d5'][rank]}>
+                  <rect width="70" height="92"/>
+                  <g stroke="#062f24" stroke-width="3.5" fill="none">
+                    <path d={patterns[rank]}/><path d="M6 7H30M6 83H64"/>
+                  </g>
+                </svg>
+              )}
+            </span>
+            <a class="topic" href={'/' + topic.toLowerCase() + '/'}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d={marks[topic]}/></svg>
+              {labelFor(topic)}
+            </a>
+            <a class="copy" href={href}><strong>{title}</strong><span>{detail}{rating != null && rating > 0 && (
+              topic === 'Watching'
+                ? <>{detail && ' · '}<FilmRating rating={rating} /></>
+                : <span class="rating" aria-label={rating + ' out of 5 stars'}> · {'★'.repeat(Math.floor(rating))}{rating % 1 ? '½' : ''}</span>
+            )}</span></a>
+            <span class="arrow" aria-hidden="true">{href.startsWith('http') ? '↗' : '→'}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  {!home && <div class="more" hidden>
+    {topics.map(topic => <a class="text-link" data-link={topic.toLowerCase()} href={'/' + topic.toLowerCase() + '/'}>All {topic.toLowerCase()} →</a>)}
+  </div>}
+</section>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const panel = document.querySelector<HTMLElement>('.personal-index');
+    if (!panel) return;
+    for (const image of panel.querySelectorAll('img')) {
+      image.onerror = () => image.remove();
+      if (image.complete && !image.naturalWidth) image.remove();
+    }
+    if (panel.classList.contains('home')) return;
+    const list = panel.querySelector('ul')!;
+    const status = panel.querySelector('[role=status]')!;
+    const rows = list.querySelectorAll('li');
+    const more = panel.querySelector<HTMLElement>('.more')!;
+    const filters = [...panel.querySelectorAll<HTMLElement>('[data-filter]')];
+    const modes = panel.querySelectorAll<HTMLButtonElement>('[data-mode]');
+    const url = new URL(location.href);
+    function filter(selected: HTMLElement) {
+      const topic = selected.dataset.filter!;
+      const all = topic === 'all';
+      for (const button of filters) button.setAttribute('aria-pressed', String(button === selected));
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !all && row.dataset.topic !== topic;
+        if (!row.hidden) count++;
+      }
+      status.textContent = `${selected.textContent!.trim()}, ${count} ${count === 1 ? 'entry' : 'entries'}`;
+      more.hidden = all;
+      for (const link of more.querySelectorAll('a')) link.hidden = link.dataset.link !== topic;
+    }
+
+    function setLayout(grid: boolean) {
+      list.classList.toggle('grid', grid);
+      for (const button of modes) button.setAttribute('aria-pressed', String(grid === (button.dataset.mode === 'grid')));
+    }
+
+    for (const button of filters) button.onclick = () => {
+      filter(button);
+      const topic = button.dataset.filter!;
+      if (topic === 'all') url.searchParams.delete('topic');
+      else url.searchParams.set('topic', topic);
+      history.replaceState(history.state, '', url.pathname + url.search);
+    };
+    for (const button of modes) button.onclick = () => {
+      const grid = button.dataset.mode === 'grid';
+      setLayout(grid);
+      if (grid) url.searchParams.set('view', 'grid');
+      else url.searchParams.delete('view');
+      history.replaceState(history.state, '', url.pathname + url.search);
+    };
+    if (filters.length) {
+      const requested = url.searchParams.get('topic');
+      filter(filters.find(button => button.dataset.filter === (requested === 'library' ? 'reading' : requested)) ?? filters[0]);
+      panel.querySelector<HTMLElement>('.filters')!.hidden = false;
+    }
+    setLayout(url.searchParams.get('view') === 'grid');
+    panel.querySelector<HTMLElement>('.modes')!.hidden = false;
+  });
+</script>
+
+<style>
+  .personal-index { text-align:left; }
+  .home { max-width:790px; margin-inline:auto; margin-bottom:2rem; }
+  [hidden] { display:none!important; }
+  .illustrated { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin:43px auto 38px; --spot-size:min(13vw,103px); }
+  .illustrated a { display:grid; justify-items:center; gap:9px; font:700 18px/1.3 var(--font-sans); letter-spacing:-.025em; text-decoration:none; color:inherit; }
+  .illustrated a:hover { color:var(--color-accent); }
+  .illustrated a :global(.spot) { transition:transform .27s cubic-bezier(.2,.85,.3,1.6); }
+  .illustrated a:nth-child(even) { --angle:8deg; }
+  .illustrated a:is(:hover,:focus-visible) :global(.spot) { transform:translateY(-7px) rotate(var(--angle,-9deg)) scale(1.08); }
+  .filters button { position:relative; }
+  .filters [aria-pressed=true]::after {
+    content:""; position:absolute; inset:auto -4px -6px; border-top:5px solid #efb520;
+    transform:rotate(-3deg); border-radius:100% 60% 40% 100%;
+  }
+  .controls, .filters, .selection, .modes, .more { display:flex; align-items:center; gap:1rem; }
+  .controls { justify-content:space-between; padding:1.15rem 0; }
+  .selection { width:100%; }
+  .selection svg { flex:1; min-width:0; height:1.4rem; fill:none; stroke:light-dark(#dc9d12,#ffcb46); stroke-width:2.1; stroke-linecap:round; }
+  .selection path { vector-effect:non-scaling-stroke; }
+  .selection h2 { font-size:2.1rem; font-weight:640; }
+  .filters { flex-wrap:wrap; gap:.5rem clamp(1rem,2.5vw,2rem); }
+  button { border:none; background:none; color:var(--color-text-muted); cursor:pointer; font-weight:600; }
+  button:hover,button[aria-pressed=true] { color:var(--color-text-heading); }
+  .modes { gap:.25rem; }
+  .modes button { display:grid; place-content:center; height:2.5rem; width:2.5rem; border-radius:50%; }
+  .modes button[aria-pressed=true] { background:var(--color-accent-subtle); }
+  .more { margin-top:1.5rem; flex-wrap:wrap; }
+  .entries { list-style:none; margin:0; padding:0; }
+  .entries li { margin:0; min-width:0; }
+  .entry { display:grid; position:relative; grid-template-columns:80px minmax(0,1fr) 7rem auto; align-items:center; gap:1.25rem;
+    padding:1rem 0; color:inherit; text-decoration:none; }
+  .home .controls { padding-block:1.25rem .3125rem; }
+  .home .entry { padding-block:1.125rem; }
+  .personal-index:not(.home) .entries:not(.grid) .entry { border-top:1px solid var(--color-border-subtle); }
+  .topic {
+    display:inline-flex; align-items:center; gap:.32rem; white-space:nowrap;
+    grid-column:3; grid-row:1; justify-self:start; align-self:center; position:relative; z-index:1;
+    padding:.28rem .72rem; border-radius:2rem; background:var(--tint,var(--color-accent-subtle));
+    color:var(--color-text); font:700 .8rem/1.3 var(--font-sans); text-decoration:none;
+  }
+  [data-topic=writing] { --tint:light-dark(#fce9ae,#584423); }
+  [data-topic=listening] { --tint:light-dark(#fae0cf,#603c2d); }
+  [data-topic=watching] { --tint:light-dark(#dbe9ef,#274857); }
+  [data-topic=reading] { --tint:light-dark(#ece2f2,#4a3a55); }
+  [data-topic=recaps] { --tint:light-dark(#eee6d5,#474639); }
+  .topic:hover { text-decoration:underline; }
+  .copy { color:inherit; text-decoration:none; }
+  .copy::after { content:""; position:absolute; inset:0; }
+  .copy:hover strong { color:var(--color-accent); text-decoration:underline; text-underline-offset:4px; }
+  .copy { display:grid; gap:.3rem; overflow-wrap:anywhere; }
+  .copy .rating { color:var(--color-accent); white-space:nowrap; }
+  .copy span { font:500 .925rem/1.4 var(--font-sans); color:var(--color-text-muted); }
+  strong { font:570 clamp(1.25rem,2vw,1.5rem)/1.15 var(--font-serif); letter-spacing:-.02em; }
+  .arrow { font-size:1.3rem; color:var(--color-accent); }
+  .art { display:grid; place-items:center; height:62px; position:relative; transition:transform var(--transition-base); }
+  .art:not(:has(img,svg))::after {
+    content:attr(data-letter); position:absolute; display:grid; place-items:center;
+    height:80%; aspect-ratio:1; background:var(--color-accent-subtle);
+    color:var(--color-accent); font:650 1.5rem var(--font-serif); border-radius:4px;
+  }
+  .entry:has(.copy:hover) .art { transform:rotate(-5deg) scale(1.04); }
+  .art :global(img), .art svg { width:auto; height:100%; max-width:100%; position:absolute; object-fit:contain; border-radius:3px; box-shadow:var(--shadow-sm); }
+  .art :global(img.appIcon) { border-radius:22%; }
+  [data-topic=writing] .art { transform:rotate(-4deg); }
+  [data-topic=listening] .art::before { content:""; position:absolute; height:80%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#151512 5%,#efb520 6% 32%,#1b1916 33%); transform:translateX(30%); }
+  [data-topic=listening] .art :global(img) { height:82%; transform:translateX(-15%); }
+  .entries.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(220px,45%),1fr)); gap:1.75rem 1rem; }
+  .grid .entry { display:flex; flex-direction:column; align-items:stretch; gap:.625rem; padding:0; border:0; }
+  .grid .art { height:auto; aspect-ratio:1.45; background:var(--color-bg-subtle); border-radius:.5rem; transform:none; }
+  .grid .art > * { max-width:85%; height:80%; }
+  .grid [data-topic=listening] .art :global(img), .grid [data-topic=listening] .art::before { height:67%; }
+  .grid .arrow { display:none; }
+  .grid .topic { order:-1; align-self:flex-start; }
+  .grid strong { font-size:1.25rem; }
+  @media(max-width:730px) {
+    .illustrated { margin:36px auto 29px; --spot-size:13vw; }
+    .illustrated a { font-size:clamp(13px,2.35vw,17px); gap:5px; }
+    .selection h2 { font-size:1.6rem; }
+    .controls { padding:.8rem 0; gap:.5rem; }
+    .selection { gap:.6rem; }
+    .filters button { font-size:.875rem; }
+    .entry { grid-template-columns:56px minmax(0,1fr) auto; gap:.25rem .875rem; }
+    .art, .arrow { grid-row:1 / 3; }
+    .topic { grid-column:2; font-size:.75rem; padding:.2rem .6rem; }
+    .copy { grid-column:2; grid-row:2; }
+    .arrow { grid-column:3; }
+    .art { height:53px; }
+    .copy span { font-size:.825rem; }
+    .grid strong { font-size:1.05rem; }
+  }
+  @media(max-width:560px) {
+    .illustrated {
+      margin-inline:-2.5vw;
+      grid-template-columns:.9fr 1fr 1fr 1fr .98fr 1.12fr;
+      --spot-size:13.4vw;
+    }
+    .illustrated a { font-size:clamp(10px,2.88vw,14px); letter-spacing:-.04em; }
+  }
+</style>

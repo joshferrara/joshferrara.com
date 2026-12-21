@@ -1,30 +1,39 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { isDiscoverable, photoUrl, snowPhoto } from '../lib/editorial';
+import PersonalIndex from '../components/PersonalIndex.astro';
+import { sections, archives } from '../lib/navigation';
 export const prerender = true;
-const [travel,guides,favorites] = await Promise.all([getCollection('travel'),getCollection('guides'),getCollection('favorites')]);
-const collections = [
- {title:'Travel',href:'/travel/',description:'Places to eat, drink, wander, and stay.',meta:`${travel.filter(isDiscoverable).length} places`},
- {title:'Guides',href:'/guides/',description:'Useful systems for the practical parts of life.',meta:`${guides.filter(isDiscoverable).length} guides`},
- {title:'Favorites',href:'/favorites/',description:'Tools, gear, apps, and things I keep coming back to.',meta:`${favorites.filter(f=>isDiscoverable(f)&&!f.id.startsWith('things-i-loved-in-')).length} collections`},
-];
 ---
-<BaseLayout title="Explore" description="An open door into Josh's travel notes, favorite things, reading, music, and annual recaps." wide>
-  <header class="page-intro"><p class="eyebrow">Follow your curiosity</p><h1>A little more of my world.</h1><p>Good places, useful things, and whatever has my attention. Pick a thread and see where it goes.</p></header>
-  <a class="explore-feature" href="/recaps/2025/"><img src={photoUrl(snowPhoto,1000)} alt="Snow in our Baton Rouge backyard" width="1000" height="600"/><div><span class="eyebrow">Annual recaps</span><h2>The things worth<br/>remembering.</h2><p>Moments, meals, music, and a year of paying attention.</p><span class="text-link">Open the latest recap →</span></div></a>
-  <section class="section-block"><h2>Notes to share</h2><div class="collection-grid">{collections.map(c=><a href={c.href}><span class="eyebrow">{c.meta}</span><h3>{c.title} <span aria-hidden="true">↗</span></h3><p>{c.description}</p></a>)}</div></section>
-  <section class="section-block"><h2>On the shelves</h2><div class="shelf-links">{[['Reading','/reading/','Books on my nightstand and beyond.'],['Watching','/watching/','A diary of films I’ve watched.'],['Listening','/listening/','The soundtrack to my days.'],['Podcasts','/podcasts/','Some favorites for your headphones.']].map(([title,href,description])=><a href={href}><h3>{title} <span aria-hidden="true">→</span></h3><p>{description}</p></a>)}</div></section>
-  <section class="section-block deeper"><h2>Keep wandering</h2><div class="link-row"><a href="/now/">What I'm up to</a><a href="/recaps/">All annual recaps</a><a href="/archive/">The old blog</a><a href="/tweets/">The tweet archive</a><a href="/goals/">Life goals</a></div></section>
+<BaseLayout title="Explore" description="Browse Josh Ferrara’s essays, projects, books, films, music, and annual recaps." wide>
+  <header class="heading">
+    <h1>Explore<svg aria-hidden="true" viewBox="0 0 44 50"><path d="M4 26 12 6M13 33 36 17M17 43 39 41" stroke="#edac13" stroke-width="5" stroke-linecap="round"/></svg></h1>
+    <a href="#latest">Jump to Lately ↓</a>
+  </header>
+  <nav id="directory" aria-label="Full directory">
+    {[...sections, archives].map(group => (
+      <section>
+        <h2>{group.title}</h2>
+        <div>{group.links.map(([label,href]) => <a href={href}>{label}</a>)}</div>
+      </section>
+    ))}
+  </nav>
+  <h2 id="latest">Lately</h2>
+  <PersonalIndex />
 </BaseLayout>
 <style>
-  .page-intro .eyebrow { margin-bottom:1rem; }
-  .explore-feature { display:grid; grid-template-columns:1.4fr 1fr; align-items:center; gap:2.5rem; text-decoration:none; color:inherit; margin-bottom:3rem; }
-  .explore-feature img { aspect-ratio:1.6; object-fit:cover; border-radius:6px; }
-  .explore-feature h2 { margin:1rem 0; } .explore-feature p { font-size:1.1rem; margin-bottom:1rem; }
-  .collection-grid,.shelf-links { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:1.5rem; }
-  .collection-grid a,.shelf-links a { color:inherit; text-decoration:none; } h3 { font-size:1.6rem; margin:.5rem 0; } h3 span { color:var(--color-accent); font-size:1.1rem; }
-  .collection-grid p,.shelf-links p { font-size:1rem; color:var(--color-text-muted); }
-  .shelf-links { grid-template-columns:repeat(4,1fr); } .deeper h2 { margin-bottom:1.5rem; }
-  @media(max-width:650px) { .explore-feature,.collection-grid { grid-template-columns:1fr; } .shelf-links { grid-template-columns:1fr 1fr; } .explore-feature { gap:1.5rem; } }
+  .heading { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; justify-content:space-between; margin-bottom:2rem; }
+  .heading a { font:600 .95rem var(--font-sans); }
+  h1 { position:relative; padding-right:.52em; font-weight:720; letter-spacing:-.045em; }
+  h1 svg { position:absolute; width:.5em; top:-.08em; right:0; }
+  #directory,#latest { scroll-margin-top:6rem; }
+  #directory { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-bottom:3rem; }
+  #directory h2 { font-size:1.35rem; margin-bottom:.5rem; }
+  #directory a { display:block; width:fit-content; padding:.45rem 0; text-decoration:none; }
+  #directory a:hover { text-decoration:underline; }
+  @media(max-width:900px) { #directory { grid-template-columns:1fr 1fr; } }
+  @media(max-width:540px) {
+    #directory { font-size:.95rem; gap:1.25rem .5rem; }
+    #directory h2 { font-size:1.1rem; }
+    .heading a { font-size:.83rem; }
+  }
 </style>

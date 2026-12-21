@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import SectionIntro from '../../components/SectionIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import TagList from '../../components/TagList.astro';
@@ -10,13 +11,13 @@ const picks = selectedWriting.map(p => ({...p, post:posts.find(e => e.id === p.i
 const tags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
 ---
 <BaseLayout title="Writing" description="Thoughts on making things, technology, work, and life by Josh Ferrara." wide>
-  <header class="page-intro"><p class="eyebrow">Ideas, out loud</p><h1>Thinking things through.</h1><p>Notes on making things, doing meaningful work, and paying attention to life along the way.</p></header>
+  <SectionIntro art="pen" title="Thinking things through."><p>Notes on making things, doing meaningful work, and life along the way.</p></SectionIntro>
   <section class="selected" aria-labelledby="selected"><h2 id="selected">A few places to start</h2><div class="selected-grid">{picks.map((p,i) => <article><span class="number" aria-hidden="true">0{i+1}</span><h3><a href={`/writing/${p.id}/`}>{p.post.data.title}</a></h3><p>{p.description}</p><span class="read-time">{readingTime(p.post.body)} min read</span></article>)}</div></section>
   <div class="writing-layout"><section><h2>All writing</h2>{posts.map(post => <PostCard title={post.data.title} date={post.data.date} description={post.data.description ?? excerpt(post.body,150)} growthStage={post.data.growthStage} href={`/writing/${post.id}/`} readingTime={readingTime(post.body)}/>)}</section>
-  <aside><h2>Follow a thread</h2><TagList tags={tags} tagBaseUrl="/writing/tag/"/><p><a href="/feed.xml">Subscribe with RSS ↗</a></p><p><a href="/archive/">The college-era archive →</a></p></aside></div>
+  <aside><h2>Follow a thread</h2><TagList tags={tags} tagBaseUrl="/writing/tag/"/><p><a href="/feed.xml">Subscribe with RSS ↗</a></p><p><a href="/archive/">Blog archive →</a></p></aside></div>
 </BaseLayout>
 <style>
-  .selected { border-top:1px solid var(--color-border); padding-top:28px; margin-bottom:56px; }
+  .selected { margin-bottom:56px; }
   h2 { font-size:24px; margin-bottom:24px; }
   .selected-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
   .selected-grid article { border-left:1px solid var(--color-border); padding-left:24px; }
@@ -26,7 +27,7 @@ const tags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
   h3 a:hover { color:var(--color-accent); }
   .selected p { color:var(--color-text-muted); line-height:1.6; margin-bottom:16px; }
   .read-time { font-size:14px; color:var(--color-accent); }
-  .writing-layout { display:grid; grid-template-columns:minmax(0,740px) minmax(0,240px); gap:64px; border-top:1px solid var(--color-border); padding-top:32px; }
+  .writing-layout { display:grid; grid-template-columns:minmax(0,740px) minmax(0,240px); gap:64px; }
   aside { font-size:15px; } aside p { margin-top:24px; }
   @media(max-width:800px) { .writing-layout { grid-template-columns:1fr; gap:40px; } .selected-grid { gap:24px; } }
   @media(max-width:600px) { .selected-grid { grid-template-columns:1fr; } .selected-grid article { padding-left:20px; } .number { float:left; margin-right:16px; } }

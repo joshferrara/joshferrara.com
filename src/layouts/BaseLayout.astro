@@ -1,6 +1,9 @@
 ---
+import PaperEdges from '../components/PaperEdges.astro';
 import BaseHead from '../components/BaseHead.astro';
+import HomeHeader from '../components/HomeHeader.astro';
 import Nav from '../components/Nav.astro';
+import QuickSearch from '../components/QuickSearch.astro';
 import Footer from '../components/Footer.astro';
 interface Props {
   title: string; description?: string; image?: string; date?: Date;
@@ -12,7 +15,7 @@ const segments = Astro.url.pathname.split('/').filter(Boolean);
 const section = segments[0] || '';
 const labels: Record<string,string> = { writing:'Writing', travel:'Travel', guides:'Guides', favorites:'Favorites', recaps:'Recaps', archive:'Archive', tweets:'Tweets', projects:'Projects' };
 const detail = ['writing','travel','guides','favorites','recaps','archive'].includes(section) && segments.length === 2;
-const standalone = ['projects','about','now','reading','watching','listening','podcasts','goals'].includes(section);
+const standalone = ['projects','about','now','reading','watching','listening','podcasts'].includes(section);
 const indexed = searchable && !noindex && (detail || standalone || section === 'tweets');
 const searchType = labels[section] || 'Elsewhere';
 ---
@@ -21,15 +24,18 @@ const searchType = labels[section] || 'Elsewhere';
   <head><BaseHead title={title} description={description} image={image} date={date} type={type} noindex={noindex}/></head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Nav />
-    <main id="main" tabindex="-1" data-pagefind-body={indexed ? '' : undefined} data-pagefind-filter={indexed ? `type:${searchType}` : undefined} class:list={['main','container',{'container--wide':wide,'container--full':full}]}>
+    <PaperEdges />
+    {section ? <Nav /> : <HomeHeader />}
+    <main id="main" tabindex="-1" data-pagefind-body={indexed ? '' : undefined} data-pagefind-filter={indexed ? `type:${searchType}` : undefined} class:list={['main','container',{'home':!section},{'container--wide':wide,'container--full':full}]}>
       <slot />
     </main>
     <Footer />
+    <QuickSearch />
   </body>
 </html>
 <style>
   .main { padding-top:var(--space-12); padding-bottom:var(--space-16); }
   .main:focus { outline:none; }
   @media(max-width:600px) { .main { padding-top:2rem; padding-bottom:3rem; } }
+.main.home { padding:0; width:92%; max-width:790px; }
 </style>

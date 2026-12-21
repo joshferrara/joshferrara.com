@@ -1,0 +1,52 @@
+---
+import SearchButton from './SearchButton.astro';
+import SiteMenu from './SiteMenu.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { contactHref } from '../lib/editorial';
+---
+<header data-pagefind-ignore>
+  <div>
+    <svg width="22" height="22" viewBox="0 0 24 24" stroke-width="1.8" fill="#ffcb46" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3" fill="#0c211c" stroke="none"/></svg>
+    Baton Rouge, LA <time data-clock></time>
+  </div>
+  <SearchButton />
+  <ThemeToggle />
+  <a href={contactHref}>Say hello <span aria-hidden="true">↗</span></a>
+  <SiteMenu />
+</header>
+<script>
+  const batonRouge = new Intl.DateTimeFormat('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/Chicago'});
+  let timer: number;
+  document.addEventListener('astro:page-load', () => {
+    clearInterval(timer);
+    const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
+    if (!clock) return;
+    const update = () => {
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clock.textContent = batonRouge.format(now);
+    };
+    update();
+    timer = window.setInterval(update, 10000);
+  });
+</script>
+<style>
+  header,div,a { display:flex; align-items:center; gap:9px; }
+  header { width:min(90%,1215px); margin-inline:auto; padding-top:32px; font-size:15px; font-weight:650; gap:12px; line-height:1.3; }
+  svg { stroke:light-dark(currentColor,var(--gold)); }
+  div { margin-right:auto; }
+  header :global(.theme) { margin-left:0; }
+  time { font-weight:450; color:var(--color-text-muted); }
+  a { color:inherit; text-decoration:none; border:1.6px solid; border-radius:30px; padding:9px 18px; box-shadow:0 2px var(--divider); transition:.2s; }
+  a:hover { background:var(--gold); color:#062f24; transform:rotate(-3deg); }
+  @media(max-width:730px) {
+    header { width:92%; padding-top:14px; font-size:13px; gap:6px; }
+    a { padding:7px 12px; }
+    div { gap:5px; }
+    svg { width:20px; }
+    time { display:none; }
+  }
+  @media(max-width:400px) { header { gap:3px; } a { padding-inline:9px; gap:4px; } }
+  @media(max-width:350px) { div svg { display:none; } header { width:96%; } }
+  @media(max-width:370px) { header { font-size:12px; gap:3px; } a { padding-inline:8px; gap:3px; } }
+</style>

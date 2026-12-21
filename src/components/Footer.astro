@@ -1,33 +1,17 @@
----
-import { contactHref } from '../lib/editorial';
-const groups = [
-  { title:'Explore', links:[['Writing','/writing/'],['Projects','/projects/'],['Travel','/travel/'],['Guides','/guides/'],['Favorites','/favorites/'],['Annual recaps','/recaps/']] },
-  { title:'On the shelves', links:[['Reading','/reading/'],['Watching','/watching/'],['Listening','/listening/'],['Podcasts','/podcasts/']] },
-  { title:'A little more', links:[['About','/about/'],['Now','/now/'],['Archive','/archive/'],['Tweets','/tweets/'],['Search','/search/']] },
-];
----
-<footer class="footer" data-pagefind-ignore>
-  <div class="container container--wide">
-    <div class="footer__top">
-      <div class="footer__hello"><a class="footer__name" href="/">Josh Ferrara.</a><p>Making things, collecting stories,<br/>and calling Baton Rouge home.</p><a href={contactHref} class="text-link">Say hello <span aria-hidden="true">↗</span></a></div>
-      {groups.map(group=><nav aria-label={group.title}><h2>{group.title}</h2><ul role="list">{group.links.map(([label,href])=><li><a href={href}>{label}</a></li>)}</ul></nav>)}
-    </div>
-    <div class="footer__bottom"><p>Written & built in Baton Rouge <span aria-hidden="true">·</span> © {new Date().getFullYear()}</p><div><a href="/feed.xml">Follow via RSS</a><a href="/colophon/">Colophon</a><a href="https://github.com/joshferrara">GitHub ↗</a></div></div>
-  </div>
+<footer data-pagefind-ignore>
+  <nav aria-label="Footer">
+    <a href="/about/">About</a>
+    <a href="/now/">Now</a>
+    <a href="/explore/">Explore</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="/colophon/">Colophon</a>
+  </nav>
+  <p>Made in Baton Rouge <span aria-hidden="true">·</span> © {new Date().getFullYear()} Josh Ferrara</p>
 </footer>
 <style>
-  .footer { margin-top:auto; border-top:1px solid var(--color-border); padding:3rem 0 1.5rem; background:var(--color-bg-section); }
-  .footer__top { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; }
-  .footer__name { font:600 1.5rem var(--font-serif); color:var(--color-text-heading); letter-spacing:-.035em; text-decoration:none; }
-  .footer__hello p { font-size:.95rem; line-height:1.6; margin:.75rem 0 1rem; color:var(--color-text-muted); }
-  .footer__hello .text-link { font-size:1rem; }
-  h2 { font:600 .875rem var(--font-sans); margin:.4rem 0 1rem; }
-  ul { list-style:none; padding:0; } li { margin:0 0 .45rem; }
-  nav a { font-size:.9375rem; color:var(--color-text-muted); text-decoration:none; }
-  nav a:hover { color:var(--color-accent); text-decoration:underline; }
-  .footer__bottom { margin-top:2.5rem; padding-top:1.25rem; border-top:1px solid var(--color-border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
-  .footer__bottom p,.footer__bottom a { font-size:.85rem; color:var(--color-text-muted); }
-  .footer__bottom div { display:flex; gap:1.25rem; }
-  @media(max-width:700px) { .footer__top { grid-template-columns:repeat(3,1fr); gap:1rem; } .footer__hello { grid-column:1/-1; margin-bottom:1.5rem; } }
-  @media(max-width:380px) { .footer__top { grid-template-columns:1fr 1fr; } }
+  footer { margin-top:auto; text-align:center; padding:1rem 0 3rem; }
+  nav { display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(.75rem,3vw,1.75rem); font-size:clamp(.825rem,3.6vw,.95rem); font-weight:600; }
+  a { color:inherit; padding-block:.65rem; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  p { font-size:.8rem; color:var(--color-text-muted); }
 </style>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  name: 'portrait' | 'pen' | 'computer' | 'record' | 'television' | 'camera' | 'books';
+}
+const { name } = Astro.props;
+---
+<span class:list={['spot', name]} aria-hidden="true">
+  <span class="print"></span>
+  {name === 'portrait' && <svg viewBox="0 0 40 50" fill="none" stroke-width="5" stroke-linecap="round"><path d="M4 18 11 4M12 26 32 13M17 37 35 36"/></svg>}
+</span>
+<style>
+  .spot { position:relative; display:block; width:var(--spot-size,106px); aspect-ratio:1; flex:none; }
+  .print {
+    display:block; width:100%; height:100%;
+    background:var(--color-bg) url('/images/illustrated/forest-sage.webp') no-repeat;
+    background-size:300% 200%;
+    background-blend-mode:multiply;
+  }
+  .pen .print,.record .print { background-image:url('/images/illustrated/forest.webp'); }
+  .pen { --edge:url(#paper-pen); }
+  .computer { --edge:url(#paper-computer); }
+  .record { --edge:url(#paper-record); }
+  .television { --edge:url(#paper-television); }
+  .television .print { background-image:url('/images/illustrated/television.webp'); background-size:contain; }
+  .camera { --edge:url(#paper-camera); }
+  .books { --edge:url(#paper-books); }
+  .portrait { --edge:url(#paper-portrait); }
+  .pen .print { background-position:50% 0; }
+  .computer .print { background-position:100% 0; }
+  .record .print { background-position:0 100%; }
+  .camera .print { background-position:50% 100%; }
+  .books .print { background-position:100% 100%; }
+  .portrait .print { background-image:url('/images/illustrated/josh.svg'); background-position:center; background-size:contain; background-blend-mode:normal; }
+  svg { position:absolute; top:-3%; left:77%; width:23%; transform:rotate(-18deg); stroke:light-dark(#edac13,#ffcd54); }
+  :global([data-theme="dark"]) .print { background-color:#fff7e5; clip-path:var(--edge); }
+</style>

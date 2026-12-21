@@ -1,7 +1,11 @@
 ---
+import SearchButton from './SearchButton.astro';
+import SiteMenu from './SiteMenu.astro';
+import Spot from './Spot.astro';
+import ThemeToggle from './ThemeToggle.astro';
 const links = [
   { href: '/writing/', label: 'Writing' },
-  { href: '/projects/', label: 'Projects' },
+  { href: '/projects/', label: 'Building' },
   { href: '/explore/', label: 'Explore' },
   { href: '/about/', label: 'About' },
 ];
@@ -12,76 +16,32 @@ const active = (href: string) => href === '/explore/'
 ---
 <header class="site-header" data-pagefind-ignore>
   <nav class="nav container container--wide" aria-label="Primary">
-    <a class="nav__brand" href="/">Josh Ferrara<span class="nav__brand-dot" aria-hidden="true">.</span></a>
+    <a class="nav__brand" href="/"><Spot name="portrait"/>Josh Ferrara</a>
     <div class="nav__right">
       <div class="nav__links">
         {links.map(({ href, label }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a>)}
       </div>
-      <a class="nav__icon-btn" href="/search/" aria-label="Search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-      </a>
-      <button type="button" class="nav__icon-btn" data-theme-toggle aria-label="Switch color theme">
-        <svg class="nav__theme-icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg>
-        <svg class="nav__theme-icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
-      </button>
-      <details class="nav__menu">
-        <summary>Menu <span aria-hidden="true">+</span></summary>
-        <div class="nav__menu-panel">
-          {links.map(({ href, label }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a>)}
-          <a href="/now/">What I'm up to</a>
-        </div>
-      </details>
+      <SearchButton />
+      <ThemeToggle />
+      <SiteMenu />
     </div>
   </nav>
 </header>
-<script>
-  function restoreTheme() {
-    try {
-      const value = localStorage.getItem('theme');
-      if (value === 'light' || value === 'dark') document.documentElement.dataset.theme = value;
-    } catch {}
-  }
-  document.addEventListener('astro:after-swap', restoreTheme);
-  document.addEventListener('click', (event) => {
-    const target = event.target as Element;
-    if (target.closest('[data-theme-toggle]')) {
-      const root = document.documentElement;
-      const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const next = current === 'light' ? 'dark' : 'light';
-      root.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch {}
-    }
-    const menu = document.querySelector<HTMLDetailsElement>('.nav__menu');
-    if (menu && !target.closest('.nav__menu')) menu.open = false;
-  });
-  document.addEventListener('keydown', (event) => {
-    const menu = document.querySelector<HTMLDetailsElement>('.nav__menu[open]');
-    if (event.key === 'Escape' && menu) { menu.open = false; menu.querySelector('summary')?.focus(); }
-  });
-</script>
 <style>
   .site-header { position:sticky; top:0; z-index:100; background:var(--color-bg); border-bottom:1px solid var(--color-border); }
   .nav { min-height:var(--nav-height); display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-  .nav__brand { font:600 1.45rem/1 var(--font-serif); color:var(--color-text-heading); text-decoration:none; white-space:nowrap; letter-spacing:-.045em; }
-  .nav__brand-dot { color:var(--color-accent); }
+  .nav__brand { display:flex; align-items:center; gap:.7rem; --spot-size:48px; font:740 1.45rem/1 var(--font-serif); color:var(--name-ink); text-decoration:none; white-space:nowrap; letter-spacing:-.045em; }
+  .nav__brand:hover { transform:rotate(-2deg); }
   .nav__right,.nav__links { display:flex; align-items:center; gap:1.75rem; }
   .nav__right { gap:.5rem; }
   .nav__links { margin-right:1.25rem; }
-  .nav__links a { padding-block:.65rem; font-size:1rem; color:var(--color-text); text-decoration:none; border-bottom:1px solid transparent; }
-  .nav__links a:hover,.nav__links a[aria-current] { color:var(--color-accent); border-bottom-color:currentColor; }
-  .nav__icon-btn { display:grid; place-items:center; width:44px; height:44px; color:var(--color-text); background:none; border:0; border-radius:4px; cursor:pointer; }
-  .nav__icon-btn:hover { background:var(--color-bg-subtle); }
-  .nav__menu { display:none; }
-  @media(max-width:700px) {
+  .nav__links a { padding-block:.65rem; font-size:1rem; color:var(--color-text); text-decoration:none; border-bottom:3px solid transparent; }
+  .nav__links a:hover,.nav__links a[aria-current] { color:var(--color-accent); border-bottom-color:var(--gold); }
+  @media(max-width:800px) {
     .nav { min-height:64px; gap:.25rem; }
-    .nav__brand { font-size:1.2rem; }
+    .nav__brand { font-size:1.14rem; --spot-size:36px; gap:.4rem; }
     .nav__links { display:none; }
     .nav__right { gap:0; }
-    .nav__menu { display:block; }
-    summary { display:flex; align-items:center; gap:.5rem; padding:.75rem .25rem .75rem .5rem; cursor:pointer; font-size:.9375rem; list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    .nav__menu[open] summary span { transform:rotate(45deg); }
-    .nav__menu-panel { position:absolute; top:100%; left:0; right:0; padding:1rem 1.25rem 1.5rem; display:grid; background:var(--color-bg); border-bottom:1px solid var(--color-border); box-shadow:var(--shadow-md); }
-    .nav__menu-panel a { padding:.75rem 0; font-size:1.15rem; text-decoration:none; border-bottom:1px solid var(--color-border-subtle); }
   }
+  @media(max-width:376px) { .nav__brand { font-size:1rem; --spot-size:29px; } .nav { padding-inline:10px; } }
 </style>

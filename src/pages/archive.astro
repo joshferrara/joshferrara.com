@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import SectionIntro from '../components/SectionIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = true;
@@ -17,12 +18,11 @@ for (const post of posts) {
 const years = [...postsByYear.keys()].sort((a, b) => b - a);
 ---
 
-<BaseLayout title="Archive" description="Blog posts from the college era (2006–2012).">
-  <h1>Archive</h1>
-  <p class="page-description">
-    The college-era blog — 250 posts from 2006 to 2012. Written at LSU, mostly
+<BaseLayout title="Blog archive" description="Blog posts from the college era (2006–2012).">
+  <SectionIntro art="pen" title="Blog archive"><p>
+    250 posts from 2006 to 2012. Written at LSU, mostly
     on WordPress, migrated through several platforms. Preserved here as-is.
-  </p>
+  </p></SectionIntro>
 
   {years.map((year) => (
     <section class="archive-year">
@@ -42,15 +42,7 @@ const years = [...postsByYear.keys()].sort((a, b) => b - a);
 </BaseLayout>
 
 <style>
-  h1 {
-    margin-bottom: var(--space-2);
-  }
 
-  .page-description {
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-8);
-    max-width: 55ch;
-  }
 
   .archive-year {
     margin-bottom: var(--space-8);

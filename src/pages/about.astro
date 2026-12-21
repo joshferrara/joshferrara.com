@@ -12,7 +12,7 @@ import { contactHref, photoUrl, snowPhoto } from '../lib/editorial';
 >
   <header class="about-header">
     <div><p class="eyebrow">A little introduction</p><h1>Hi, I'm Josh.</h1></div>
-    <Image src={portrait} alt="Josh Ferrara" class="about-photo" width={140} height={140} />
+    <Image src={portrait} alt="Josh Ferrara" class="about-photo" width={140} height={140} widths={[140, 280, 420, 560]} sizes="(max-width:480px) 88px, 140px" quality={94} loading="eager" />
   </header>
 
   <div class="prose">

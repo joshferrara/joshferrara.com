@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import SectionIntro from '../../components/SectionIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export const prerender = true;
@@ -11,8 +12,7 @@ const talks = allTalks
 ---
 
 <BaseLayout title="Talks" description="Talks and presentations by Josh Ferrara.">
-  <h1>Talks</h1>
-  <p class="page-description">Recordings, slides, and transcripts from talks and teachings.</p>
+  <SectionIntro art="record" title="Talks"><p>Recordings, slides, and transcripts from talks and teachings.</p></SectionIntro>
 
   {talks.length === 0 ? (
     <p class="empty-state">No talks yet. Check back soon.</p>
@@ -35,8 +35,7 @@ const talks = allTalks
 </BaseLayout>
 
 <style>
-  h1 { margin-bottom: var(--space-2); }
-  .page-description { color: var(--color-text-muted); margin-bottom: var(--space-8); }
+
   .empty-state { color: var(--color-text-muted); font-style: italic; }
 
   .talks-list { display: flex; flex-direction: column; }
