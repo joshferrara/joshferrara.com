@@ -70,6 +70,26 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(tv.render(self.state, {})[0][-1], 3)
         self.assertEqual(tv.additions(self.state, self.root)[0], {})
 
+    def test_private_approval_is_limited_to_the_reviewed_record(self):
+        old = event('old', private=True, visibility='private')
+        later = event('later', private=True, visibility='private')
+        self.export([old, later])
+        with self.assertRaises(ValueError):
+            tv.additions(self.state, self.root)
+        self.state['private_approvals'] = {'old': ['a', 2023]}
+        changes, blocked = tv.additions(self.state, self.root)
+        self.assertEqual(blocked, {'later'})
+        self.assertEqual(changes['later']['decision'], 'hold')
+        changes['later']['decision'] = 'include'
+        with self.assertRaises(ValueError):
+            tv.apply_review(self.state, self.root, dict(visits=changes, places={}))
+        for changed in [dict(old, visibility='new-mode'), dict(old, private=False),
+                        dict(old, venue={'id': 'b'}), dict(old, createdAt='2025-04-03 01:00:00')]:
+            self.export([changed])
+            with self.assertRaises(ValueError):
+                tv.additions(self.state, self.root)
+        self.assertEqual(tv.swarm(self.root, {'old': ['a', 2023]})[1], {'old'})
+
     def test_precise_nearby_venues(self):
         state = dict(approved={'one': ['a', 2023], 'two': ['b', 2024]}, held=[],
                      places={'a': location, 'b': dict(location, lng=-90.987651234567)})

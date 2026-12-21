@@ -14,7 +14,7 @@ cmp "$store/candidate.json" public/data/travel-visits.json
 
 The private store holds `history.json` (approved check-in IDs, held IDs and reviewed places) and `manual.json` (independent stops and their evidence). Back up both before editing. If either file is missing, recover the private backup on Josh's machine. The public file cannot recreate the decisions. Investigate any unexpected difference before starting an update.
 
-The expanded December 2026 baseline contains 2,364 Swarm places from 6,411 visits plus 16 reconstructed or post-confirmed stops. Josh reviewed the eight location discrepancies and both Overture matches. Keep these choices across refreshes, even when a newer dataset moves, renames or removes a venue. The old scripts under `~/Downloads/Travel History Review/` were one-off experiments tied to a single export.
+The expanded December 2026 baseline contains 2,380 Swarm places from 6,503 visits plus 16 reconstructed or post-confirmed stops. Josh reviewed the eight location discrepancies and both Overture matches. Keep these choices across refreshes, even when a newer dataset moves, renames or removes a venue. The old scripts under `~/Downloads/Travel History Review/` were one-off experiments tied to a single export.
 
 ## A fresh Swarm export
 
@@ -27,11 +27,11 @@ The expanded December 2026 baseline contains 2,364 Swarm places from 6,411 visit
 
    The importer reads all numbered parts, including part 10 and later. It deduplicates by check-in ID, uses the local year, and skips shouts, inferred records and entries without a venue. It stops on missing or changed approvals or a previously approved check-in that is now restricted. Verify the export is complete. Reconcile removals or privacy changes in the private history before continuing. Never silently restore deleted visits. Check for export schema changes when counts look unusual.
 
-2. Review `pending.json` in the private store. Each new visit, even a repeat, needs a decision. Set `decision` to `include` or `hold`. Held IDs stay out of future imports. Review sharing per check-in, even at a venue that has other private visits. The `closeFriends` setting is eligible for the same review as `public` or unspecified visibility. A private flag always wins. Hold `private` and unknown visibility values. Never approve every visit to a venue as a unit.
+2. Review `pending.json` in the private store. Each new visit, even a repeat, needs a decision. Set `decision` to `include` or `hold`. Held IDs stay out of future imports. Review sharing per check-in, even at a venue that has other private visits. The `closeFriends` setting is eligible for the same review as `public` or unspecified visibility. Hold new private check-ins and unknown sharing modes by default. Never approve every visit to a venue as a unit.
 
    Keep residences, residential amenities, private workplaces, inferred and unconfirmed activity out. Include reviewed hotels, resorts, public and resort pools, bars and other public destinations. Avoid revealing ongoing travel in real time. Check repeated visits for patterns that could identify home, family or work. Everyday stops, schools and medical facilities are in scope when reviewed. Omit personal reasons, names of people and precise times. Do not bulk approve by category.
 
-   For the December 2026 export, the numbered list of explicitly private check-ins is in `~/Downloads/Travel History Review/Private Swarm check-ins.md`. The row-to-ID mapping stays alongside the private review in `expanded/private-row-ids.json`. Never put either file in the repo. A change to these decisions requires explicit direction on the individual records. Keep the default private filter intact.
+   For the December 2026 export, the numbered list of explicitly private check-ins is in `~/Downloads/Travel History Review/Private Swarm check-ins.md`. The row-to-ID mapping stays alongside the private review in `expanded/private-row-ids.json`. Never put either file in the repo. A change to these decisions requires explicit direction on the individual records. Record an explicit private exception only in the local history’s `private_approvals` object. Each check-in ID maps to its reviewed `[venue_id, local_year]` pair. This permits a matching private record to pass import validation. Keep every other ID on hold unless separately approved. Never derive an exception from the venue alone.
 
 3. Reuse existing locations. For new venue IDs, obtain the free [Foursquare OS Places](https://docs.foursquare.com/data-products/docs/access-fsq-os-places) Places Parquet files outside the repo. Use a single dated release and only its places files. Keep personal records and search IDs local. The optional match step uses PyArrow. Use a private environment with PyArrow installed, such as the one from the initial review.
 
@@ -70,7 +70,7 @@ After review, set `approved` to `true` and run `python3 "$tool" build`. This pat
 ## Check and install the candidate
 
 - Inspect additions, removals, moved pins and counts locally. Only six fields may ship, in order — display name, area, longitude and latitude at the reviewed source precision, year or year range, visit count. Keep the open venue coordinates without rounding. Omit a location that should remain private. Keep deliberately approximate manual stops at their documented precision. Keep all private files, backups, credentials, evidence and identifiers outside the checkout, build, chat and external tools.
-- Check the printed compressed size against the previous feed (about 73 KB for the expanded feed). Investigate large increases. Keep [attribution](../src/pages/colophon.astro) and [licenses](../public/data/travel-licenses/) current when adding sources. No live places service is needed.
+- Check the printed compressed size against the previous feed (about 74 KB for the expanded feed). Investigate large increases. Keep [attribution](../src/pages/colophon.astro) and [licenses](../public/data/travel-licenses/) current when adding sources. No live places service is needed.
 - After review, copy only the candidate and test the site. Use the PyArrow environment for the optional matching test.
 
   ```sh

@@ -37,7 +37,7 @@ def write(path, value, compact=False):
     return len(gzip.compress(data, compresslevel=6))
 
 
-def swarm(folder):
+def swarm(folder, private_approvals=None):
     """Use the export's local calendar year. Never use device coordinates."""
     files = sorted(p for p in folder.glob('checkins*.json') if re.fullmatch(r'checkins\d*\.json', p.name))
     check(files, 'No checkins*.json files in the export folder.')
@@ -48,13 +48,17 @@ def swarm(folder):
             key = venue.get('id')
             if x['type'] != 'checkin' or not key or x.get('inferred') or x.get('isInferred'):
                 continue
-            # Sharing belongs to a check-in. A private visit does not hide other
-            # visits to the same venue. Unknown sharing modes fail closed.
-            if x.get('private') or x.get('visibility') not in (None, '', 'public', 'closeFriends'):
-                restricted.add(x['id'])
             when = dt.datetime.fromisoformat(x['createdAt'])
             year = (when + dt.timedelta(minutes=x['timeZoneOffset'])).year
             event = [key, year]
+            # An explicit exception binds one reviewed private check-in to its
+            # venue and year. Never extend it to another visit or sharing mode.
+            visibility = x.get('visibility')
+            if x.get('private') or visibility not in (None, '', 'public', 'closeFriends'):
+                reviewed = (visibility == 'private' and x.get('private') is True
+                            and (private_approvals or {}).get(x['id']) == event)
+                if not reviewed:
+                    restricted.add(x['id'])
             check(x['id'] and events.setdefault(x['id'], event) == event, 'Conflicting check-in IDs.')
             labels[x['id']] = (venue.get('name', ''), x.get('visibility') or 'unspecified')
     check(events, 'No venue check-ins found.')
@@ -62,7 +66,7 @@ def swarm(folder):
 
 
 def additions(state, folder):
-    events, restricted, labels = swarm(folder)
+    events, restricted, labels = swarm(folder, state.get('private_approvals'))
     approved = state['approved']
     check(not set(approved).intersection(state['held']), 'Contradictory decisions.')
     conflicts = sum(events.get(uid) != event or uid in restricted for uid, event in approved.items())
