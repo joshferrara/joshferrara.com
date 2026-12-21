@@ -38,7 +38,7 @@ class ImportTest(unittest.TestCase):
             tv.apply_review(self.state, self.root, decisions)
         changes['new']['decision'] = 'include'
         tv.apply_review(self.state, self.root, decisions)
-        self.assertEqual(tv.render(self.state, {}), [['Bakery', 'Town', -90.988, 30.123, '2023–2024', 2]])
+        self.assertEqual(tv.render(self.state, {}), [['Bakery', 'Town', -90.98765, 30.12345, '2023–2024', 2]])
         self.assertEqual(tv.additions(self.state, self.root)[0], {})
 
     def test_restrictions_and_removal(self):
@@ -55,11 +55,32 @@ class ImportTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             tv.apply_review(self.state, self.root, dict(visits=changes, places={'b': location}))
 
+    def test_mixed_visibility_at_one_place(self):
+        self.export([event('close', visibility='closeFriends'), event('hidden', visibility='private'),
+                     event('unknown', visibility='new-mode'), event('flagged', private=True,
+                     visibility='closeFriends'), event('regular', visibility='public')], 2)
+        changes, blocked = tv.additions(self.state, self.root)
+        self.assertEqual(blocked, {'hidden', 'flagged', 'unknown'})
+        self.assertEqual(changes['close']['visibility'], 'closeFriends')
+        for uid in ['close', 'regular']:
+            self.assertEqual(changes[uid]['decision'], 'review')
+            changes[uid]['decision'] = 'include'
+        tv.apply_review(self.state, self.root, dict(visits=changes, places={}))
+        self.assertEqual(set(self.state['approved']), {'old', 'close', 'regular'})
+        self.assertEqual(tv.render(self.state, {})[0][-1], 3)
+        self.assertEqual(tv.additions(self.state, self.root)[0], {})
+
+    def test_precise_nearby_venues(self):
+        state = dict(approved={'one': ['a', 2023], 'two': ['b', 2024]}, held=[],
+                     places={'a': location, 'b': dict(location, lng=-90.987651234567)})
+        rows = tv.render(state, {})
+        self.assertEqual([row[2] for row in rows], [-90.98765, -90.987651234567])
+
     def test_manual(self):
         place = dict(location, name='Museum', precision='city', years=[1998], count=2, approved=True)
         manual = {'stop-1': place, 'uncertain': {'approved': False}}
         rows = tv.render(self.state, manual)
-        self.assertEqual(rows[1], ['Museum', 'Town', -90.988, 30.123, '1998', 2])
+        self.assertEqual(rows[1], ['Museum', 'Town', -90.98765, 30.12345, '1998', 2])
         self.assertNotIn('source', json.dumps(rows))
         with self.assertRaises(ValueError):
             tv.render(self.state, dict(manual, duplicate=place))

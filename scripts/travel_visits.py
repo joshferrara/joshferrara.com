@@ -48,13 +48,15 @@ def swarm(folder):
             key = venue.get('id')
             if x['type'] != 'checkin' or not key or x.get('inferred') or x.get('isInferred'):
                 continue
-            if x.get('private') or x.get('visibility'):
-                restricted.add(key)
+            # Sharing belongs to a check-in. A private visit does not hide other
+            # visits to the same venue. Unknown sharing modes fail closed.
+            if x.get('private') or x.get('visibility') not in (None, '', 'public', 'closeFriends'):
+                restricted.add(x['id'])
             when = dt.datetime.fromisoformat(x['createdAt'])
             year = (when + dt.timedelta(minutes=x['timeZoneOffset'])).year
             event = [key, year]
             check(x['id'] and events.setdefault(x['id'], event) == event, 'Conflicting check-in IDs.')
-            labels.setdefault(key, venue.get('name', ''))
+            labels[x['id']] = (venue.get('name', ''), x.get('visibility') or 'unspecified')
     check(events, 'No venue check-ins found.')
     return events, restricted, labels
 
@@ -63,13 +65,14 @@ def additions(state, folder):
     events, restricted, labels = swarm(folder)
     approved = state['approved']
     check(not set(approved).intersection(state['held']), 'Contradictory decisions.')
-    conflicts = sum(events.get(uid) != event or event[0] in restricted for uid, event in approved.items())
+    conflicts = sum(events.get(uid) != event or uid in restricted for uid, event in approved.items())
     check(not conflicts, f'{conflicts} approved visits missing, changed or restricted. Reconcile privately first.')
     new = {}
     for uid in sorted(events.keys() - approved.keys() - set(state['held'])):
         key, year = events[uid]
-        new[uid] = dict(venue=key, year=year, label=labels[key],
-                        decision='hold' if key in restricted else 'review')
+        label, visibility = labels[uid]
+        new[uid] = dict(venue=key, year=year, label=label, visibility=visibility,
+                        decision='hold' if uid in restricted else 'review')
     return new, restricted
 
 
@@ -84,7 +87,7 @@ def apply_review(state, folder, decisions):
             continue
         check(edited['decision'] == 'include', 'Every new visit needs an include or hold decision.')
         key = event['venue']
-        check(key not in restricted, 'Restricted venue. Keep it out of the map.')
+        check(uid not in restricted, 'Restricted check-in. Keep it out of the map.')
         if key not in state['places']:
             place = decisions['places'].get(key)
             check(place and place.get('source') and place.get('method') and place.get('reference'),
@@ -107,7 +110,7 @@ def display(place, years, count):
           'Check visit years.')
     first, last = min(years), max(years)
     span = str(first) if first == last else f'{first}–{last}'
-    return [name, area, round(x, 3), round(y, 3), span, count]
+    return [name, area, x, y, span, count]
 
 
 def render(state, manual):
@@ -164,9 +167,9 @@ def main():
         return
     state = read(store / 'history.json')
     if args.command == 'review':
-        visits, restricted = additions(state, args.export)
+        visits, _ = additions(state, args.export)
         places = {r['venue']: {} for r in visits.values()
-                  if r['venue'] not in state['places'] and r['venue'] not in restricted}
+                  if r['venue'] not in state['places'] and r['decision'] == 'review'}
         check(not (store / 'pending.json').exists(), 'Archive the previous pending.json first.')
         write(store / 'pending.json', dict(visits=visits, places=places))
         print(len(visits), 'new check-ins,', len(places), 'new locations to review')
