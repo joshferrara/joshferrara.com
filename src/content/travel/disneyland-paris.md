@@ -2,6 +2,7 @@
 title: "Disneyland Paris"
 region: "Île-de-France"
 country: "France"
+map: { center: [2.784, 48.87], radiusKm: 1.8 }
 lastUpdated: 2026-12-17
 ---
 

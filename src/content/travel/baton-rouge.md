@@ -2,6 +2,7 @@
 title: "Baton Rouge"
 region: "Louisiana"
 country: "United States"
+map: { center: [-91.15, 30.44], radiusKm: 18 }
 lastUpdated: 2026-12-15
 ---
 

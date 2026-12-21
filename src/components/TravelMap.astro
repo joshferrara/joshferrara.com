@@ -1,0 +1,155 @@
+---
+import TravelVisits from './TravelVisits.astro';
+import { getCollection } from 'astro:content';
+import { isDiscoverable } from '../lib/editorial';
+
+interface Props { current?: string }
+const { current } = Astro.props;
+const guides = (await getCollection('travel')).filter(isDiscoverable)
+  .flatMap(({ id, data }) => data.map ? [{ id, title: data.title, ...data.map }] : [])
+  .sort((a, b) => a.id.localeCompare(b.id));
+const focus = guides.find(g => g.id === current);
+const description = focus ? `Travel guides and visits around ${focus.title}` : 'Travel guides and visits around the world';
+---
+
+<travel-map data-pagefind-ignore data-current={current} data-guides={JSON.stringify(guides)}
+  role="region" aria-label={description}>
+  <img src={`/images/travel-maps/${current ?? 'world'}.webp`} alt={description}
+    fetchpriority="high" class="preview" />
+  <div class="live"></div>
+  <TravelVisits />
+  <div class="pins"></div>
+  <div class="tools" hidden>
+    <button type="button" data-reset aria-label={focus ? `Return to ${focus.title}` : 'Show the whole world'} title="Reset view">
+      <svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>
+    </button>
+    <button type="button" data-in aria-label="Zoom in">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+    </button>
+    <button type="button" data-out aria-label="Zoom out">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+    </button>
+  </div>
+  <details class="credit">
+    <summary aria-label="Map credits" title="Map credits">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M10 1.7C21.4 1.7 20.7 18.4 10 18.4S-1.3 1.7 10 1.7Z"/>
+        <path d="M9 9h1v5m-1.5 0h3" stroke-linecap="round"/><circle cx="10" cy="6" r="1.1" stroke="none" fill="currentColor"/>
+      </svg>
+    </summary>
+    <div>
+      <a href="https://openfreemap.org/">OpenFreeMap</a> ·
+      <a href="https://openmaptiles.org/">© OpenMapTiles</a><br />
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><br />
+      <a href="/colophon/#travel-map">How the map works</a>
+    </div>
+  </details>
+  <a class="map-source" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+</travel-map>
+
+<script>
+  import '../lib/travel/map';
+</script>
+
+<style>
+  travel-map {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: clamp(230px, 36vw, 400px);
+    border-radius: 16px;
+    background: #d3e9dd;
+    margin-bottom: var(--space-4);
+    color: #083d2b;
+    color-scheme: light;
+  }
+  travel-map[data-current] { margin-bottom: var(--space-8); }
+  .preview, .live, .pins { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .preview { object-fit: cover; }
+  .live { opacity: 0; }
+  [data-ready] .live { opacity: 1; }
+  [data-ready] .preview { visibility: hidden; }
+  .pins { pointer-events:none; z-index:1; }
+  .tools, .credit { z-index:2; }
+  .tools:not([hidden]) {
+    position:absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    display:grid; gap:6px;
+  }
+  .tools button {
+    width: 40px; height: 40px; display:grid; place-items:center; padding:0;
+    border-radius: 50%; border:1.6px solid currentColor; box-shadow:0 2px currentColor;
+    background:#fffaf0; cursor:pointer; color:inherit; touch-action:manipulation;
+  }
+  .tools button:hover { background:#e6efdf; }
+  .tools svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .credit, .map-source {
+    position:absolute; bottom:0; left:0; color:#24483c;
+    font:500 11px/1.45 var(--font-sans);
+  }
+  .credit summary {
+    display:grid; place-items:center; list-style:none; width:38px; height:38px;
+    border-radius:50%; cursor:pointer;
+    background:radial-gradient(closest-side, #fffaf0 40%, #fffaf0e6 50%, transparent 62%);
+  }
+  .credit summary:hover, .credit[open] summary { background:#fffaf0; }
+  .credit summary:focus-visible { outline-offset:-4px; }
+  .credit summary::-webkit-details-marker { display:none; }
+  .credit div {
+    position:absolute; bottom:42px; left:7px; white-space:nowrap;
+    padding:10px 12px; background:#fffaf0; font-size:13px; line-height:1.8;
+    border:1px solid currentColor; border-radius:10px; box-shadow:0 2px currentColor;
+  }
+  .credit[open] { z-index:4; }
+  .map-source {
+    left:30px; bottom:0; z-index:2; text-decoration:none;
+    line-height:38px; font-weight:600;
+    text-shadow:0 0 2px #fffaf0, 0 0 3px #fffaf0, 0 0 5px #fffaf0;
+  }
+  .map-source:hover, .map-source:focus-visible {
+    text-decoration:underline; background:#fffaf0;
+  }
+  .credit[open] + .map-source, [data-compact] .map-source:not(:focus) { display:none; }
+  .credit a { color:inherit; }
+  .pins :global(.wave) {
+    opacity:var(--wave-opacity); position:absolute; top:0; left:0; width:17px; height:9px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 9'%3E%3Cpath d='M1 2q4 2 7 -1q4 3 8 0M6 6l5 -.4' fill='none' stroke='%237da991' stroke-linecap='round' stroke-width='1.3'/%3E%3C/svg%3E");
+  }
+  .pins :global(.marker) {
+    position:absolute; top:0; left:0; width:44px; height:44px;
+    display:grid; place-items:center; background:none; border:0; padding:0;
+    color:inherit; text-decoration:none; pointer-events:auto; cursor:pointer;
+    border-radius:50%; touch-action:manipulation;
+  }
+  .pins :global(.marker:is([aria-current],:disabled)) { pointer-events:none; }
+  .pins :global(.marker::before) {
+    content:''; position:absolute; width:3px; height:19px; background:#083d2b;
+    top:20px; left:20px; transform:rotate(12deg); border-radius:2px;
+  }
+  .pins :global(.marker::after) {
+    content:attr(data-count); position:absolute; top:5px; left:10px;
+    width:25px; height:25px; border:2.5px solid #083d2b; border-radius:49% 53% 48% 55%;
+    background:radial-gradient(ellipse 4px 2px at 28% 22%,#fff9db 60%, transparent 75%),#ffcb46;
+    font:750 12px/20px var(--font-sans); text-align:center; box-sizing:border-box;
+  }
+  .pins :global(.marker[data-count]::after) { background:#ffcb46; }
+  .pins :global(.marker:is(:hover,:focus-visible)::after) { background:#ffe397; }
+  .pins :global(.marker span) {
+    position:absolute; top:38px; white-space:nowrap; color:#083d2b;
+    font:700 17px/1.2 var(--font-serif); letter-spacing:-.025em;
+    -webkit-text-stroke:5px #fffaf0; paint-order:stroke fill;
+  }
+  .pins :global(.ring) {
+    position:absolute; top:0; left:0; overflow:visible;
+    fill:none; stroke:#e5a20a; stroke-width:2.6; stroke-linecap:round;
+  }
+  .pins :global(.ring path) { vector-effect:non-scaling-stroke; }
+  travel-map :global(:focus-visible) { outline:3px solid #095838; outline-offset:1px; }
+  @media(max-width:480px) {
+    .tools { right:6px; }
+    travel-map[data-overview]:not(:has(.visit-card:not([hidden]))) .tools:not([hidden]) {
+      grid-auto-flow:column; top:7px; transform:none;
+    }
+    .credit div { font-size:12px; }
+  }
+</style>

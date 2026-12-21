@@ -2,6 +2,7 @@
 title: "New York City"
 region: "New York"
 country: "United States"
+map: { center: [-73.98, 40.75], radiusKm: 13, aspect: 0.68, angle: 22 }
 lastUpdated: 2026-12-17
 ---
 

@@ -2,6 +2,7 @@
 title: "Marin County"
 region: "California"
 country: "United States"
+map: { center: [-122.61, 37.99], radiusKm: 21, aspect: 1.12, angle: -22 }
 lastUpdated: 2026-12-16
 ---
 

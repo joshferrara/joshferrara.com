@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { isDiscoverable } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TravelMap from '../../components/TravelMap.astro';
 import Prose from '../../components/Prose.astro';
 
 export const prerender = true;
@@ -20,14 +21,15 @@ const { city, nextCity } = Astro.props;
 const { Content } = await render(city);
 ---
 
-<BaseLayout noindex={!isDiscoverable(city)} title={city.data.title} description={`Travel guide for ${city.data.title}`}>
+<BaseLayout wide noindex={!isDiscoverable(city)} title={city.data.title} description={`Travel guide for ${city.data.title}`}>
   <article>
     <header class="city-header">
       <h1>{city.data.title}</h1>
       {city.data.region && <p class="city-region">{city.data.region}{city.data.country ? `, ${city.data.country}` : ''}</p>}
       {city.data.lastUpdated && <p class="city-updated">Last updated {city.data.lastUpdated.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long' })}</p>}
     </header>
-    <Prose><Content /></Prose>
+    {isDiscoverable(city) && city.data.map && <TravelMap current={city.id} />}
+    <Prose class="city-copy"><Content /></Prose>
   </article>
   <nav class="guide-links" aria-label="Travel guides">
     <a href="/travel/">&larr; All travel guides</a>
@@ -36,6 +38,10 @@ const { Content } = await render(city);
 </BaseLayout>
 
 <style>
+  .city-header, article :global(.city-copy), .guide-links {
+    max-width: calc(var(--content-width) - 2 * var(--space-6));
+    margin-inline: auto;
+  }
   .city-header { margin-bottom: var(--space-6); }
   .city-header h1 { font-size: var(--text-4xl); }
   .city-region { font-size: var(--text-lg); color: var(--color-accent); margin-top: var(--space-1); }

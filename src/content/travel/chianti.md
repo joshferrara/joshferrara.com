@@ -3,6 +3,7 @@ title: "Chianti"
 region: "Tuscany"
 country: "Italy"
 coverImage: "https://images.unsplash.com/photo-1438076783188-4bdaa16c21df?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
+map: { center: [11.35, 43.49], radiusKm: 18, aspect: 0.87, angle: 20 }
 lastUpdated: 2026-12-21
 ---
 

@@ -2,6 +2,7 @@
 title: "New Orleans"
 region: "Louisiana"
 country: "United States"
+map: { center: [-90.07, 29.95], radiusKm: 10 }
 lastUpdated: 2026-12-16
 ---
 

@@ -2,6 +2,7 @@
 title: "Walt Disney World"
 region: "Florida"
 country: "United States"
+map: { center: [-81.57, 28.38], radiusKm: 6.4 }
 lastUpdated: 2026-12-20
 ---
 

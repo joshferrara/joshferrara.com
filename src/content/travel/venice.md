@@ -3,6 +3,7 @@ title: "Venice"
 region: "Veneto"
 country: "Italy"
 coverImage: "https://images.unsplash.com/photo-1482690205767-61deebe15ef7?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
+map: { center: [12.337, 45.437], radiusKm: 2.5, aspect: 1.33, angle: -8 }
 lastUpdated: 2026-12-21
 ---
 

@@ -2,6 +2,7 @@
 title: "D.C."
 region: "District of Columbia"
 country: "United States"
+map: { center: [-77.04, 38.9], radiusKm: 8 }
 lastUpdated: 2026-12-21
 ---
 

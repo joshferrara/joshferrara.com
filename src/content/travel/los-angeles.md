@@ -2,6 +2,7 @@
 title: "Los Angeles"
 region: "California"
 country: "United States"
+map: { center: [-118.33, 34.05], radiusKm: 26, aspect: 1.35, angle: 4 }
 lastUpdated: 2026-12-20
 ---
 

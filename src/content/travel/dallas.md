@@ -3,6 +3,7 @@ title: "Dallas & Fort Worth"
 region: "Texas"
 country: "United States"
 coverImage: "https://images.unsplash.com/photo-1586229947003-0c6af086307b?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
+map: { center: [-97.04, 32.83], radiusKm: 28, aspect: 1.42, angle: 5 }
 lastUpdated: 2026-12-17
 ---
 

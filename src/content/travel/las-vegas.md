@@ -2,6 +2,7 @@
 title: "Las Vegas"
 region: "Nevada"
 country: "United States"
+map: { center: [-115.17, 36.12], radiusKm: 10, aspect: 0.67, angle: -9 }
 lastUpdated: 2026-12-20
 ---
 

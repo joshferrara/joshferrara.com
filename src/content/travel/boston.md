@@ -2,6 +2,7 @@
 title: "Boston"
 region: "Massachusetts"
 country: "United States"
+map: { center: [-71.058, 42.36], radiusKm: 8 }
 lastUpdated: 2026-12-20
 ---
 

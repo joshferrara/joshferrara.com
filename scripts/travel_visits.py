@@ -1,0 +1,185 @@
+"""Offline review and generation. See docs/travel-history.md before use."""
+import argparse
+import datetime as dt
+import gzip
+import json
+import math
+import os
+from pathlib import Path
+import re
+import tempfile
+
+PROJECT = Path(__file__).resolve().parents[1]
+DEFAULT = Path.home() / 'Library/Application Support/joshferrara.com/travel'
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def unique(pairs):
+    data = dict(pairs)
+    check(len(data) == len(pairs), 'Duplicate JSON key. Review the input.')
+    return data
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique)
+
+
+def write(path, value, compact=False):
+    opts = {'separators': (',', ':')} if compact else {'indent': 2}
+    data = json.dumps(value, ensure_ascii=False, allow_nan=False, **opts).encode()
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        f.write(data)
+    os.replace(f.name, path)
+    return len(gzip.compress(data, compresslevel=6))
+
+
+def swarm(folder):
+    """Use the export's local calendar year. Never use device coordinates."""
+    files = sorted(p for p in folder.glob('checkins*.json') if re.fullmatch(r'checkins\d*\.json', p.name))
+    check(files, 'No checkins*.json files in the export folder.')
+    events, restricted, labels = {}, set(), {}
+    for path in files:
+        for x in read(path)['items']:
+            venue = x.get('venue') or {}
+            key = venue.get('id')
+            if x['type'] != 'checkin' or not key or x.get('inferred') or x.get('isInferred'):
+                continue
+            if x.get('private') or x.get('visibility'):
+                restricted.add(key)
+            when = dt.datetime.fromisoformat(x['createdAt'])
+            year = (when + dt.timedelta(minutes=x['timeZoneOffset'])).year
+            event = [key, year]
+            check(x['id'] and events.setdefault(x['id'], event) == event, 'Conflicting check-in IDs.')
+            labels.setdefault(key, venue.get('name', ''))
+    check(events, 'No venue check-ins found.')
+    return events, restricted, labels
+
+
+def additions(state, folder):
+    events, restricted, labels = swarm(folder)
+    approved = state['approved']
+    check(not set(approved).intersection(state['held']), 'Contradictory decisions.')
+    conflicts = sum(events.get(uid) != event or event[0] in restricted for uid, event in approved.items())
+    check(not conflicts, f'{conflicts} approved visits missing, changed or restricted. Reconcile privately first.')
+    new = {}
+    for uid in sorted(events.keys() - approved.keys() - set(state['held'])):
+        key, year = events[uid]
+        new[uid] = dict(venue=key, year=year, label=labels[key],
+                        decision='hold' if key in restricted else 'review')
+    return new, restricted
+
+
+def apply_review(state, folder, decisions):
+    new, restricted = additions(state, folder)
+    check(new.keys() == decisions['visits'].keys(), 'Stale review. Regenerate against this export.')
+    for uid, event in new.items():
+        edited = decisions['visits'][uid]
+        check(event['venue'] == edited['venue'] and event['year'] == edited['year'], 'Changed review identity.')
+        if edited['decision'] == 'hold':
+            state['held'].append(uid)
+            continue
+        check(edited['decision'] == 'include', 'Every new visit needs an include or hold decision.')
+        key = event['venue']
+        check(key not in restricted, 'Restricted venue. Keep it out of the map.')
+        if key not in state['places']:
+            place = decisions['places'].get(key)
+            check(place and place.get('source') and place.get('method') and place.get('reference'),
+                  'New place needs a reviewed open source, method and reference.')
+            state['places'][key] = place
+        state['approved'][uid] = [key, event['year']]
+
+
+def display(place, years, count):
+    name, area = place['name'], place['area']
+    for text in (name, area):
+        check(isinstance(text, str) and text.isprintable() and len(text) <= 180
+              and not re.search(r'https?://|[0-9a-fA-F]{24}|\d{4}-\d\d-\d\d', text),
+              'Check the public label for private fields.')
+    check(name.strip() and type(count) is int and count > 0, 'Invalid label or count.')
+    x, y = place['lng'], place['lat']
+    check(all(type(n) in (float, int) and math.isfinite(n) for n in (x, y))
+          and -180 <= x <= 180 and -85 <= y <= 85 and (x, y) != (0, 0), 'Invalid map point.')
+    check(years and all(type(y) is int and 1900 <= y <= dt.date.today().year for y in years),
+          'Check visit years.')
+    first, last = min(years), max(years)
+    span = str(first) if first == last else f'{first}–{last}'
+    return [name, area, round(x, 3), round(y, 3), span, count]
+
+
+def render(state, manual):
+    groups = {}
+    for key, year in state['approved'].values():
+        groups.setdefault(key, []).append(year)
+    check(groups and not set(state['approved']).intersection(state['held']), 'Invalid approvals.')
+    rows = [display(state['places'][k], ys, len(ys)) for k, ys in sorted(groups.items())]
+    for p in manual.values():
+        if p.get('approved') is True:
+            check(p.get('source') and p.get('precision'), 'Missing manual evidence or precision.')
+            rows.append(display(p, p['years'], p['count']))
+    check(len({(r[0].casefold(), r[2], r[3]) for r in rows}) == len(rows),
+          'Duplicate name and location. Resolve overlapping records privately.')
+    return sorted(rows, key=lambda r: r[0].casefold())
+
+
+def suggest(store, folder, release):
+    """Read local Foursquare OS Places Parquet. Suggestions never approve a visit."""
+    import pyarrow.dataset as ds
+
+    wanted = list(read(store / 'pending.json')['places'])
+    check(wanted, 'No new places to match.')
+    check(not (store / 'matches.json').exists(), 'Archive matches.json first.')
+    table = ds.dataset(str(folder), format='parquet')
+    fields = ['fsq_place_id', 'name', 'longitude', 'latitude', 'locality', 'region', 'country']
+    matches = {}
+    for batch in table.to_batches(columns=fields, filter=ds.field('fsq_place_id').isin(wanted),
+                                  batch_size=32768, use_threads=False):
+        for r in batch.to_pylist():
+            key = r['fsq_place_id']
+            check(key not in matches, 'Conflicting place records. Use one release at a time.')
+            matches[key] = dict(name=r['name'], lng=r['longitude'], lat=r['latitude'],
+                                 area=', '.join(filter(None, (r['locality'], r['region'], r['country']))),
+                                 source='FSQ OS Places ' + release, method='Exact ID', reference=key)
+    write(store / 'matches.json', matches)
+    print(len(matches), 'of', len(wanted), 'IDs found. Verify names, areas and coordinates privately.')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--store', type=Path, default=DEFAULT)
+    sub = parser.add_subparsers(dest='command', required=True)
+    sub.add_parser('review').add_argument('export', type=Path)
+    match = sub.add_parser('match')
+    match.add_argument('parquet', type=Path)
+    match.add_argument('release', type=dt.date.fromisoformat)
+    sub.add_parser('build').add_argument('--export', type=Path)
+    args = parser.parse_args()
+    store = args.store.expanduser().resolve()
+    check(not store.is_relative_to(PROJECT), 'Keep private history outside the project.')
+    if args.command == 'match':
+        suggest(store, args.parquet, args.release.isoformat())
+        return
+    state = read(store / 'history.json')
+    if args.command == 'review':
+        visits, restricted = additions(state, args.export)
+        places = {r['venue']: {} for r in visits.values()
+                  if r['venue'] not in state['places'] and r['venue'] not in restricted}
+        check(not (store / 'pending.json').exists(), 'Archive the previous pending.json first.')
+        write(store / 'pending.json', dict(visits=visits, places=places))
+        print(len(visits), 'new check-ins,', len(places), 'new locations to review')
+        return
+    if args.export:
+        apply_review(state, args.export, read(store / 'pending.json'))
+    rows = render(state, read(store / 'manual.json'))
+    size = write(store / 'candidate.json', rows, compact=True)
+    if args.export:
+        write(store / 'history.next.json', state)
+    print(len(rows), 'pins,', sum(r[-1] for r in rows), 'visits,', size, 'bytes gzip')
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    main()

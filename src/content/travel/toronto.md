@@ -2,6 +2,7 @@
 title: "Toronto"
 region: "Ontario"
 country: "Canada"
+map: { center: [-79.39, 43.65], radiusKm: 15 }
 lastUpdated: 2026-12-21
 ---
 

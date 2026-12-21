@@ -63,6 +63,12 @@ const travel = defineCollection({
     visibility: z.enum(['public', 'unlisted']).default('public'),
     region: z.string().optional(),
     country: z.string().optional(),
+    map: z.object({
+      center: z.tuple([z.number().min(-180).max(180), z.number().min(-85).max(85)]),
+      radiusKm: z.number().positive(),
+      aspect: z.number().positive().default(1),
+      angle: z.number().default(-8),
+    }).optional(),
     coverImage: z.string().optional(),
     lastUpdated: z.coerce.date().optional(),
   }),

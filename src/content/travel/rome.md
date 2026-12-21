@@ -3,6 +3,7 @@ title: "Rome"
 region: "Lazio"
 country: "Italy"
 coverImage: "https://images.unsplash.com/photo-1525874684015-58379d421a52?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
+map: { center: [12.49, 41.89], radiusKm: 7 }
 lastUpdated: 2026-12-21
 ---
 

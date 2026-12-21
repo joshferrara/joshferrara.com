@@ -2,6 +2,7 @@
 title: "Nashville"
 region: "Tennessee"
 country: "United States"
+map: { center: [-86.78, 36.16], radiusKm: 15 }
 lastUpdated: 2026-12-20
 ---
 

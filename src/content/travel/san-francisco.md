@@ -2,6 +2,7 @@
 title: "San Francisco"
 region: "California"
 country: "United States"
+map: { center: [-122.437, 37.765], radiusKm: 6.4, aspect: 1.06, angle: -8 }
 lastUpdated: 2026-12-16
 ---
 

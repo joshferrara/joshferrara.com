@@ -2,6 +2,7 @@
 title: "Birmingham"
 region: "Alabama"
 country: "United States"
+map: { center: [-86.8, 33.52], radiusKm: 15 }
 lastUpdated: 2026-12-20
 ---
 

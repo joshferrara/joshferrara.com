@@ -2,6 +2,7 @@
 title: "Carmel"
 region: "California"
 country: "United States"
+map: { center: [-121.92, 36.55], radiusKm: 6 }
 lastUpdated: 2026-12-20
 ---
 

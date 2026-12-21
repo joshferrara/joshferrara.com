@@ -2,6 +2,7 @@
 title: "Vancouver"
 region: "British Columbia"
 country: "Canada"
+map: { center: [-123.12, 49.27], radiusKm: 14 }
 lastUpdated: 2026-12-21
 ---
 

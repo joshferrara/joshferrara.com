@@ -3,6 +3,7 @@ title: "Paris"
 region: "Île-de-France"
 country: "France"
 coverImage: "https://images.unsplash.com/photo-1508050919630-b135583b29ab?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
+map: { center: [2.35, 48.857], radiusKm: 7.8, aspect: 1.18, angle: -7 }
 lastUpdated: 2026-12-17
 ---
 

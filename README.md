@@ -1,10 +1,17 @@
-# Astro Starter Kit: Minimal
+# joshferrara.com
+
+## Travel map
+
+For new Swarm exports, remembered trips, and other check-ins, follow the
+[travel history import guide](docs/travel-history.md). It covers private review,
+open place matching, and rebuilding the static map file. Keep raw exports and
+the private history outside this repository.
+
+## Astro starter reference
 
 ```sh
 npm create astro@latest -- --template minimal
 ```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
 ## 🚀 Project Structure
 

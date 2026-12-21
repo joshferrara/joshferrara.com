@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { isDiscoverable } from '../../lib/editorial';
+import TravelMap from '../../components/TravelMap.astro';
 import SectionIntro from '../../components/SectionIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -16,14 +17,17 @@ const cities = allCities.filter(isDiscoverable).sort((a,b) => a.data.title.local
   {cities.length === 0 ? (
     <p class="empty-state">No city guides yet. Check back soon.</p>
   ) : (
-    <div class="city-grid">
-      {cities.map((city) => (
-        <a href={`/travel/${city.id}/`} class="city-card">
-          <h2>{city.data.title}</h2>
-          {city.data.region && <p class="city-card__region">{city.data.region}{city.data.country ? `, ${city.data.country}` : ''}</p>}
-        </a>
-      ))}
-    </div>
+    <>
+      <TravelMap />
+      <div class="city-grid">
+        {cities.map((city) => (
+          <a href={`/travel/${city.id}/`} class="city-card">
+            <h2>{city.data.title}</h2>
+            {city.data.region && <p class="city-card__region">{city.data.region}{city.data.country ? `, ${city.data.country}` : ''}</p>}
+          </a>
+        ))}
+      </div>
+    </>
   )}
 </BaseLayout>
 

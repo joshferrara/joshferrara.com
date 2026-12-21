@@ -3,6 +3,7 @@ title: "Napa & Sonoma"
 region: "California"
 country: "United States"
 coverImage: "https://images.unsplash.com/photo-1603229663670-fcd42046959f?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb"
+map: { center: [-122.57, 38.49], radiusKm: 36, aspect: 0.76, angle: 28 }
 lastUpdated: 2026-12-16
 ---
 

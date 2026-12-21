@@ -2,6 +2,7 @@
 title: "Disneyland"
 region: "California"
 country: "United States"
+map: { center: [-117.92, 33.81], radiusKm: 1.35 }
 lastUpdated: 2026-12-20
 ---
 
