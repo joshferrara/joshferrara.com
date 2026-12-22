@@ -41,6 +41,20 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(tv.render(self.state, {}), [['Bakery', 'Town', -90.98765, 30.12345, '2023–2024', 2]])
         self.assertEqual(tv.additions(self.state, self.root)[0], {})
 
+    def test_manual_repeats_reuse_reviewed_pin(self):
+        earlier = dict(swarm_venue='a', years=[2009, 2010], count=4, source='Personal notes',
+                       precision='Venue', approved=True)
+        manual = {'first': earlier, 'next': dict(earlier, years=[2011], count=1),
+                  'pending': dict(earlier, approved=False)}
+        expected = [['Bakery', 'Town', -90.98765, 30.12345, '2009–2023', 6]]
+        for _ in range(2):
+            self.assertEqual(tv.render(self.state, manual), expected)
+        self.assertEqual(self.state['approved'], {'old': ['a', 2023]})
+        for invalid in [dict(swarm_venue='b'), dict(lng=12), dict(count=-1),
+                        dict(years=[]), dict(years=[1899]), dict(source='')]:
+            with self.assertRaises(ValueError):
+                tv.render(self.state, {'bad': dict(earlier, **invalid)})
+
     def test_restrictions_and_removal(self):
         for x in [event('old', private=True), event('old', visibility='friends'),
                   event('renumbered'), event('old', 'different')]:

@@ -122,11 +122,25 @@ def render(state, manual):
     for key, year in state['approved'].values():
         groups.setdefault(key, []).append(year)
     check(groups and not set(state['approved']).intersection(state['held']), 'Invalid approvals.')
-    rows = [display(state['places'][k], ys, len(ys)) for k, ys in sorted(groups.items())]
+    counts = {key: len(years) for key, years in groups.items()}
+    standalone = []
     for p in manual.values():
         if p.get('approved') is True:
             check(p.get('source') and p.get('precision'), 'Missing manual evidence or precision.')
-            rows.append(display(p, p['years'], p['count']))
+            if 'swarm_venue' in p:
+                key = p['swarm_venue']
+                check(key in groups, 'Manual repeat needs an approved Swarm venue.')
+                check(not {'name', 'area', 'lat', 'lng'}.intersection(p),
+                      'Use the existing venue for a manual repeat.')
+                check(type(p['count']) is int and p['count'] > 0 and p['years']
+                      and len(p['years']) <= p['count'],
+                      'Manual repeat needs a count and years.')
+                groups[key].extend(p['years'])
+                counts[key] += p['count']
+            else:
+                standalone.append(display(p, p['years'], p['count']))
+    rows = [display(state['places'][k], ys, counts[k])
+            for k, ys in sorted(groups.items())] + standalone
     check(len({(r[0].casefold(), r[2], r[3]) for r in rows}) == len(rows),
           'Duplicate name and location. Resolve overlapping records privately.')
     return sorted(rows, key=lambda r: r[0].casefold())

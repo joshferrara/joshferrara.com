@@ -12,9 +12,9 @@ python3 "$tool" build
 cmp "$store/candidate.json" public/data/travel-visits.json
 ```
 
-The private store holds `history.json` (approved check-in IDs, held IDs and reviewed places) and `manual.json` (independent stops and their evidence). Back up both before editing. If either file is missing, recover the private backup on Josh's machine. The public file cannot recreate the decisions. Investigate any unexpected difference before starting an update.
+The private store holds `history.json` (approved Swarm IDs and reviewed places), `manual.json` (other stops, repeats and their evidence) and `gowalla-ledger.json` (private reconciliation decisions). Back up all three before editing. Recover missing files from the private backup on Josh's machine. The public file cannot recreate the decisions. Investigate any unexpected difference before starting an update.
 
-The expanded December 2026 baseline contains all 7,019 venue check-ins at 2,473 Swarm places plus 16 reconstructed or post-confirmed stops. Josh reviewed the eight location discrepancies and both Overture matches. Keep these choices across refreshes, even when a newer dataset moves, renames or removes a venue. The old scripts under `~/Downloads/Travel History Review/` were one-off experiments tied to a single export.
+The December 2026 baseline contains 7,019 Swarm visits, 17 earlier manual visits and 955 additional Gowalla visits. Together they produce 7,991 visits across 2,776 map entries. Nearby entries can share a point. Josh reviewed the eight Swarm location discrepancies and both Overture matches. Keep these choices across refreshes, even when a newer dataset moves, renames or removes a venue. The old scripts under `~/Downloads/Travel History Review/` were one-off experiments tied to a single export.
 
 ## A fresh Swarm export
 
@@ -65,14 +65,22 @@ Add a unique, stable key inside the private `manual.json` object. For example, t
 }
 ```
 
-Record independent evidence and coordinate provenance privately. Use a city or park center if that's all Josh remembers, and label the public area accordingly. Compare against existing visits before including a stop. Nearby locations or similar times alone cannot prove a duplicate. Keep distinct visits and combine verified repeats at the same venue. Update the existing manual entry's years and count for a repeat. Do not count the same stop from two apps. Keep the research-only Gowalla archive separate. The original three Gowalla pins came from independent personal posts.
+Record independent evidence and coordinate provenance privately. Use a city or park center if that's all Josh remembers, and label the public area accordingly. Compare against existing visits before including a stop. Nearby locations or similar times alone cannot prove a duplicate. Keep distinct visits and combine verified repeats at the same venue. Update the existing manual entry's years and count for a repeat.
+
+For a visit to an existing Swarm place, replace the four location fields in the example with `"swarm_venue": "reviewed-venue-id"`. Use the private key in `history.json` and supply only the additional count and local years. The build reuses the existing pin without changing Swarm approvals. If a future Swarm import matches a manual pin, reconcile the individual visits first, then convert any remaining manual visits to this format.
+
+### Gowalla reconciliation
+
+The ledger maps each recovered UTC time and place ID to a decision, a target and an optional post reference. It stays outside the repo. All 56 newly matched posts are evidence for visits in the 1,000 recovered rows. Three other posts already had manual pins. The ledger also identifies 34 likely cross-app duplicates and eight same-place retries within a minute. Recheck those decisions against any new evidence. The separate August 2011 activity was already represented in Swarm.
+
+For additional history, compare against the ledger, original posts and full Swarm export locally. Check venue identity as well as time, especially at campuses, airports and malls. Update the ledger and private summaries together. Keep [Liu et al.’s archive](https://stephenliu0423.github.io/datasets.html) confined to private historical research. Never copy archive records, IDs or coordinates into the site. Use independent map points and summarize Josh’s own visits by place. The December pass used existing pins, Foursquare OS Places (2025-01-10) and area markers. Label inferred new venues “Likely match” and broad locations “Approximate area”. Several categories can share a Census point. Never scatter them randomly.
 
 After review, set `approved` to `true` and run `python3 "$tool" build`. This path needs no export and creates no new Swarm history. Finish a pending Swarm update before running a manual-only build, since both write the same candidate file.
 
 ## Check and install the candidate
 
 - Inspect additions, removals, moved pins and counts locally. Only six fields may ship, in order — display name, area, longitude and latitude at the reviewed source precision, year or year range, visit count. Keep the open venue coordinates without rounding. Omit a location that should remain private. Keep deliberately approximate manual stops at their documented precision. Keep all private files, backups, credentials, evidence and identifiers outside the checkout, build, chat and external tools.
-- Check the printed compressed size against the previous feed (about 76 KB for the expanded feed). Investigate large increases. Keep [attribution](../src/pages/colophon.astro) and [licenses](../public/data/travel-licenses/) current when adding sources. No live places service is needed.
+- Check the printed compressed size against the previous feed (about 83 KB after Gowalla). Investigate large increases. Keep [attribution](../src/pages/colophon.astro) and [licenses](../public/data/travel-licenses/) current when adding sources. No live places service is needed.
 - After review, copy only the candidate and test the site. Use the PyArrow environment for the optional matching test.
 
   ```sh
