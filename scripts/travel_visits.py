@@ -38,7 +38,7 @@ def write(path, value, compact=False):
 
 
 def swarm(folder, private_approvals=None):
-    """Use the export's local calendar year. Never use device coordinates."""
+    """Use the export's local calendar month. Never use device coordinates."""
     files = sorted(p for p in folder.glob('checkins*.json') if re.fullmatch(r'checkins\d*\.json', p.name))
     check(files, 'No checkins*.json files in the export folder.')
     events, restricted, labels = {}, set(), {}
@@ -49,10 +49,10 @@ def swarm(folder, private_approvals=None):
             if x['type'] != 'checkin' or not key or x.get('inferred') or x.get('isInferred'):
                 continue
             when = dt.datetime.fromisoformat(x['createdAt'])
-            year = (when + dt.timedelta(minutes=x['timeZoneOffset'])).year
-            event = [key, year]
+            month = (when + dt.timedelta(minutes=x['timeZoneOffset'])).strftime('%Y-%m')
+            event = [key, month]
             # An explicit exception binds one reviewed private check-in to its
-            # venue and year. Never extend it to another visit or sharing mode.
+            # venue and month. Never extend it to another visit or sharing mode.
             visibility = x.get('visibility')
             if x.get('private') or visibility not in (None, '', 'public', 'closeFriends'):
                 reviewed = (visibility == 'private' and x.get('private') is True
@@ -73,9 +73,9 @@ def additions(state, folder):
     check(not conflicts, f'{conflicts} approved visits missing, changed or restricted. Reconcile privately first.')
     new = {}
     for uid in sorted(events.keys() - approved.keys() - set(state['held'])):
-        key, year = events[uid]
+        key, month = events[uid]
         label, visibility = labels[uid]
-        new[uid] = dict(venue=key, year=year, label=label, visibility=visibility,
+        new[uid] = dict(venue=key, month=month, label=label, visibility=visibility,
                         decision='hold' if uid in restricted else 'review')
     return new, restricted
 
@@ -85,7 +85,7 @@ def apply_review(state, folder, decisions):
     check(new.keys() == decisions['visits'].keys(), 'Stale review. Regenerate against this export.')
     for uid, event in new.items():
         edited = decisions['visits'][uid]
-        check(event['venue'] == edited['venue'] and event['year'] == edited['year'], 'Changed review identity.')
+        check(event['venue'] == edited['venue'] and event['month'] == edited['month'], 'Changed review identity.')
         if edited['decision'] == 'hold':
             state['held'].append(uid)
             continue
@@ -97,10 +97,31 @@ def apply_review(state, folder, decisions):
             check(place and place.get('source') and place.get('method') and place.get('reference'),
                   'New place needs a reviewed open source, method and reference.')
             state['places'][key] = place
-        state['approved'][uid] = [key, event['year']]
+        state['approved'][uid] = [key, event['month']]
 
 
-def display(place, years, count):
+def date_span(dates):
+    """Show only the outer local months, preserving year-only recollections."""
+    check(isinstance(dates, list) and dates, 'Missing visit dates.')
+    for value in dates:
+        check(isinstance(value, str) and re.fullmatch(r'[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?', value)
+              and 1900 <= int(value[:4]) <= dt.date.today().year, 'Expected YYYY-MM or YYYY.')
+    first, last = min(dates), max(dates)
+    # An undated visit in a boundary year could fall outside its known months.
+    if last[:4] in dates:
+        last = last[:4]
+
+    def label(value, fmt='%B %Y'):
+        return dt.date.fromisoformat(value + '-01').strftime(fmt) if len(value) == 7 else value
+
+    if first == last:
+        return label(first)
+    if first[:4] == last[:4]:
+        return f"{label(first, '%B')} – {label(last)}"
+    return f'{label(first)} – {label(last)}'
+
+
+def display(place, dates, count):
     name, area = place['name'], place['area']
     for text in (name, area):
         check(isinstance(text, str) and text.isprintable() and len(text) <= 180
@@ -110,37 +131,33 @@ def display(place, years, count):
     x, y = place['lng'], place['lat']
     check(all(type(n) in (float, int) and math.isfinite(n) for n in (x, y))
           and -180 <= x <= 180 and -85 <= y <= 85 and (x, y) != (0, 0), 'Invalid map point.')
-    check(years and all(type(y) is int and 1900 <= y <= dt.date.today().year for y in years),
-          'Check visit years.')
-    first, last = min(years), max(years)
-    span = str(first) if first == last else f'{first}–{last}'
-    return [name, area, x, y, span, count]
+    return [name, area, x, y, date_span(dates), count]
 
 
 def render(state, manual):
     groups = {}
-    for key, year in state['approved'].values():
-        groups.setdefault(key, []).append(year)
+    for key, month in state['approved'].values():
+        groups.setdefault(key, []).append(month)
     check(groups and not set(state['approved']).intersection(state['held']), 'Invalid approvals.')
-    counts = {key: len(years) for key, years in groups.items()}
+    counts = {key: len(dates) for key, dates in groups.items()}
     standalone = []
     for p in manual.values():
         if p.get('approved') is True:
             check(p.get('source') and p.get('precision'), 'Missing manual evidence or precision.')
+            dates = p['dates']
+            check(isinstance(dates, list) and dates and type(p['count']) is int
+                  and p['count'] > 0, 'Manual stop needs a count and dates.')
             if 'swarm_venue' in p:
                 key = p['swarm_venue']
                 check(key in groups, 'Manual repeat needs an approved Swarm venue.')
                 check(not {'name', 'area', 'lat', 'lng'}.intersection(p),
                       'Use the existing venue for a manual repeat.')
-                check(type(p['count']) is int and p['count'] > 0 and p['years']
-                      and len(p['years']) <= p['count'],
-                      'Manual repeat needs a count and years.')
-                groups[key].extend(p['years'])
+                groups[key].extend(dates)
                 counts[key] += p['count']
             else:
-                standalone.append(display(p, p['years'], p['count']))
-    rows = [display(state['places'][k], ys, counts[k])
-            for k, ys in sorted(groups.items())] + standalone
+                standalone.append(display(p, dates, p['count']))
+    rows = [display(state['places'][k], dates, counts[k])
+            for k, dates in sorted(groups.items())] + standalone
     check(len({(r[0].casefold(), r[2], r[3]) for r in rows}) == len(rows),
           'Duplicate name and location. Resolve overlapping records privately.')
     return sorted(rows, key=lambda r: r[0].casefold())

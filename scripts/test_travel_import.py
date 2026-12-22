@@ -22,7 +22,7 @@ class ImportTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.state = dict(places={'a': location}, approved={'old': ['a', 2023]}, held=['skip'])
+        self.state = dict(places={'a': location}, approved={'old': ['a', '2023-12']}, held=['skip'])
         self.export([event('old'), event('skip'), event('note', type='shout'),
                      event('empty', venue=None), event('guess', inferred=True)])
 
@@ -38,20 +38,34 @@ class ImportTest(unittest.TestCase):
             tv.apply_review(self.state, self.root, decisions)
         changes['new']['decision'] = 'include'
         tv.apply_review(self.state, self.root, decisions)
-        self.assertEqual(tv.render(self.state, {}), [['Bakery', 'Town', -90.98765, 30.12345, '2023–2024', 2]])
+        self.assertEqual(tv.render(self.state, {}), [['Bakery', 'Town', -90.98765, 30.12345, 'December 2023 – June 2024', 2]])
         self.assertEqual(tv.additions(self.state, self.root)[0], {})
 
+    def test_month_precision(self):
+        self.assertEqual(tv.date_span(['2020-10', '2020-10']), 'October 2020')
+        self.assertEqual(tv.date_span(['2020-11', '2020-03', '2020-07']), 'March – November 2020')
+        self.assertEqual(tv.date_span(['2020', '2020-05']), '2020')
+        self.assertEqual(tv.date_span(['2018-10', '2020', '2020-01']), 'October 2018 – 2020')
+        for value in ['2020-00', '2020-13', '2020-02-03', '2020-02T10:30', 'unknown', 2020]:
+            with self.assertRaises(ValueError):
+                tv.date_span([value])
+
+    def test_month_change_invalidates_approval(self):
+        self.export([event('old', createdAt='2023-11-30 12:00:00')])
+        with self.assertRaises(ValueError):
+            tv.additions(self.state, self.root)
+
     def test_manual_repeats_reuse_reviewed_pin(self):
-        earlier = dict(swarm_venue='a', years=[2009, 2010], count=4, source='Personal notes',
+        earlier = dict(swarm_venue='a', dates=['2009', '2010-02'], count=4, source='Personal notes',
                        precision='Venue', approved=True)
-        manual = {'first': earlier, 'next': dict(earlier, years=[2011], count=1),
+        manual = {'first': earlier, 'next': dict(earlier, dates=['2011-05'], count=1),
                   'pending': dict(earlier, approved=False)}
-        expected = [['Bakery', 'Town', -90.98765, 30.12345, '2009–2023', 6]]
+        expected = [['Bakery', 'Town', -90.98765, 30.12345, '2009 – December 2023', 6]]
         for _ in range(2):
             self.assertEqual(tv.render(self.state, manual), expected)
-        self.assertEqual(self.state['approved'], {'old': ['a', 2023]})
+        self.assertEqual(self.state['approved'], {'old': ['a', '2023-12']})
         for invalid in [dict(swarm_venue='b'), dict(lng=12), dict(count=-1),
-                        dict(years=[]), dict(years=[1899]), dict(source='')]:
+                        dict(dates=[]), dict(dates=['1899']), dict(source='')]:
             with self.assertRaises(ValueError):
                 tv.render(self.state, {'bad': dict(earlier, **invalid)})
 
@@ -90,7 +104,7 @@ class ImportTest(unittest.TestCase):
         self.export([old, later])
         with self.assertRaises(ValueError):
             tv.additions(self.state, self.root)
-        self.state['private_approvals'] = {'old': ['a', 2023]}
+        self.state['private_approvals'] = {'old': ['a', '2023-12']}
         changes, blocked = tv.additions(self.state, self.root)
         self.assertEqual(blocked, {'later'})
         self.assertEqual(changes['later']['decision'], 'hold')
@@ -102,16 +116,16 @@ class ImportTest(unittest.TestCase):
             self.export([changed])
             with self.assertRaises(ValueError):
                 tv.additions(self.state, self.root)
-        self.assertEqual(tv.swarm(self.root, {'old': ['a', 2023]})[1], {'old'})
+        self.assertEqual(tv.swarm(self.root, {'old': ['a', '2023-12']})[1], {'old'})
 
     def test_precise_nearby_venues(self):
-        state = dict(approved={'one': ['a', 2023], 'two': ['b', 2024]}, held=[],
+        state = dict(approved={'one': ['a', '2023-12'], 'two': ['b', '2024-01']}, held=[],
                      places={'a': location, 'b': dict(location, lng=-90.987651234567)})
         rows = tv.render(state, {})
         self.assertEqual([row[2] for row in rows], [-90.98765, -90.987651234567])
 
     def test_manual(self):
-        place = dict(location, name='Museum', precision='city', years=[1998], count=2, approved=True)
+        place = dict(location, name='Museum', precision='city', dates=['1998'], count=2, approved=True)
         manual = {'stop-1': place, 'uncertain': {'approved': False}}
         rows = tv.render(self.state, manual)
         self.assertEqual(rows[1], ['Museum', 'Town', -90.98765, 30.12345, '1998', 2])
@@ -141,7 +155,7 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(list(pending['places']), ['b'])
         visits['second']['decision'] = 'include'
         tv.apply_review(self.state, self.root, pending)
-        self.assertEqual(tv.render(self.state, {})[1], ['Cafe', 'Town, LA, US', -90.4, 30.1, '2023', 1])
+        self.assertEqual(tv.render(self.state, {})[1], ['Cafe', 'Town, LA, US', -90.4, 30.1, 'December 2023', 1])
 
 
 if __name__ == '__main__':

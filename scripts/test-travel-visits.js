@@ -7,9 +7,9 @@ import { chromium } from 'playwright-core';
 const dist = resolve('dist/client');
 const origin = 'http://travel.test';
 const visits = [
-  ['First café', 'Example City', 0, 0, '2018–2020', 4],
+  ['First café', 'Example City', 0, 0, 'September 2018 – November 2020', 4],
   ['School', 'Example City', 0, 0, '2021', 1],
-  ['Clinic', 'Example City', 1, 0, '2022', 1],
+  ['Clinic', 'Example City', 1, 0, 'October 2022', 1],
   ['Harbor', 'Example Island', 58, 12, '2019', 1],
 ];
 const colophon = await readFile(resolve(dist, 'colophon/index.html'), 'utf8');
@@ -93,14 +93,14 @@ try {
     assert.ok(await map.locator('.map-source').isHidden());
     await dialog.locator('input').fill('cafe');
     await dialog.locator('.results button').click();
-    assert.match(await map.locator('.visit-card').innerText(), /2018–2020 · 4 visits/);
+    assert.match(await map.locator('.visit-card').innerText(), /September 2018 – November 2020 · 4 visits/);
     await page.keyboard.press('Escape');
     assert.ok(await map.locator('.visit-card').isHidden());
     await browse.click();
     await dialog.locator('[data-scope]').click();
     await dialog.locator('input').fill('clinic');
     await dialog.locator('.results button').click();
-    assert.match(await map.locator('.visit-card').innerText(), /2022 · 1 visit/);
+    assert.match(await map.locator('.visit-card').innerText(), /October 2022 · 1 visit/);
     await map.locator('[data-reset]').click();
     assert.ok(await map.locator('.visit-card').isHidden());
     await page.mouse.click(center + size * 58 / 360, equator - size * Math.asinh(Math.tan(12 * Math.PI / 180)) / (2 * Math.PI));

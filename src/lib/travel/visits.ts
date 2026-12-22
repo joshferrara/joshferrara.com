@@ -1,7 +1,7 @@
 import type { Map as TravelMap } from 'maplibre-gl';
 
 // No device positions, source identifiers, timestamps, or notes in this feed.
-type Row = [name: string, area: string, lng: number, lat: number, years: string, count: number];
+type Row = [name: string, area: string, lng: number, lat: number, dateSpan: string, count: number];
 type Place = { name: string; area: string; lng: number; lat: number; detail: string; x: number; y: number };
 type View = { center: [number, number]; zoom: number };
 
@@ -9,8 +9,8 @@ export function northing(lat: number) {
   return Math.asinh(Math.tan((lat * Math.PI) / 180)) / (2 * Math.PI);
 }
 
-function place([name, area, lng, lat, years, count]: Row): Place {
-  const detail = years + ' · ' + count + (count === 1 ? ' visit' : ' visits');
+function place([name, area, lng, lat, dateSpan, count]: Row): Place {
+  const detail = dateSpan + ' · ' + count + (count === 1 ? ' visit' : ' visits');
   return { name, area, lng, lat, detail, x: lng / 360, y: northing(lat) };
 }
 
