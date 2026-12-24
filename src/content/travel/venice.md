@@ -25,9 +25,9 @@ We stayed at [Aqua Palace](https://www.aquapalace.it/), overlooking one of the c
 
 ## Getting a little lost
 
-One night we asked the concierge to help us find a local spot for dinner, somewhere a little off the tourist path. The spot they booked for us was about a 10-minute walk from the hotel.
+One night the concierge booked us dinner off the tourist path, a 10-minute walk from the hotel.
 
-I wish I could tell you the name of the restaurant or even give you a general idea of where it was. What I do remember is that it felt like being at somebody’s grandmother’s house for the holidays. It was packed, everybody was talking, and somehow it felt like a nice night out and a very informal family dinner all at once.
+I wish I remembered the name. It felt like being at somebody’s grandmother’s house for the holidays. Packed, everybody talking, somehow a nice night out and a very informal family dinner all at once.
 
 Then we walked outside and it was so quiet. We’d walk for minutes at a time without seeing another person. That walk back to the hotel is still one of my favorite memories from our honeymoon.
 
@@ -39,7 +39,7 @@ Leave yourself some time to wander. There are so many little streets and walkway
 - **[St. Mark’s Square](https://www.google.com/maps/search/?api=1&query=Piazza+San+Marco+Venice+Italy) and [St. Mark’s Basilica](https://tickets.basilicasanmarco.it/en/).** Both were incredible. Give yourself some extra time in the square to grab something to eat and people watch.
 - **[Rialto Bridge](https://www.google.com/maps/search/?api=1&query=Ponte+di+Rialto+Venice+Italy) and the [Bridge of Sighs](https://www.google.com/maps/search/?api=1&query=Ponte+dei+Sospiri+Venice+Italy).** We made it to both on our walks around town.
 
-We had some really great pasta and pizza, and of course plenty of gelato, espresso and pastries. Neither of us really drank at the time, but we figured we were in Italy so we should try some Italian wine. We knew Italy had great wine. We had absolutely no idea if we were drinking any of it.
+We had great pasta and pizza and plenty of gelato, espresso and pastries. Neither of us really drank, but we figured we should try the wine. We knew Italy had great wine. We had absolutely no idea if we were drinking any of it.
 
 I don’t think you need a week in Venice. Two nights worked well for us, and if you can fit it into your trip I think it’s one of those places you should see at least once.
 

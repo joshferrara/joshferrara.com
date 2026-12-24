@@ -11,15 +11,13 @@ highlights:
 lastUpdated: 2026-12-21
 ---
 
-I’ve been to Rome twice. The first time was in 2007 with a group from Healing Place Church after we’d spent a few days in [Sicily](/travel/sicily/). The second was in 2010 when Gabi and I drove down from [Chianti](/travel/chianti/) for the last three nights of our honeymoon.
+I first visited Rome in 2007 with a group from Healing Place Church after a few days in [Sicily](/travel/sicily/). In 2010 Gabi and I drove down from [Chianti](/travel/chianti/) for the last three nights of our honeymoon.
 
-It’s funny how different a city can feel when you get off the tour bus and have to figure it out for yourself. I don’t think either of us was prepared for how dirty parts of Rome were or how many people would try to sell us something on the way to see the sights. In hindsight, I’m not sure why that surprised me so much about a big city.
-
-Rome isn’t my favorite city in Europe, but I think you’ve gotta go at least once.
+Rome felt different once we got off the tour bus and had to figure it out ourselves. Somehow neither of us expected the dirt or quite that many people trying to sell us something. Rome isn’t my favorite city in Europe, but I think you’ve gotta go at least once.
 
 ## Give the Vatican a day
 
-The Vatican was the highlight of both trips. I’d give it at least half a day, and if you can spare a whole day, I’d do it.
+The highlight of both trips. Give it at least half a day, preferably a whole one.
 
 The [Vatican Museums](https://www.museivaticani.va/content/museivaticani/en/organizza-visita/tariffe-e-biglietti.html) are incredible. You could spend hours in there before you ever get to the Sistine Chapel. It’s one of the best museums I’ve been to anywhere.
 

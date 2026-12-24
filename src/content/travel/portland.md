@@ -11,11 +11,9 @@ highlights:
 lastUpdated: 2026-12-20
 ---
 
-I’ve spent a good bit of time in Portland and I’ve never spent a night in a hotel there.
+I’ve spent a good bit of time in Portland and I’ve never spent a night in a hotel there. Gabi’s sister lives across the river in Ridgefield, Washington. We visited in 2015, right before Luca was born, on our way down the Pacific Coast Highway.
 
-Gabi’s older sister and her family live across the Columbia River in Ridgefield, Washington. In 2015, a little before Luca was born, we went up to see them and spent some time in Portland before heading down the Pacific Coast Highway.
-
-A few years later Gabi’s parents moved up there to be near the grandkids. We were living in the Bay Area at the time, so we’d fly up for holidays, long weekends and occasionally to get away from the wildfires back home. We’d stay with family around Ridgefield or Battle Ground and go into Portland for the day.
+When Gabi’s parents moved up to be near the grandkids, we’d fly up from the Bay Area for holidays, long weekends and occasionally to escape the wildfires. We’d stay with family in Ridgefield or Battle Ground and spend a day in Portland.
 
 Portland has a lot of what I loved about living in San Francisco, on a smaller scale and with considerably less conversation about venture capital. I love how creative and a little odd it is. I’ve seen somebody out walking a sheep.
 
@@ -59,7 +57,7 @@ If you’re in town around Christmas with kids, we had a lot of fun driving thro
 
 ## Out in the Columbia River Gorge
 
-[Multnomah Falls](https://www.recreation.gov/timed-entry/10089144) is right off the interstate. It’s a little touristy, but it’s an easy walk to get a great view of the falls. If you’re driving out in the summer, check the timed entry requirements for the I-84 parking lot at Exit 31 before you go.
+[Multnomah Falls](https://www.recreation.gov/timed-entry/10089144) is right off the interstate. A little touristy, but an easy walk for a great view. In summer check timed entry requirements for the I-84 lot at Exit 31.
 
 I actually liked the views on the [Wahclella Falls Trail](https://www.wta.org/go-hiking/hikes/wahclella-falls) even better. It’s a little more off the beaten path and more of a hike, but at about 2½ miles round trip it’s still pretty manageable. I’d make time for both.
 
@@ -69,4 +67,4 @@ I realize most people probably aren’t coming to the Pacific Northwest for my g
 
 ## Getting around
 
-I like to pick an area, get there and then walk around for a while. Portland’s spread out enough that I wouldn’t plan on walking everywhere. Between [TriMet’s buses and MAX light rail](https://trimet.org/), Uber and a car, you’ve got options. With family across the river and a couple of waterfalls on the agenda, I’d want a car.
+Take [TriMet’s buses and MAX light rail](https://trimet.org/) or an Uber to a neighborhood and explore on foot. Portland’s spread out. With family across the river and waterfalls on the agenda, I’d want a car.

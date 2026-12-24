@@ -12,11 +12,9 @@ photos:
 lastUpdated: 2026-12-20
 ---
 
-Gabi and I stopped in Carmel on a Pacific Coast Highway road trip in 2015, a little before Luca was born. We fell in love with this tiny town that felt a little like somebody had picked it up in Europe and dropped it on the California coast.
+Gabi and I fell in love with Carmel on a Pacific Coast Highway road trip in 2015, right before Luca was born. It felt like somebody had picked up a tiny town in Europe and dropped it on the California coast.
 
-At the time we were still living in Dallas, talking about how nice it would be to come back here one day when we lived in San Francisco. I love that a couple of years later we got to do exactly that.
-
-We made the trip down a handful of times while we lived in the Bay Area. In 2023, after we’d moved back to Baton Rouge, I got to go back to Carmel for work. I think I liked it even more.
+We were living in Dallas, dreaming about coming back when we lived in San Francisco. A couple of years later we did, several times. By 2023 we were back in Baton Rouge and I got to go again for work. I think I liked it even more.
 
 ## A day in Carmel-by-the-Sea
 
@@ -50,29 +48,29 @@ I’d happily go to [The Bench](https://www.pebblebeach.com/dining/the-bench/) o
 
 ### How we got a tee time without staying at the resort
 
-Near the end of that work trip, my boss and I figured it couldn’t hurt to call Pebble Beach and see if there was any chance we could play. They had an opening for two the morning we wanted to go. The catch was that they couldn’t book it for us yet. If it was still there when we called back the morning before, we could have it.
+Near the end of that work trip my boss and I called Pebble Beach on a whim. They had room for two the morning we wanted to play. The catch? We had to call back the morning before and hope it was still open.
 
 We called back. It was still there. We changed our flights.
 
 That’s how we ended up [playing Pebble Beach and Spyglass Hill back to back](/recaps/2023/#playing-golf-at-pebble-beach).
 
-If you’re hoping to do the same thing, check the [resort’s booking rules](https://www.pebblebeach.com/plan-my-trip/frequently-asked-questions/). Booking Pebble Beach Golf Links more than a day out generally requires a resort stay with a minimum number of nights. If you’re staying elsewhere, you can call **one day before you want to play** and see what’s available. You can book Spyglass Hill up to three months ahead without staying at the resort.
+Check the [resort’s booking rules](https://www.pebblebeach.com/plan-my-trip/frequently-asked-questions/). Advance tee times at Pebble Beach Golf Links generally require a minimum resort stay. Staying elsewhere? Call **one day before you want to play**. You can book Spyglass Hill up to three months ahead without staying there.
 
 I’ve heard great things about staying at The Lodge. I can only tell you about getting very lucky on the phone.
 
 ### Playing both courses
 
-Pebble Beach was easily the most beautiful of the two. I was surprised at how relaxed I felt playing it. We were both pretty pleased with how we played, and I think a good bit of that had to do with our [caddie](https://www.pebblebeach.com/golf/caddie-services/).
+Pebble Beach was the prettier of the two and surprisingly relaxing. We both played pretty well and I give our [caddie](https://www.pebblebeach.com/golf/caddie-services/) a lot of credit. Every time we’d start to overthink a shot he’d give us a better idea and get us back to enjoying ourselves.
 
-It’s already an expensive round of golf and I’m about to recommend you spend a little more. Get a caddie and budget for a tip. Ours knew the course so well that any time we started to overthink a shot he’d give us a better idea of how to play it and get us back to enjoying ourselves. It was one of the most fun rounds of golf I’ve ever played.
+I know it’s already an expensive round. Get the caddie and budget for a tip. It was one of the most fun rounds I’ve ever played.
 
 Spyglass Hill will eat your lunch. Granted, we’d already played 18 holes by the time we got there. You head inland into the trees for a good bit of the round and it’s a much tougher course. It’s also gorgeous. If Spyglass had been the only course I got to play on that trip, I’d have been very happy.
 
 ## Monterey and Pacific Grove
 
-The [Monterey Bay Aquarium](https://www.montereybayaquarium.org/visit) is one of the best aquariums I’ve ever been to. I’d make the trip over to Monterey for that alone. You come out right on [Cannery Row](https://canneryrow.com/), so even though it’s a little touristy, take some time to walk around and check out the shops. I’d also head over to [Lovers Point](https://www.google.com/maps/search/?api=1&query=Lovers+Point+Park+Pacific+Grove+CA) in Pacific Grove.
+I’d drive to Monterey for the [Monterey Bay Aquarium](https://www.montereybayaquarium.org/visit) alone. You come out right on [Cannery Row](https://canneryrow.com/), which is a little touristy but worth a walk through the shops. I’d also head over to [Lovers Point](https://www.google.com/maps/search/?api=1&query=Lovers+Point+Park+Pacific+Grove+CA) in Pacific Grove.
 
-I flew in and out of [Monterey Regional Airport](https://www.montereyairport.com/) on my last trip. It’s a small, quiet airport and I was pleasantly surprised at how easy the whole thing was. I’d check flights there if you’re coming in specifically for Carmel or Pebble Beach.
+Check flights into [Monterey Regional Airport](https://www.montereyairport.com/) for Carmel or Pebble Beach. I flew in and out on my last trip and loved how small, quiet and easy it was.
 
 ## South toward Big Sur
 

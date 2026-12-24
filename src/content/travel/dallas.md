@@ -11,17 +11,15 @@ highlights:
 lastUpdated: 2026-12-17
 ---
 
-Dallas was the first place Gabi and I lived because we picked it. Up until then we’d lived in Baton Rouge because that’s where we were from.
+Dallas was the first place Gabi and I lived because we picked it. Up until then we’d lived in Baton Rouge because that’s where we were from. We moved for my job at Gateway, nervous about starting over and making friends. Some of my favorite people in the world are bosses, coworkers and friends from those years. We still keep up with a lot of them.
 
-We moved to Texas for my job at Gateway and I remember us being pretty nervous about starting over and finding friends. It ended up being one of the best things that ever happened to us. Some of our favorite people in the world are bosses, coworkers and friends from those years, and we’re still in touch with a lot of them.
-
-We lived in Grapevine, I worked in Southlake and most of the time when we wanted to go do something fun we’d head into Dallas. As much as we loved being in the city, I was surprised by how much we loved living out in the Mid-Cities. We had pretty much everything we needed right there. And man, I miss living that close to DFW Airport.
+We lived in Grapevine, I worked in Southlake and we headed into Dallas for fun. I was surprised how much I loved the Mid-Cities. We had everything we needed right there. And man, I miss living that close to DFW Airport.
 
 ## Getting around
 
-If I have my pick, I fly into [DFW](https://www.dfwairport.com/). It’s the bigger airport and it’s pretty central, especially if you’re going to be spending time on both sides of the Metroplex. If you’re staying in Dallas proper, I really like [Love Field](https://www.dallas-lovefield.com/airlines-flights/airlines-at-dal). It’s a much smaller airport and worth checking if you fly Southwest or Delta.
+I prefer [DFW](https://www.dfwairport.com/) for the location, especially if you’re visiting both sides of the Metroplex. For Dallas proper I love the smaller [Love Field](https://www.dallas-lovefield.com/airlines-flights/airlines-at-dal). Check there if you fly Southwest or Delta.
 
-I’d rent a car, especially if you’re planning to bounce around between Dallas, Grapevine and Fort Worth. You can get around with Uber, too. For the places we tend to go, I’ve never found DART to be a particularly efficient way to get around.
+I’d rent a car to get between Dallas, Grapevine and Fort Worth. Uber works, too. DART has never been particularly convenient for the places we go.
 
 ## Where to stay
 
@@ -111,7 +109,7 @@ In Dallas I’d start with [Del Frisco’s Double Eagle Steakhouse](https://www.
 
 ## Grapevine
 
-If you’ve got a morning in Grapevine, go have breakfast at [Main Street Bistro & Bakery](https://themainbakery.com/) and spend some time walking up and down Main Street. It’s a great little French spot we went to all the time when we lived there.
+Start your morning in Grapevine at [Main Street Bistro & Bakery](https://themainbakery.com/), a little French spot we went to all the time, then take a walk down Main Street.
 
 I especially love [Main Street at Christmas](https://www.grapevinetexasusa.com/christmas-capital-of-texas/). They go all out with the decorations. Even if you’re staying downtown at [Hotel Vin](#where-to-stay), I’d make a trip over to the Gaylord Texan to see the Christmas decorations.
 
@@ -148,7 +146,7 @@ I probably ate lunch at the deli at [Central Market](https://www.google.com/maps
 
 ## Fort Worth
 
-We spent a lot more time in Dallas than we did in Fort Worth, but if you’re coming to Texas for the first time and you want to see some cowboys, I’d absolutely send you over to the [Stockyards](https://www.fortworthstockyards.org/). Check the [cattle drive schedule](https://www.fortworthstockyards.org/faq) before you go.
+We spent more time in Dallas, but if you’re coming to Texas to see cowboys, head to the [Stockyards](https://www.fortworthstockyards.org/). Check the [cattle drive schedule](https://www.fortworthstockyards.org/faq) before you go.
 
 - [Fort Worth Water Gardens](https://www.fortworthtexas.gov/departments/parks/parks-and-trails/fort-worth-water-gardens) — One of the coolest stops downtown.
 - [Fort Worth Zoo](https://www.fortworthzoo.org/) — A great way to spend a day with the kids.

@@ -24,7 +24,7 @@ The ribs and burgers were great, but I’d go back for a steak with the Creole b
 
 ## A little time in Gastown
 
-I loved Gastown. If you’ve got a little time to wander around, I’d start on Cambie Street. Grab coffee at [Revolver](https://revolvercoffee.ca/pages/contact-us) and you’re a few doors down from [Meat & Bread](https://www.meatandbread.com/cambie) for lunch.
+Start on Cambie Street in Gastown. Grab coffee at [Revolver](https://revolvercoffee.ca/pages/contact-us) and walk a few doors down to [Meat & Bread](https://www.meatandbread.com/cambie) for lunch.
 
 We ate at a place in Gastown called Chill Winston that’s since closed. I went back and looked at my notes and I’d recommended the bison burger and the kangaroo filet. Apparently I had kangaroo in both Vancouver and Toronto that year.
 

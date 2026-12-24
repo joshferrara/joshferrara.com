@@ -16,11 +16,11 @@ For a city its size, Birmingham has a lot going for it. It’s a great food city
 
 ## Dinner, drinks and a second dinner
 
-One night we had sushi at [Bamboo on 2nd](https://www.bambooon2nd.com/) and went over to [The Collins Bar](https://collinsbarbham.com/) for drinks. I’d happily do that exact same thing again. The sushi is fantastic, and at The Collins you tell the bartender what you like and they’ll make you something.
+I’d happily repeat our night of sushi at [Bamboo on 2nd](https://www.bambooon2nd.com/) and drinks at [The Collins Bar](https://collinsbarbham.com/). The sushi was fantastic. At The Collins you tell the bartender what you like and they’ll make you something.
 
 I also love [Pilcrow Cocktail Cellar](https://www.pilcrowbham.com/location). Look for the red ¶ sign in the alley. That’s how you know you’re in the right place.
 
-And then there’s [Al’s Deli & Grill](https://inbirmingham.com/eat-and-drink/als-deli-grill-2/). It’s a greasy spoon and pretty much exactly where I want to be after a long day of meetings or a late night out with friends. On one trip we went to The Collins one night and Pilcrow the next. Both nights we ended up at Al’s around 11:45.
+[Al’s Deli & Grill](https://inbirmingham.com/eat-and-drink/als-deli-grill-2/) is exactly the greasy spoon I want after a long day of meetings. On one trip we went to The Collins one night and Pilcrow the next. Both nights we ended up at Al’s around 11:45.
 
 ## A few more places to eat
 

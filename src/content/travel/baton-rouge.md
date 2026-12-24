@@ -10,13 +10,9 @@ highlights:
 lastUpdated: 2026-12-15
 ---
 
-I was born in Baton Rouge and spent the first 23 years of my life here. After about four years in Dallas and another four in the San Francisco Bay Area, we moved back a few years ago to be close to family while the boys were little.
+I spent my first 23 years in Baton Rouge, then about four each in Dallas and the Bay Area. We moved back to be near family while the boys were little. There are almost 900,000 people in the [metro area](https://fred.stlouisfed.org/series/BTRPOP) and I still expect to run into somebody I know everywhere I go. And a lot of times I do. I love that about being back. Southern hospitality is real, and between the holidays, festivals and LSU sports, we’ve got plenty of traditions to let you in on.
 
-One of the things I appreciate most about being back is that when you go anywhere in Baton Rouge, you pretty much expect to run into somebody you know. And a lot of times you do. There are almost 900,000 people in the [metro area](https://fred.stlouisfed.org/series/BTRPOP) and somehow it still feels like a small town.
-
-So much of life here revolves around who you know, who you grew up with and how your families know each other. Southern hospitality is a real thing. And between the holidays, festivals and LSU sports, we’ve got plenty of traditions to let you in on.
-
-If you’re coming to Baton Rouge for the first time and want Cajun food, I’d send you to Mike Anderson’s. But if you’re here for a couple of days, I’m probably going to talk you into getting Greek food, too.
+For your first Cajun meal here, I’d send you to Mike Anderson’s. Give me a couple of days and I’ll probably talk you into Greek food, too.
 
 ## Breakfast & brunch
 
@@ -42,7 +38,7 @@ If you’re coming to Baton Rouge for the first time and want Cajun food, I’d 
 - [Tony’s Seafood](https://www.google.com/maps/search/?api=1&query=Tony%E2%80%99s+Seafood+Plank+Road%2C+Baton+Rouge%2C+Louisiana) — On Plank Road. Great if you’re picking up seafood for a crowd.
 - [LA Boilers](https://www.google.com/maps/search/?api=1&query=LA+Boilers+9085+Perkins+Road%2C+Baton+Rouge%2C+Louisiana) — I love how easy it is to stop in on Perkins and pick up a little bit or a lot. This is also where I get my live crawfish when I’m doing a boil at home.
 
-If you’re looking at a menu and wondering what to order, I love crawfish étouffée. Even better if you see **Catfish Atchafalaya** on the menu. It’s a fried catfish fillet with crawfish étouffée on top. Gumbo and red beans and rice are a couple of my other go-to’s.
+I love crawfish étouffée, especially over a fried catfish fillet. Look for **Catfish Atchafalaya** on the menu. Gumbo and red beans and rice are two more of my go-to’s.
 
 ### Places we keep going back to
 
@@ -84,7 +80,7 @@ If you’re looking at a menu and wondering what to order, I love crawfish étou
 
 ### Downtown
 
-If you’ve got a couple of hours, I’d visit the [Louisiana State Capitol](https://www.visitbatonrouge.com/things-to-do/attractions/louisiana-state-capitol/new-state-capitol/), take a walk along the Mississippi River and check out the museum at the [Old State Capitol](https://louisianaoldstatecapitol.org/visit). You get some great views and a little Louisiana history along the way.
+For a couple of hours of great views and Louisiana history, visit the [Louisiana State Capitol](https://www.visitbatonrouge.com/things-to-do/attractions/louisiana-state-capitol/new-state-capitol/), walk along the Mississippi River and stop at the museum in the [Old State Capitol](https://louisianaoldstatecapitol.org/visit).
 
 If you’re here around Mardi Gras, [Spanish Town](https://www.visitbatonrouge.com/events/mardi-gras/spanish-town-mardi-gras/) is the downtown parade with all the pink flamingos. We have a few parades here, but if you’re making a trip specifically for Mardi Gras, I’d head down to [New Orleans](/travel/new-orleans/).
 

@@ -10,7 +10,7 @@ highlights:
 lastUpdated: 2026-12-20
 ---
 
-I spent a few days in Santa Barbara in August of 2021 and saw a very small sliver of the city. I was there for work and we spent most of the week in meetings. Fortunately for me, the client’s office and our hotel were both right by the beach.
+I spent most of my August 2021 work trip in meetings. Fortunately, the client’s office and our hotel were both right by the beach. That’s the little sliver of Santa Barbara I got to know.
 
 ## Where I’d stay
 

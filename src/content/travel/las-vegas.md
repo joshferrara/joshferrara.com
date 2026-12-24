@@ -10,11 +10,9 @@ highlights:
 lastUpdated: 2026-12-20
 ---
 
-Gabi and I had been living in Dallas for less than a year when a few friends at work told us how cheap it was to fly to Vegas. I want to say it was something like $50 from DFW. Gabi’s birthday was coming up so we decided to make a long weekend of it.
+We’d been in Dallas less than a year when some coworkers tipped us off to cheap flights from DFW. I want to say we paid $50 to fly to Vegas for Gabi’s birthday weekend. Neither of us gambles much. Turns out somebody put half the things we love about a big city on one street. We could walk to a great dinner, see a show and spend the rest of the night taking pictures.
 
-Neither of us is much of a gambler. We got there and realized somebody had taken a whole bunch of the things we love about visiting a big city and put them all on one street. We could walk out of our hotel, get a really great dinner, go see a show and spend the rest of the night walking around taking pictures. We loved it.
-
-I’ve been four or five times now. My last dedicated Vegas trip was in 2018, so there’s a good bit that’s new to me. These are still the places I find myself sending to friends when they ask.
+I’ve been four or five times, most recently for a dedicated trip in 2018. A lot has changed. These are the places I still send friends.
 
 ## Where to stay
 
@@ -24,11 +22,11 @@ I went back and found a tip I left on Foursquare years ago about [The Cosmopolit
 
 > You should definitely visit other places on the strip, but you could eat and play here for a whole week and be fine.
 
-Still my favorite hotel in Vegas. I love the food, the shopping, the pools, the spa and the whole feel of the place. It’s a little more modern and edgy than some of the other hotels on the Strip. The casino floor is on the smaller side if that matters to you.
+Still my favorite hotel in Vegas. I love the food, shopping, pools, spa and the slightly edgier feel of the place. The casino floor is on the smaller side.
 
-**Get a [terrace room with a fountain view](https://cosmopolitanlasvegas.mgmresorts.com/en/hotel/terrace-studio-fountain-view.html).** There aren’t a lot of hotels on the Strip where you can actually walk out on your balcony. The Cosmo happens to be right next door to the Bellagio, so you can stand out there and watch the fountains with the whole Strip lit up behind them. I could spend a good bit of the evening out there with a camera.
+**Get a [terrace room with a fountain view](https://cosmopolitanlasvegas.mgmresorts.com/en/hotel/terrace-studio-fountain-view.html).** Few hotels on the Strip let you walk out onto a balcony. Here you’re right next door to Bellagio, watching the fountains with the whole Strip lit up behind them. Give me a camera and I could stay out there all evening.
 
-You can always ask nicely at check-in what it would cost to upgrade. If you want to go down a rabbit hole, look up the Vegas “$20 trick” sometime. I wouldn’t count on a tip getting you that view. If it’s the reason you’re staying here, I’d book it up front.
+Ask nicely about upgrades at check-in. Look up the Vegas “$20 trick” if you want to go down a rabbit hole. If the view is why you’re here, I’d book it up front.
 
 ### A few other hotels I like
 
@@ -71,7 +69,7 @@ Go to [The Chandelier](https://cosmopolitanlasvegas.mgmresorts.com/en/nightlife/
 
 ## Go see a show
 
-If you take one piece of advice from me, go see at least one show. I’d pick a [Cirque du Soleil](https://www.cirquedusoleil.com/las-vegas-shows) show, and my favorite is [*O* at Bellagio](https://www.cirquedusoleil.com/usa/las-vegas/o/buy-tickets). There’s a pretty incredible difference between what you can do with a show that has to get packed up and moved to another city and what you can do when you get to build the entire theater around it.
+Go see at least one show. I’d pick [Cirque du Soleil](https://www.cirquedusoleil.com/las-vegas-shows), especially [*O* at Bellagio](https://www.cirquedusoleil.com/usa/las-vegas/o/buy-tickets). It’s incredible what you can do when you get to build the whole theater around the show.
 
 I also really enjoyed [Blue Man Group](https://luxor.mgmresorts.com/en/entertainment/blue-man-group.html). Two others I loved have since closed, *The Beatles LOVE* and *Le Rêve* at Wynn. I loved how close you were to everything in that little theater in the round at Wynn.
 
@@ -79,7 +77,7 @@ I’d check which artists have residencies while you’re in town and take a loo
 
 ## Walking the Strip
 
-I’d make a point to walk through Bellagio, Caesars Palace and the Venetian at least once. There’s so much to see just walking through the lobbies, looking at the art and seeing what somebody decided the inside of a hotel in Las Vegas ought to look like. Give yourself time to stop out front for the [Bellagio fountains](https://bellagio.mgmresorts.com/en/entertainment/fountains-of-bellagio.html), too.
+Walk through Bellagio, Caesars Palace and the Venetian at least once for the art and the lobbies alone. Leave time for the [Bellagio fountains](https://bellagio.mgmresorts.com/en/entertainment/fountains-of-bellagio.html) out front.
 
 For shopping I’d start with [The Forum Shops at Caesars](https://www.simon.com/mall/the-forum-shops-at-caesars-palace/about), [The Shops at Crystals](https://www.simon.com/mall/the-shops-at-crystals/about) and [Grand Canal Shoppes](https://www.grandcanalshoppes.com/) at the Venetian. [Fashion Show](https://www.fslv.com/en/) is worth a look if you’re up near Wynn. I wouldn’t go out of my way to get downtown on a short trip.
 
@@ -92,4 +90,4 @@ Bring a camera, even if it’s your phone. I love Vegas for street photography. 
 - **Make a couple of dinner reservations.** You may have picked a perfectly ordinary weekend to go to Vegas and so did 100,000 people attending a convention you’ve never heard of. Leave yourself some time to wander, too.
 - **Check which pool you’re headed to.** If you want a DJ and a party in the middle of the afternoon, look for a dayclub. If you’d like to lie down and read a book, look at the other pools at your hotel. Here’s [what the Cosmo has](https://cosmopolitanlasvegas.mgmresorts.com/en/amenities/pool-district.html).
 
-You can have a great trip here without gambling or drinking. I can even think of quite a few things our boys would enjoy if we happened to be in town with them. For me, a great night in Vegas is getting dressed up, eating a really good dinner with Gabi, going to a show and taking the long way back to the hotel.
+You can have a great trip here without gambling or drinking. I can even think of quite a few things our boys would enjoy. I’m pretty happy getting dressed up for dinner and a show with Gabi and taking the long way home.

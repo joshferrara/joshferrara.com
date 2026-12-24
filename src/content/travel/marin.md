@@ -10,20 +10,18 @@ highlights:
 lastUpdated: 2026-12-16
 ---
 
-The first time we stopped in Mill Valley we were looking for a grocery store.
+The first time we stopped in Mill Valley we were looking for a grocery store. It was 2015 and we were headed back to [San Francisco](/travel/san-francisco/) from [Napa and Sonoma](/travel/napa-valley/). How was this quiet little town tucked up against a mountain so close to the city?
 
-It was 2015 and we were on our way back to [San Francisco](/travel/san-francisco/) from [Napa and Sonoma](/travel/napa-valley/). We pulled into this quiet little town tucked up against the side of a mountain and couldn’t get over the fact that we were still so close to the city.
+A few years later we moved across the bridge. We spent a year in Mill Valley and about a year and a half in Corte Madera. We had a yard for the boys, great parks and schools and neighbors who’d been there for decades. It was such a calm place to raise a family, minutes from the city, the ferry or the beach.
 
-A few years later we moved across the bridge and spent two and a half years in Marin. We started out in Mill Valley and spent the last year and a half or so in Corte Madera. We had a house with a yard for the boys, great parks and schools, and a lot of people around us who’d called Mill Valley home for decades. It was such a calm place to raise a family, and somehow we were still just a few minutes from the city, the ferry or the beach.
-
-When we went back for a month in 2024, I had a pretty long list of restaurants I wanted to get back to. What I hadn’t anticipated was how much I’d missed my grocery stores. And the produce! Some of my favorite nights that summer were the ones we spent [cooking dinner at home with friends](/recaps/2024/#cooking-in-marin).
+Going back for a month in 2024, I knew which restaurants I’d missed. I hadn’t counted on missing my grocery stores. And the produce! Some of my favorite nights were spent [cooking dinner at home with friends](/recaps/2024/#cooking-in-marin).
 
 ## If you only have one day in Marin
 
-When friends tell me they’re going to San Francisco and I’ve managed to talk them into spending a day in Marin, this is usually what I send them.
+Here’s the day I talk my friends into taking when they visit San Francisco.
 
-- **Morning** — Get coffee at Equator in [downtown Mill Valley](#mill-valley), poke around in the shops and walk down to the library. Go out back and follow the creek through Old Mill Park. You could pretty easily spend your whole morning down there.
-- **Afternoon** — Drive up [Mount Tam](#mount-tam) or out to [Muir Beach Overlook](#west-marin). It still blows my mind how quickly you can go from standing in the middle of the redwoods to looking out over the Pacific.
+- **Morning** — Coffee at Equator, a few shops in [downtown Mill Valley](#mill-valley), then the library and Old Mill Park.
+- **Afternoon** — Drive up [Mount Tam](#mount-tam) or out to [Muir Beach Overlook](#west-marin). Redwoods to views of the Pacific in no time.
 - **Dinner** — Head over to [Tiburon](#tiburon) in time to get a table outside at Sam’s Anchor Cafe for sunset.
 
 You’ll want a car for that day. If you’re coming over on the ferry, I’d pick [one town](#getting-here--where-to-stay) and spend a few hours there.
@@ -32,11 +30,11 @@ You’ll want a car for that day. If you’re coming over on the ferry, I’d pi
 
 ### A Saturday morning downtown
 
-A pretty typical Saturday for us started with breakfast at [Equator](https://www.equatorcoffees.com/pages/downtown-mill-valley) in downtown Mill Valley. Probably my favorite coffee in Marin. They have a few locations, but this is the one I’d send you to for coffee and a waffle or a breakfast sandwich.
+Saturday usually started at [Equator](https://www.equatorcoffees.com/pages/downtown-mill-valley) in downtown Mill Valley. Probably my favorite coffee in Marin. Get a waffle or a breakfast sandwich.
 
-From there we’d usually end up at a park somewhere in Mill Valley or Corte Madera. If it’s your first time in town, I’d walk over to [Old Mill Park](https://cityofmillvalley.gov/Facilities/Facility/Details/Old-Mill-Park-18). There’s a playground for the kids and a little creek running through the park, and you’re standing in the middle of a bunch of redwoods.
+From there I’d walk to [Old Mill Park](https://cityofmillvalley.gov/Facilities/Facility/Details/Old-Mill-Park-18). There’s a playground and a little creek running right through the redwoods.
 
-Right next door is the [Mill Valley Public Library](https://millvalleylibrary.org/430/Library-Hours-and-Location). I realize a public library is probably an odd thing to put in a travel guide, but this is one of the most peaceful places I’ve ever been. Spend an afternoon working here and you may never want to work anywhere else.
+Next door, the [Mill Valley Public Library](https://millvalleylibrary.org/430/Library-Hours-and-Location) is one of the most peaceful places I’ve ever been. Spend an afternoon working here and you may never want to work anywhere else.
 
 Two more parks we liked with the boys were [Hauke Park](https://www.google.com/maps/search/?api=1&query=Hauke+Park+Mill+Valley+CA) in Mill Valley and [San Clemente Park](https://www.google.com/maps/search/?api=1&query=San+Clemente+Park+Corte+Madera+CA) in Corte Madera.
 
@@ -44,7 +42,7 @@ Two more parks we liked with the boys were [Hauke Park](https://www.google.com/m
 
 I wish I could tell you I had a favorite hike in Marin. There are so many trails and most of the time we’d pick an area and wander around for a while.
 
-One of the coolest things about Mill Valley is that you can be walking through a neighborhood and come across a set of stairs that takes you up the side of the mountain to another street. There are enough of these all over town that the city put together a [map of the steps, lanes and paths](https://cityofmillvalley.gov/774/Steps-Lanes-Paths).
+You’ll be walking through a neighborhood and find stairs up the mountainside to another street. There are enough of them that Mill Valley has a [map of the steps, lanes and paths](https://cityofmillvalley.gov/774/Steps-Lanes-Paths).
 
 If you’re already at Old Mill Park, you can try the first stretch of the [Dipsea Trail](https://www.dipsea.org/course.php). It starts with three long flights of stairs and goes all the way to Stinson Beach. I’d save the whole thing for another day if you’re trying to make it to Sam’s for dinner.
 
@@ -90,7 +88,7 @@ If you have young kids, the [Bay Area Discovery Museum](https://bayareadiscovery
 
 If I could take you to dinner at one place in Marin, there’s a pretty good chance we’d end up on the back patio at [Sam’s Anchor Cafe](https://samscafe.com/menu) around sunset.
 
-There are sailboats everywhere. Every now and then somebody will pull right up to the restaurant, tie up their boat and come in for dinner. You’ve got the whole San Francisco skyline in the background and the sky turns all kinds of colors as the sun goes down. They even have heated benches out there.
+You can sit on a heated bench watching the sky change colors over the San Francisco skyline. Every now and then somebody pulls right up in a sailboat, ties up and comes in for dinner.
 
 I love the fish and chips, the cioppino, the clam chowder and the fish tacos. Whatever you order, get the Old Bay fries and add the Dungeness crab.
 

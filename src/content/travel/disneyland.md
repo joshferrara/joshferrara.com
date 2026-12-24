@@ -28,7 +28,7 @@ One of my first Disney roller coasters was Space Mountain. We happened to be the
 
 I’m glad we made time for a couple of the classics, too. I really enjoyed Walt Disney’s Enchanted Tiki Room and “it’s a small world.”
 
-I went back and looked at my notes and I had our pizza stop down as Redd Rockett’s Pizza Port. I remember wondering how Disney could have a pizza place in Tomorrowland and pass up the opportunity to call it Pizza Planet. Turns out we were both thinking the same thing. It’s [Alien Pizza Planet](https://disneyland.disney.go.com/dining/disneyland/alien-pizza-planet/).
+My notes say Redd Rockett’s Pizza Port. I remember wondering how Disney had a pizza place in Tomorrowland and missed the chance to call it Pizza Planet. Apparently we were thinking the same thing. It’s [Alien Pizza Planet](https://disneyland.disney.go.com/dining/disneyland/alien-pizza-planet/).
 
 ## A couple of things you can do without a park ticket
 

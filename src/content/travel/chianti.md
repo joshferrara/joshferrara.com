@@ -19,12 +19,12 @@ I can only think of one meal we ate away from the hotel.
 
 It was called My One Hotel Radda when we stayed there. You’ll also find it listed as [CDH Hotel Radda](https://www.chiantiradda.it/cdh-hotel-radda-eng.php).
 
-The hotel was beautiful without being overly fancy. The property was spread out enough that it felt like we had the place almost entirely to ourselves. And the view of the Tuscan countryside from our balcony was incredible.
+The hotel was beautiful and spread out enough that we felt like we had it to ourselves. I loved the view of the Tuscan countryside from our balcony.
 
-We got massages at the spa and had a great dinner at the hotel restaurant. I’m pretty sure we had breakfast there, too. We tried some local Chianti with dinner, which is funny to think about now. At the time, that was about the extent of our plans for wine country.
+We got massages at the spa and had a great dinner at the hotel. I’m pretty sure we ate breakfast there, too. A glass of local Chianti with dinner was about the extent of our plans for wine country.
 
 ## A little time in Radda
 
 We explored Radda a bit and drove to dinner one night at a restaurant that looked like somebody’s house. It was a short drive from the hotel. I wish I could remember the name because the food was fantastic.
 
-I’d love to go back and spend some time visiting the vineyards. But if you’re planning a trip through Italy, I’d also highly recommend leaving yourself a couple of days somewhere in the middle to do about as much as we did. It was one of my favorite parts of our honeymoon.
+I’d love to go back for the vineyards. But leaving a couple of days in the middle of an Italy trip to do about as much as we did? One of my favorite parts of our honeymoon.

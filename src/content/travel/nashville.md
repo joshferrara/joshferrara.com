@@ -10,11 +10,9 @@ highlights:
 lastUpdated: 2026-12-20
 ---
 
-I’ve been to Nashville twice, both times for work. The first was in 2015 when I was working at Gateway. I went to a creative conference with a coworker who’d spent a good bit of time in Nashville and knew exactly where we should go between sessions.
+Both Nashville trips were for work. In 2015 I went to a creative conference with a Gateway coworker who knew exactly where to take me between sessions. We landed at 10:30am. By dinner we’d had burgers in East Nashville, seen the Parthenon, stood on stage at the Grand Ole Opry and visited a letterpress shop.
 
-I went back and looked at what we did the day we flew in. We landed around 10:30 in the morning and by dinner we’d gotten burgers in East Nashville, seen the Parthenon, walked out on stage at the Grand Ole Opry and visited a letterpress shop.
-
-My second trip was in 2021 and I spent most of it down around Brentwood and Franklin. I’ve got a bunch of friends who live in Nashville now and somehow I’ve yet to make a trip up there to see them. I’d love to see where they’d take me. In the meantime, these are the places I’d go back to.
+I spent most of my second trip in 2021 around Brentwood and Franklin. Somehow I still haven’t been back to visit the friends who live in Nashville now. I’d love to see where they’d take me.
 
 ## Where I’d eat
 

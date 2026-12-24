@@ -12,7 +12,7 @@ lastUpdated: 2026-12-21
 
 I went to Toronto twice in 2013 to see a good friend of ours. I think it’s one of the best food cities in North America.
 
-I was looking back through my notes from the second trip and apparently I had tacos for lunch on Saturday, went to another taco spot on Sunday and went back to the first one on Monday before heading to the airport. I feel pretty good about those decisions.
+Apparently on my second trip I had tacos Saturday, tried another taco spot Sunday and went back to the first one Monday on my way to the airport. I feel pretty good about those decisions.
 
 ## The two places I’d go back to first
 
@@ -35,7 +35,7 @@ If you’re wondering what I ate between tacos on Saturday and tacos on Sunday, 
 
 ## Kensington Market and coffee
 
-I loved [Kensington Market](https://www.destinationtoronto.com/leisure-blog/post/iconic-kensington-market-food). It’s a whole neighborhood of little shops and places to eat. There’s a great mix of food from all over the world, including some Jamaican spots. Give yourself a little time to wander around and stop at [Café Pamenar](https://www.google.com/maps/search/?api=1&query=Cafe+Pamenar+307+Augusta+Ave+Toronto) on Augusta Avenue for coffee.
+Give yourself time to wander [Kensington Market](https://www.destinationtoronto.com/leisure-blog/post/iconic-kensington-market-food). It’s a whole neighborhood of shops and food from all over the world, including some great Jamaican spots. Stop at [Café Pamenar](https://www.google.com/maps/search/?api=1&query=Cafe+Pamenar+307+Augusta+Ave+Toronto) on Augusta Avenue for coffee.
 
 A few blocks over on College Street is [Manic Coffee](https://maniccoffee.com/). I’ll give you the same advice I wrote down in 2013. Order a flat white and thank me later!
 

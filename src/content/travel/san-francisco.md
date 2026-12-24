@@ -10,15 +10,11 @@ highlights:
 lastUpdated: 2026-12-16
 ---
 
-I fell in love with San Francisco on Twitter.
+I fell in love with San Francisco on Twitter. In 2007 I started following people in tech to learn about the companies they were building. I ended up learning where they lived, where they ate lunch and what they did on weekends. At some point I realized I wanted to live there, too.
 
-I started using Twitter in 2007 and followed a bunch of people who were working in tech or starting companies. I was hoping to learn a little bit about what they were working on. I ended up learning a lot about where they lived, where they ate lunch, and what they did on the weekends. And at some point I realized I wanted to live there, too.
+In 2012 a few of us started talking about moving there to start a church. In 2015 we visited from Dallas, drove up to [Napa and Sonoma](/travel/napa-valley/) and fell in love with Marin on the way back. In March of 2017 we made the move and helped start that church. We spent two years in the city and another two and a half in [Marin](/travel/marin/).
 
-Around 2012, a few of us started talking about moving to San Francisco one day to start a church. A friend’s sister moved out there for work, and in 2015 a handful of us made the trip out from Dallas. We spent some time in the city, drove up to [Napa and Sonoma](/travel/napa-valley/), and on the way back we stopped in Marin County. That was the first time we fell in love with Marin.
-
-In March of 2017 we moved to San Francisco and got to help start that church we’d been talking about for years. We spent about two years in the city and another two and a half in [Marin](/travel/marin/).
-
-Some of our closest friends still live there. We look for any excuse to go back, and Gabi and I still have our fingers crossed that we’ll get to live there again someday. In the meantime, I get really excited when I hear somebody else is going.
+Some of our closest friends are still there. We’ll take any excuse to visit and Gabi and I still have our fingers crossed we’ll live there again someday. Until then I get excited when somebody else gets to go.
 
 ## Coffee
 
@@ -146,7 +142,7 @@ Another option is to rent bikes, [ride across the Golden Gate Bridge](https://ww
 
 ## Where to stay & getting around
 
-I’d start by looking at hotels around Union Square and along Market Street near downtown. There are plenty of big hotels and some smaller boutique options. I’d also look at Airbnb. Getting to stay in one of those great San Francisco apartments is part of the appeal for me.
+Look around Union Square and Market Street downtown for big hotels and smaller boutique options. I’d also check Airbnb for a chance to stay in one of those great San Francisco apartments.
 
 The city looks pretty small on a map. What you’re going to want to know before you commit to walking those six blocks is how many of them are straight uphill.
 
@@ -158,4 +154,4 @@ The city looks pretty small on a map. What you’re going to want to know before
 
 I think the coldest I’ve ever been in San Francisco was on the Fourth of July.
 
-Bring layers, even in the summer. It can be cool and windy by the water, warm enough for a T-shirt a few blocks away in the sun, and then you’re looking for your jacket again by dinner. The west side out by the ocean tends to be cooler and foggier. If you’ve got your heart set on a particular view, give yourself a couple of chances to see it.
+Bring layers, even in summer. You’ll want a jacket by the water, a T-shirt a few sunny blocks away and the jacket again by dinner. The west side tends to be cooler and foggier. Give yourself a couple of chances at a favorite view.

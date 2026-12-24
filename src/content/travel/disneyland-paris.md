@@ -10,45 +10,43 @@ highlights:
 lastUpdated: 2026-12-17
 ---
 
-Gabi and I spent the last few days of our May 2024 [trip to Paris](/travel/paris/) at Disneyland with our friends Josh and Alyssa. I’d do that again in a heartbeat. I’d love to go to Paris once a year, and I think I’d have a hard time getting that close to Big Thunder Mountain every year and going home without riding it.
+Gabi and I finished our May 2024 [trip to Paris](/travel/paris/) at Disneyland with Josh and Alyssa. I’d have a hard time getting that close to Big Thunder Mountain again and going home without riding it.
 
 ## Is it worth taking a few days out of your Paris trip?
 
-Absolutely. I’d put it at the beginning or the end. I really liked having a couple of days in the Disney bubble to ease us back into the real world after a week in Paris. I think it would’ve been a little jarring to go back to Paris and pick up where we left off.
+Absolutely. I’d go at the beginning or end. I loved easing back into the real world with a few days in the Disney bubble after a week in Paris.
 
-If you’re used to [Walt Disney World](/travel/walt-disney-world/), the scale of this place will surprise you. Disneyland and California Adventure in Anaheim are a much better comparison. You can walk out of one park and right into the other. And I think I might actually like the castle park here better than the one in Anaheim.
+If you’re used to [Walt Disney World](/travel/walt-disney-world/), think Anaheim. You can walk right out of one park and into the other. I think I might even like the castle park here better.
 
-You’ll read a lot of people online saying you can do the whole thing in a day. **I’d give it at least two days.** We took the [RER A out to Marne-la-Vallée Chessy](https://www.disneylandparis.com/en-int/guest-services/getting-to-disneyland-paris-from-paris) on Tuesday morning, got settled at the hotel and were in the park that afternoon. We had all day Wednesday and ended up staying well past the time we’d planned to leave on Thursday.
-
-Two and a half or three days gives you time to wander around, go back to the room if you need to, and ride something three times because you loved it. I’d love to go back with our kids.
+**I’d give it at least two days.** We took the [RER A out to Marne-la-Vallée Chessy](https://www.disneylandparis.com/en-int/guest-services/getting-to-disneyland-paris-from-paris) Tuesday morning, checked in and spent the afternoon in the park. We had all day Wednesday and stayed much later than planned Thursday. Two and a half or three days leaves room for a hotel break or three turns on a favorite ride. I’d love to go back with our kids.
 
 ## Where we stayed
 
-[Disney Hotel New York – The Art of Marvel](https://www.disneylandparis.com/en-int/hotels/disneys-hotel-new-york) was the sweet spot for us. If money were no object I’d stay at the [Disneyland Hotel](https://www.disneylandparis.com/en-int/hotels/disneyland-hotel). It’s right at the entrance to Disneyland Park. But the Marvel hotel was considerably less expensive and I was surprised at how much I liked the walk.
+[Disney Hotel New York – The Art of Marvel](https://www.disneylandparis.com/en-int/hotels/disneys-hotel-new-york) was the sweet spot for us. I’d love to stay at the [Disneyland Hotel](https://www.disneylandparis.com/en-int/hotels/disneyland-hotel) right at the park entrance, but the Marvel hotel cost considerably less and I loved the walk.
 
-You walk out of the hotel, go through security and you’re at the back of [Disney Village](https://www.disneylandparis.com/en-int/faq/disney-village/disney-village), their version of Disney Springs. You pass restaurants, a movie theater, McDonald’s and the big World of Disney store, and both parks are right there on the other side. At one point we walked back to our room to grab a few things and went right back into the park. That alone would probably convince me to stay on property again.
+Go through security and you’re in [Disney Village](https://www.disneylandparis.com/en-int/faq/disney-village/disney-village), their version of Disney Springs. Walk past the restaurants, movie theater, McDonald’s and World of Disney and you’re at both parks. We could run back to the room for something and be right back in the park. That alone sold me on staying on property.
 
 There’s some really great Marvel art throughout the hotel. Even if you’re staying somewhere else, go have a drink and a snack at [Skyline Bar](https://www.disneylandparis.com/en-int/dining/disneys-hotel-new-york). The “windows” behind the bar make it feel like you’re way up in a skyscraper in Manhattan looking out at Stark Tower. Every now and then you’ll see the Avengers fly by.
 
 ## Would I buy Premier Access?
 
-I’d wait until I got there. When we went in May we walked right onto a surprising number of rides. A 20 minute wait was pretty typical for the ones where we did have to wait. I had no idea how much more relaxing that would make the whole trip.
+I’d wait until you get there. In May we walked right onto a surprising number of rides. Even when we waited, 20 minutes was pretty typical.
 
-[Disney Premier Access Ultimate](https://www.disneylandparis.com/en-gb/attractions/disney-premier-access) gets you through the faster line once on each eligible ride. We were really glad we hadn’t bought it. When we wanted one more ride on Big Thunder Mountain and the wait was 45 minutes, we bought **Disney Premier Access One** for that ride in the [Disneyland Paris app](https://www.disneylandparis.com/en-gb/mobile-app). We did the same thing for Crush’s Coaster. That ended up being a whole lot cheaper for us.
+[Disney Premier Access Ultimate](https://www.disneylandparis.com/en-gb/attractions/disney-premier-access) gets you through the faster line once per eligible ride. We spent a lot less buying **Disney Premier Access One** in the [Disneyland Paris app](https://www.disneylandparis.com/en-gb/mobile-app) for just two rides, Crush’s Coaster and one last run on Big Thunder Mountain when the wait hit 45 minutes.
 
 ## Disneyland Park
 
-One of my favorite discoveries was about 30 seconds inside the park. On either side of Main Street there’s a covered walkway that runs parallel to the street. They’re called [Liberty Arcade](https://www.disneylandparis.com/en-int/attractions/disneyland-park/liberty-arcade) and [Discovery Arcade](https://www.disneylandparis.com/en-int/attractions/disneyland-park/discovery-arcade). There’s artwork, little exhibits, places to sit and back doors into the shops. They’re worth exploring on their own, and once you know they’re there you can get up and down Main Street pretty quickly when it’s crowded.
+My favorite shortcut runs along both sides of Main Street. [Liberty Arcade](https://www.disneylandparis.com/en-int/attractions/disneyland-park/liberty-arcade) and [Discovery Arcade](https://www.disneylandparis.com/en-int/attractions/disneyland-park/discovery-arcade) are covered walkways with artwork, little exhibits, places to sit and back doors into the shops. Worth exploring even when Main Street isn’t crowded.
 
 I loved the castle here, right down to the little square trees out front. We could get a glass of champagne and hang out in front of the castle. I’d make sure you’re around after dark at least one night, too. We got to see both fireworks and a drone show. Check the [evening schedule](https://www.disneylandparis.com/en-int/entertainment/disneyland-park/nighttime-show) for your dates.
 
 ### The two I kept going back to
 
-[Big Thunder Mountain](https://www.disneylandparis.com/en-gb/attractions/disneyland-park/big-thunder-mountain) was our favorite ride of the trip. Most of the ride is on an island. You get on the train in Frontierland, immediately head down into a tunnel under the water and come up on the island. All of a sudden you’re looking back across the water at Phantom Manor and the rest of Frontierland.
+[Big Thunder Mountain](https://www.disneylandparis.com/en-gb/attractions/disneyland-park/big-thunder-mountain) was our favorite. The train dives under the water and comes up on an island. Suddenly you’re looking back across the water at Phantom Manor and the rest of Frontierland.
 
 And then at the end you’ve got to get back under the water. You go into this dark tunnel and start going downhill and at some point you’re thinking, “How are we *still* going downhill?” I’m sure some of it is an illusion, but man, it’s so much fun. I think we rode it six times over the course of the trip. Three of those were on our last day.
 
-I’m a huge Haunted Mansion fan, so **Phantom Manor** was the one I kept sneaking off to ride by myself. The rest of the crew rode it with me once or twice. Any time we had a little break I’d go check the wait, and more often than not I could walk right on. I probably rode it six or eight times. It’s familiar enough that you recognize a lot of what you love about Haunted Mansion, but I loved getting to see their take on it in Frontierland.
+The crew rode **Phantom Manor** with me once or twice. I’m a huge Haunted Mansion fan and loved seeing their take on it in Frontierland. Any time we had a break I’d sneak off and usually walk right on. I probably rode it six or eight times.
 
 ### A few more I’d make time for
 

@@ -13,15 +13,13 @@ lastUpdated: 2026-12-21
 
 One of my few regrets about our honeymoon is that we got all the way to Italy and I didn’t get to take Gabi to Sicily.
 
-I spent about a week there in October of 2007 with a group from Healing Place Church. We were working with a couple of churches and playing music, so we went most places on a big bus and ate most of our meals with the people we were there to see.
-
-I grew up in Louisiana and there was something very familiar about the pace of life in Sicily. Plans could change, everybody had time to sit around the table and talk, and people we’d met a couple of days earlier were already trying to talk us into moving there.
+I spent a week there in October of 2007 playing music and working with local churches on a trip with Healing Place Church. We traveled by bus and ate most meals with our hosts. I grew up in Louisiana and there was something very familiar about the pace of life in Sicily. Plans could change, everybody had time to sit around the table and talk, and people we’d met a couple of days earlier were already trying to talk us into moving there.
 
 ## Vittoria
 
-It was midnight by the time we sat down to eat at our little hotel that first night. They’d cooked a whole meal for us. I found [a photo I posted that night](/archive/finally-situated/) and apparently it took all of one meal for me to decide I was going to feel right at home.
+Our little hotel had a whole meal waiting for us at midnight. Judging by [a photo I posted that night](/archive/finally-situated/), that’s about how long it took me to feel at home.
 
-I remember taking a walk with a friend one morning and seeing all these little boats along the water. There was an olive grove out behind the church where we spent most of our time. When we got on the bus to leave for Catania, I was surprised at how hard it was to say goodbye to people I’d barely been able to have a conversation with a few days earlier.
+I remember the little boats on a morning walk with a friend and the olive grove behind the church. Getting on the bus for Catania, I was surprised how hard it was to leave people I’d barely been able to talk to a few days earlier.
 
 ## Catania
 
@@ -35,7 +33,7 @@ If you’re spending a few days in Catania, I’d save one of them for Taormina.
 
 We took a bus up to [Taormina](https://www.visitsicily.info/en/localita/taormina/) for the day. It’s a little town built into the hillside overlooking the water.
 
-Go see the [ancient theater](https://parchiarcheologici.regione.sicilia.it/naxos-taormina/en/siti-archeologici/teatro-antico-di-taormina/), wander down Corso Umberto and give yourself some time to explore the little streets off of it. You’ve got views of Mount Etna and the coastline, and you can take a cable car down to the beach. I climbed out on a big rock to take pictures with the waves crashing all around me.
+See the [ancient theater](https://parchiarcheologici.regione.sicilia.it/naxos-taormina/en/siti-archeologici/teatro-antico-di-taormina/) and wander the streets off Corso Umberto. You can see Mount Etna and the coastline and take a cable car down to the beach. I climbed out on a rock for pictures with waves crashing all around me.
 
 Mostly I remember walking around with a pistachio gelato thinking this had to be the best place in the world to go on vacation.
 
@@ -43,7 +41,7 @@ Mostly I remember walking around with a pistachio gelato thinking this had to be
 
 Some of the best food we had was homemade, so I’m a little short on restaurant recommendations for you.
 
-This was my first experience with those long Italian dinners. We’d start with antipasti, have a plate of pasta, and then here comes the fish or the veal or the chicken. I’d grown up expecting the meat to be in the pasta. Turns out I was only halfway through dinner. We’d finish with some fruit and sit around talking late into the evening.
+My first long Italian dinners started with antipasti, then pasta. I’d grown up expecting the meat to be in the pasta. Turns out I was only halfway through dinner. Here came the fish, veal or chicken, then fruit and a long evening around the table.
 
 We ate a lot of seafood, including these little fried fish that looked like sardines. And apparently we had some of the best French fries I’d ever eaten. I know this because I [took the time to tell everyone back home about them](/archive/quick-post/).
 

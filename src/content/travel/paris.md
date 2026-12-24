@@ -15,9 +15,7 @@ photos:
 lastUpdated: 2026-12-17
 ---
 
-We ended up in Paris because it was too expensive to go see Taylor Swift in New Orleans.
-
-Gabi was looking at tickets and realized we could get floor seats in Paris for a fraction of what we’d pay back home. The show was the week of my birthday and Paramore was opening. Two months later we were on a plane to France with our friends Josh and Alyssa.
+We ended up in Paris because it was too expensive to go see Taylor Swift in New Orleans. Gabi was looking at tickets and realized we could get floor seats in Paris for a fraction of what we’d pay back home. The show was the week of my birthday and Paramore was opening. Two months later we were on a plane to France with our friends Josh and Alyssa.
 
 We spent a handful of days in the city, took a day trip to Versailles and finished up at [Disneyland Paris](/travel/disneyland-paris/). I wrote a little more about [the show and the trip](/recaps/2024/#paris--the-eras-tour--disneyland-paris-with-gabi-josh--alyssa) in my 2024 recap. It was about as close to a perfect trip as I’ve ever had.
 
@@ -27,7 +25,7 @@ Pick a neighborhood you want to explore in the morning, another one for the afte
 
 One morning we had brunch in Montmartre, wandered around and took pictures in an old photo booth. That afternoon we went to the Louvre, walked over to the Hôtel de Crillon for drinks and ended up on the roof of a department store for dinner.
 
-Some of my favorite stops on the trip were the ones we stumbled into on the way to something else. A pistachio gelato here, a little spot selling arancini there, crêpes from a cart by the Tuileries. At one point I was eating chicken wings at 8am the morning we went to Versailles. Leave yourself some time to get lost a little.
+Some of my favorite finds were on the way to something else. Pistachio gelato, arancini, crêpes from a cart by the Tuileries. I was eating chicken wings at 8am the morning we went to Versailles.
 
 ## Where to stay
 
@@ -39,19 +37,17 @@ One morning I walked down the street to a laundromat to do a load of laundry. I 
 
 ## Getting around
 
-I’d make the Métro your main way of getting around Paris. It’s one of my favorite things about Paris. On Saturday I decided I wanted a sweatshirt from the show, so I hopped on a train back out to La Défense, bought one without having to wait in the concert merch line and came back into town to go about the rest of our day.
+I’d take the Métro everywhere. Saturday I hopped back out to La Défense for a sweatshirt, skipped the concert merch line and was back in town for the rest of our day.
 
-You can use the [Île-de-France Mobilités app](https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/supports/telephone) to plan a trip and buy tickets. On a compatible phone you can load the tickets right onto your phone and [tap it at the gate](https://www.iledefrance-mobilites.fr/en/aide-et-contacts/valider-avec-son-telephone/comment-valider-avec-mon-telephone). Keep it handy for the stations where you need to tap out, too.
+Use the [Île-de-France Mobilités app](https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/supports/telephone) to plan trips and buy tickets. On a compatible phone you can load a ticket and [tap it at the gate](https://www.iledefrance-mobilites.fr/en/aide-et-contacts/valider-avec-son-telephone/comment-valider-avec-mon-telephone). Keep it handy in case you need to tap out.
 
-The [Métro-Train-RER ticket](https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/ticket-metro-train-rer) is a flat fare for regular trips, so you don’t have to figure out which zone you’re going to every time you get on a train. The airport stations at Orly and Charles de Gaulle are exceptions.
-
-If you’re staying more than a few days, compare the cost of individual rides with a [Navigo weekly pass](https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/forfait-navigo-semaine). Pay attention to what day you arrive. That pass runs Monday through Sunday, so buying one on Wednesday doesn’t get you through the following Tuesday.
+The [Métro-Train-RER ticket](https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/ticket-metro-train-rer) is a flat fare for regular trips, with exceptions for the airport stations at Orly and Charles de Gaulle. Staying a few days? Compare single rides with a [Navigo weekly pass](https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/forfait-navigo-semaine). It runs Monday through Sunday, even if you buy it on Wednesday.
 
 Charles de Gaulle might be the most confusing airport I’ve ever been through. Give yourself some extra time there. If I had two flights that worked equally well, I’d be tempted to try Orly next time.
 
 ## A few things I’d tell a friend
 
-I first visited Paris in 2010. Going back 14 years later, I was surprised by how easy it was to get around speaking English. We tried to start with a “Bonjour!” when we walked into a shop or a restaurant before jumping into a question in English. It’s a small thing, but it seemed to go a long way. People were really friendly to us.
+Fourteen years after my first visit in 2010, I was surprised how easy it was to get around speaking English. A “Bonjour!” before asking a question went a long way. People were really friendly.
 
 - **Your phone** — Check with your carrier before you leave so you know what it’ll cost to use data in France. Between Google Maps, Google Translate, Uber and the Métro app, having a working phone made our lives so much easier.
 - **Walking** — Check the forecast before you pack and bring comfortable shoes. Even taking the Métro everywhere, we walked a ton. I’d keep my bag zipped and pay a little extra attention to my phone and wallet on a packed train.
@@ -60,7 +56,7 @@ I first visited Paris in 2010. Going back 14 years later, I was surprised by how
 
 ## Food & drinks
 
-We were surprised by how affordable it was to eat well in Paris once we got a little ways away from the Eiffel Tower and the Arc de Triomphe. I’d happily go see both and then head to another neighborhood for lunch. And as much as I love French food, some of my favorite meals in Paris were Italian and Turkish.
+We ate surprisingly well for the money once we got away from the Eiffel Tower and the Arc de Triomphe. Go see both, then try another neighborhood for lunch. Some of my favorite meals in Paris were Italian and Turkish.
 
 I’d make a reservation if there’s a particular restaurant you’re excited about. Otherwise, we had a pretty easy time walking into a café or a brasserie and getting a table for four. [Service is included](https://parisjetaime.com/eng/article/prices-spending-tipping-a524), so anything extra you leave is up to you.
 
@@ -104,7 +100,7 @@ After the concert we got off the Métro at Hôtel de Ville, tried a couple of pl
 
 ### Go up the Arc de Triomphe
 
-I went up the Eiffel Tower on my first trip in 2010 and I’m glad I did. If you’re going to pay to go up one thing in Paris, I’d pick the [Arc de Triomphe](https://www.paris-arc-de-triomphe.fr/en). You’ve got more room to move around up there and you get the Eiffel Tower in your pictures. That’s a pretty big selling point for me.
+I’m glad I went up the Eiffel Tower in 2010. If you’re paying to go up one thing, I’d pick the [Arc de Triomphe](https://www.paris-arc-de-triomphe.fr/en). More room to move around and you get the Eiffel Tower in your pictures!
 
 I’d [book the climb ahead of time](https://www.paris-arc-de-triomphe.fr/en/visit/practical-information). We couldn’t get tickets online and ended up getting them in person, so it’s worth a shot if you’re nearby.
 
@@ -122,7 +118,7 @@ One of the coolest parts of Paris. After brunch at Hardware Société we spent s
 
 I’d pick a handful of things you’re excited about seeing and [figure out where they are](https://www.louvre.fr/en/visit/map-entrances-directions) before you go. Maybe it’s the Mona Lisa for you. My favorite was the [Winged Victory of Samothrace](https://collections.louvre.fr/en/ark%3A/53355/cl010252531). I also love the sculptures and the Egyptian antiquities.
 
-You can have a really good hour or two in there if you know what you want to see. And if you’ve already spent a day looking at incredible art at Versailles and you’re ready to be outside, I think it’s perfectly fine to walk around the outside of the Louvre and spend the afternoon in the [Tuileries Garden](https://www.louvre.fr/en/explore/the-gardens) instead.
+Pick a few favorites and you can have a great hour or two here. Already spent a day looking at art at Versailles? I’d be perfectly happy walking around the outside of the Louvre and spending the afternoon in the [Tuileries Garden](https://www.louvre.fr/en/explore/the-gardens).
 
 I’d [book a time slot](https://www.louvre.fr/en/visit/hours-admission) ahead of time if the Louvre is high on your list. And take a look at the [Musée d’Orsay](https://www.musee-orsay.fr/en) while you’re planning. It’s easy to get so focused on the Louvre that you forget how many other great museums there are in Paris.
 

@@ -10,11 +10,9 @@ highlights:
 lastUpdated: 2026-12-20
 ---
 
-In January of 2012, on the way home to Louisiana at the end of a long international trip, we had an overnight layover in LA. We landed at LAX, went to Roscoe’s for chicken and waffles, saw Angels & Airwaves at [the Avalon](https://avalonhollywood.com/upcoming-hollywood-nightlife-events-shows-concerts-near-me/) in Hollywood and flew home the next morning.
+On an overnight layover in January of 2012 we landed at LAX, went to Roscoe’s for chicken and waffles, saw Angels & Airwaves at [the Avalon](https://avalonhollywood.com/upcoming-hollywood-nightlife-events-shows-concerts-near-me/) in Hollywood and flew home to Louisiana the next morning. I looked up [the show](https://www.latimes.com/archives/blogs/pop-hiss/story/2012-01-17/angels-airwaves-jayhawks-other-music-box-gigs-rescheduled) later. It was supposed to be three days later at a different venue. Somehow we got the one night we were in town.
 
-I went back and looked up [the show](https://www.latimes.com/archives/blogs/pop-hiss/story/2012-01-17/angels-airwaves-jayhawks-other-music-box-gigs-rescheduled). It was supposed to be three days later at a different venue. Somehow it ended up on the one night we were in town.
-
-That’s pretty representative of how I’ve seen LA over the years. A few days visiting friends over the Fourth of July, a quick trip down from San Francisco, a wedding. I’ve gotten to spend a good bit of time there in little pieces.
+I’ve seen LA in little pieces ever since. A Fourth of July with friends, a quick trip down from San Francisco, a wedding.
 
 ## Where I’d stay
 
@@ -49,7 +47,7 @@ I used to recommend the Ace Hotel downtown. I’m pretty sure we ended up hangin
 
 ## Fairfax, West Hollywood and Beverly Hills
 
-I think [The Grove](https://thegrovela.com/) might be one of the five best malls in America. I’d give myself some time there even on a short trip. I really like spending time around Fairfax and West Hollywood, too. And if you enjoy looking at things with a few more zeros on the price tag, go walk down Rodeo Drive in Beverly Hills.
+[The Grove](https://thegrovela.com/) might be one of the five best malls in America. Make time for it, Fairfax and West Hollywood. For a few more zeros on the price tags, walk down Rodeo Drive in Beverly Hills.
 
 On one of those quick trips we ended up at an after-party at E.P. & L.P. in West Hollywood. I’d have sent you up to that rooftop, too, but it’s since closed.
 

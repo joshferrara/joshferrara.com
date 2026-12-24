@@ -10,13 +10,11 @@ highlights:
 lastUpdated: 2026-12-17
 ---
 
-I have a theory that New York, [San Francisco](/travel/san-francisco/) and [New Orleans](/travel/new-orleans/) are the three most distinct cities in the US. Almost every other city I’ve been to in the country feels like some combination of those three.
+I think New York, [San Francisco](/travel/san-francisco/) and [New Orleans](/travel/new-orleans/) are the three most distinct cities in the US. Almost everywhere else feels like some combination of the three.
 
-If you love cities, I think New York is about as good as it gets. I love being able to hop on the subway, get off a few stops later and find myself in a neighborhood with a completely different personality. I love how many people are out doing things at all hours of the day and night. And I love how good your odds are of stumbling into a place you’ve never heard of and having an incredible meal.
+If you love cities, New York is about as good as it gets. A few subway stops and you’re in a neighborhood with a whole different personality. People are out at all hours and your odds of stumbling into an incredible meal are pretty high. Of course, if you hate crowds and public transit, I’m probably doing a pretty good job of talking you out of going.
 
-Of course, if you hate crowds and public transit, I’m probably doing a pretty good job of talking you out of going.
-
-I’m far from a New York expert. My first visit was a day passing through town while helping a friend move. In February of 2022, Gabi and I went with four of our best friends to see [John Mayer at Madison Square Garden](/recaps/2022/#new-york-city). We made a long weekend out of it and it ended up being one of my favorite trips we’ve ever taken.
+I’m far from an expert. My first visit was a day helping a friend move. In February of 2022 Gabi and I spent a long weekend with four of our best friends seeing [John Mayer at Madison Square Garden](/recaps/2022/#new-york-city). Still one of my favorite trips.
 
 ## Where we stayed
 
@@ -36,7 +34,7 @@ They do have a traditional New York slice. The two I’m talking about are the b
 
 ### Breakfast
 
-My first morning in town I went for a run along the [Hudson River](https://hudsonriverpark.org/neighborhoods/tribeca/) beside the West Side Highway, heading down toward The Battery. I stopped at a corner bodega for a bacon, egg and cheese on a bagel. I couldn’t tell you the name of the place. I’d take my chances on the corner bodega again in a heartbeat.
+My first morning I ran along the [Hudson River](https://hudsonriverpark.org/neighborhoods/tribeca/) beside the West Side Highway toward The Battery, then grabbed a bacon, egg and cheese on a bagel. Couldn’t tell you the name of the corner bodega. I’d take my chances there again in a heartbeat.
 
 ### Lunch & dinner
 
@@ -54,7 +52,7 @@ We didn’t make it to a steakhouse on this trip. [Peter Luger in Brooklyn](http
 
 I don’t know that I would’ve thought to put a few hours in a basement on my list of things to do in New York. I’d absolutely do this again.
 
-We went to [AIRE in Tribeca](https://beaire.com/en/aire-ancient-baths-newyork-tribeca). You go downstairs into this huge, dark, incredibly peaceful space and wander from one bath to the next. Some are hot, some are cold, some have bubbles. In one of them there’s so much salt in the water that you float. Some are quiet and in others you can hear music.
+Downstairs at [AIRE in Tribeca](https://beaire.com/en/aire-ancient-baths-newyork-tribeca) you wander between hot and cold baths in this huge, dark, peaceful space. Some have bubbles, some have music and one has enough salt to float you.
 
 There are [two locations in New York](https://beaire.com/en/aire-ancient-baths-newyork) now. If you’re looking for the one we went to, it’s on Franklin Street.
 

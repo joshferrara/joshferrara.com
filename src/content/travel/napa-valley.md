@@ -11,13 +11,9 @@ highlights:
 lastUpdated: 2026-12-16
 ---
 
-I’d tell you to go to wine country even if you don’t drink wine.
+I’d tell you to go to wine country even if you don’t drink wine. I can sit down to lunch outside with friends and lose a couple of hours without realizing it. Very few places do that for me.
 
-There’s something about being up there that makes me slow down. You’re sitting outside somewhere beautiful, having a great meal with friends, and all of a sudden you realize you’ve been there for a couple of hours. I can’t think of many places in the country that do that for me.
-
-The first time we visited [San Francisco](/travel/san-francisco/) in 2015, we drove up to Napa and Sonoma. On the way back we stopped in Mill Valley looking for a grocery store and ended up falling in love with the town. A few years later we lived there.
-
-My sister was headed to wine country recently, so I sat down and made her a map of the places I’ve been and loved. By the time I finished I figured I might as well share it here, too.
+We first drove up from [San Francisco](/travel/san-francisco/) in 2015 and fell in love with Mill Valley on a grocery stop on the way back. A few years later we lived there. This guide started as a map I made my sister of the places I’d send her.
 
 ## Planning a visit
 
@@ -25,7 +21,7 @@ My sister was headed to wine country recently, so I sat down and made her a map 
 
 If you can swing it, I’d give each one a day. Napa is the name everybody knows and it tends to draw a bigger crowd. Sonoma is a little quieter and I think there are probably more places over there that you’ve never heard of that’ll end up being some of your favorites.
 
-On the Napa side I’d stay in [Yountville](#yountville). It’s small enough that you can walk to breakfast and dinner and you’re right in the middle of a lot of the places you’ll want to visit during the day. I’d go into downtown Napa for dinner or drinks, but I’d rather stay a little farther up the valley. On the Sonoma side we’ve stayed in [Healdsburg](#healdsburg--geyserville) and loved it.
+I’d stay in [Yountville](#yountville). You can walk to breakfast and dinner and you’re close to the wineries. I like downtown Napa for dinner or drinks. Over in Sonoma County we loved staying in [Healdsburg](#healdsburg--geyserville).
 
 ### When to go
 
@@ -39,7 +35,7 @@ Some of my favorites are [Spring Mountain](https://www.springmountainvineyard.co
 
 One thing I didn’t appreciate until we started visiting wineries was how little you can tell about the experience from seeing a bottle on the shelf.
 
-Take [Sterling](https://www.sterlingvineyards.com/pages/tastings). You can pick up a bottle at pretty much any grocery store in the country. You get there and they put you on a gondola and take you up the side of a mountain to this incredible property overlooking the valley. Then you’ll go taste some really well known wines somewhere else and it feels like you’re sitting in somebody’s living room.
+You can buy [Sterling](https://www.sterlingvineyards.com/pages/tastings) at just about any grocery store. At the winery, a gondola takes you up the mountain to an incredible view of the valley. Then you’ll taste some really prestigious wines somewhere that feels like somebody’s living room.
 
 I’d do a little of both. Pick one for the property or the tour and another because you’re excited about the wine. And you don’t have to spend a ton of money to drink great wine.
 
@@ -49,25 +45,21 @@ I’d book a late morning tasting, take my time with lunch and do a second tasti
 
 I’d make reservations for the wineries first. A lot of them only do a handful of tours or tastings a day and they close earlier than you’d think. Once you know where you’ll be around lunchtime, make your restaurant reservations.
 
-I’d rent a car and have a designated driver. Some of these places are pretty spread out and I wouldn’t count on getting an Uber from one vineyard to the next. You can also book a tour that’ll take you around if everybody wants to taste. I like having a little more freedom to linger somewhere.
+I’d rent a car and pick a designated driver so you can linger. The vineyards are spread out and I wouldn’t count on Uber between stops. If everybody wants to taste, book a tour.
 
 ### Bringing the kids
 
-You can absolutely take your kids to wine country. We’ve taken the boys. But if you’re asking me which trip I’d plan for a group of adults who want to spend a couple of hours over lunch and linger at a winery, I’d leave the kids at home.
+We’ve taken the boys. For a trip built around long lunches and lingering at wineries, I’d leave the kids at home.
 
 If you do bring them, check before you book each tasting. If you’ve got kids 12 or under, look for the [family tasting times at Jessup](https://jessupcellars.com/napa-wine-tasting-reservations/). They allow up to two kids per table. At [Schramsberg](https://www.schramsberg.com/visit-schramsberg/) everyone has to be 21 or older, so even a baby in a carrier is out.
 
 ### Buying wine
 
-If you’re going to buy a couple of bottles, ask if they’ll put your tasting fee toward the purchase. Some places spell it out when you book and others will do it if you ask. [Jessup](https://jessupcellars.com/napa-wine-tasting-reservations/), for example, waives the fee for their seated wine and cheese pairing if you buy two bottles.
+Ask if buying a couple of bottles covers your tasting fee, even if it’s not posted. [Jessup](https://jessupcellars.com/napa-wine-tasting-reservations/) waives the fee for their seated wine and cheese pairing with two bottles.
 
-Before you pay to ship wine home, check your airline. If you’re flying Alaska, their [Wine Flies Free](https://www.alaskaair.com/atmosrewards/content/deals/wine-flies-free) program lets Atmos Rewards members check a properly packed case of wine for free on eligible domestic flights from participating airports. You’ll need your membership number on the reservation.
+Ask about shipping to your state and how to reorder, especially at smaller wineries. Then check your airline. Alaska’s [Wine Flies Free](https://www.alaskaair.com/atmosrewards/content/deals/wine-flies-free) lets Atmos Rewards members check a properly packed case free on eligible domestic flights from participating airports. Put your membership number on the reservation.
 
-You can also ask the winery if they’ll ship to your house. It depends on the winery and where you live. If it’s a smaller place and you find something you love, I’d ask how you can get more of it back home while you’re standing there.
-
-If you’re pretty sure you’re going to order more anyway, I think it’s worth looking at their wine club. You sign up for regular shipments of a certain number of bottles and in return you usually get better pricing and sometimes access to wines you can only get as a member.
-
-I’d ask how often they ship, whether you get to pick the bottles and how many shipments you’re committing to. [Turnbull](https://www.turnbullwines.com/membership/), for example, asks you to take at least two. If it’s somewhere you really love, joining for a year can be a great way to try a handful of their wines.
+If you’d order more anyway, consider joining the wine club for a year. Regular shipments usually get you better pricing and sometimes members-only wines. Ask who picks the bottles, how often they ship and how many shipments you’re committing to. [Turnbull](https://www.turnbullwines.com/membership/) requires at least two.
 
 ## A few ways to spend a day
 

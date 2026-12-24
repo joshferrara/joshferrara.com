@@ -10,7 +10,7 @@ highlights:
 lastUpdated: 2026-12-21
 ---
 
-Gabi and I spent a few days in the D.C. area in 2011 visiting some of my family in Maryland. A year later I was back with my friend Brandon on our way to move him to [Boston](/travel/boston/). We stopped to see my family and spent about half a day exploring D.C. on bikes.
+Gabi and I visited family in Maryland in 2011. A year later I stopped on the way to help my friend Brandon move to [Boston](/travel/boston/). We spent half a day exploring D.C. on bikes.
 
 I went back and looked at my notes from both trips. Apparently I had one word to say about the Washington Monument in 2011. “Pointy.”
 
@@ -18,7 +18,7 @@ I went back and looked at my notes from both trips. Apparently I had one word to
 
 I really like the [Metro](https://www.wmata.com/). It’s clean, efficient and especially handy if you’re coming into the city from somewhere like Maryland.
 
-On the trip with Brandon we were up at Shady Grove that morning, at the White House a little before 11 and over at the Capitol about half an hour later. By lunch we were in Dupont Circle. It’s pretty amazing how much you can see in a few hours on a bike.
+Brandon and I started in Shady Grove, made it to the White House just before 11 and the Capitol half an hour later. By lunch we were in Dupont Circle. You can see a lot on a bike.
 
 ## The monuments and memorials
 
@@ -39,4 +39,4 @@ I’ve still got quite a list for another trip.
 - [National Air and Space Museum](https://airandspace.si.edu/visit/museum-dc)
 - [National Gallery of Art](https://www.nga.gov/visit)
 
-One thing worth knowing if you’re planning a trip is that even some of the free stops, like the Library of Congress and the Air and Space Museum on the Mall, use timed tickets. I’d grab those before you go.
+Even free stops like the Library of Congress and the Air and Space Museum on the Mall use timed tickets. I’d grab those before you go.

@@ -12,37 +12,35 @@ photos:
 lastUpdated: 2026-12-20
 ---
 
-In January of 2024 we took the boys to [Disney World for the first time](/recaps/2024/#walt-disney-world-with-gabi-luca-milo-josh--alyssa). Our friends Josh and Alyssa invited us along and planned the whole thing. We knew the boys would love it. I don’t think Gabi or I had any idea how much we’d love it.
+Josh and Alyssa planned our January 2024 trip when we took the boys to [Disney World for the first time](/recaps/2024/#walt-disney-world-with-gabi-luca-milo-josh--alyssa). Gabi and I knew the boys would love it. We had no idea how much we would.
 
-I’d heard friends and family talk about the “Disney bubble” for years. It’s hard to explain how completely the rest of the world disappears once you get there. For a week straight Disney has figured out where you’re sleeping, how you’re getting around, what you’re going to do, where you’re going to eat and even how you’re going to pay for it all. It’s wild to me that a vacation where we’re walking that much and doing that much can be so relaxing.
+I finally understood the “Disney bubble.” For a week, everything from transportation to dinner is right there. How is a vacation with that much walking so relaxing? We went to [Disneyland Paris](/travel/disneyland-paris/) a few months later. By our 2026 trip I was looking forward to getting back in that bubble.
 
-We went to [Disneyland Paris](/travel/disneyland-paris/) a few months later, and by the time we went back to Disney World in 2026, getting back in that bubble was one of the things I was most looking forward to.
-
-It occurred to me that a lot of the things I love about Disney World are the same things I love about living in a city. We can walk places, take public transit, eat really great food, be around people and always have something to do. And then every now and then we get to ride a roller coaster.
+It’s a lot of what I love about living in a city. Walk places, take public transit, eat great food, be around people. And every now and then ride a roller coaster.
 
 ## Leave room for side quests
 
-I should probably mention up front that we’re Disney ambiance people. We’ll camp out for fireworks, go see a show or sit in a garden for a while and listen to the music. I had a note in my phone a few days into our first trip about how cinematic the background music makes everything feel.
+We’re Disney ambiance people. We’ll camp out for fireworks or sit in a garden and listen to the music. A few days into our first trip I made a note about how cinematic the music makes everything feel.
 
-We got a lot better on our second trip at figuring out which things were worth planning around and leaving room for what we call side quests. We’re on our way to a ride and I’m going to take the long way around because there’s a snack over there I’ve been wanting to try. Or we’re about to head back to the room and I want to grab a drink and walk around the resort for a little while.
+On our second trip we got better at leaving room for side quests. I’ll take the long way to a ride for a snack I’ve been wanting to try, or grab a drink and walk around the resort before bed.
 
-Gabi got one of the refillable resort mugs on our second trip. Any time we had a few minutes of downtime at the resort, “I’m going to go refill my mug.” I don’t know how many little trips she made to get a Diet Coke that week. It’s such a small thing, but I think we both got a lot of enjoyment out of giving ourselves permission to do all those little things.
+Gabi got a refillable resort mug. Any time we had a few minutes back at the hotel, “I’m going to go refill my mug.” I have no idea how many little trips she made for a Diet Coke that week. Those little detours were half the fun.
 
 ## Where to stay
 
-Especially if you’re going with kids, I’d do everything I could to stay on property. The thought of getting everybody in the car and commuting back and forth every day wears me out a little bit. For us, getting to stay in that bubble is a big part of what we’re paying for.
+I’d stay on property, especially with kids. Just thinking about getting everybody in the car every morning wears me out. Staying in that bubble is a big part of what we’re paying for.
 
 ### Disney’s Wilderness Lodge
 
-[Wilderness Lodge](https://disneyworld.disney.go.com/resorts/wilderness-lodge-resort/) is our favorite. I don’t know how they managed to make a lobby that big feel so cozy. There are fireplaces and little places to sit all over the place. I love it early in the morning and especially at night after a long day in the parks. And you can take a boat to Magic Kingdom.
+[Wilderness Lodge](https://disneyworld.disney.go.com/resorts/wilderness-lodge-resort/) is our favorite. How do you make a lobby that big feel so cozy? There are fireplaces and little places to sit everywhere. I love it early in the morning and late at night. Plus there’s a boat to Magic Kingdom.
 
 I could see us staying at the Polynesian at some point. The Grand Floridian and the Riviera are both beautiful and probably a little too fancy for what I want out of a week at Disney.
 
-I know people who split their stay between a few resorts. Maybe it’s having kids, but I want to unpack once and settle in. We do love taking the boats, monorail and Skyliner around to explore the other resorts and grab a meal or a drink. We spent some time over at [Disney’s BoardWalk](https://disneyworld.disney.go.com/destinations/boardwalk/) on our last trip and really enjoyed it.
+I want to unpack once. We take the boats, monorail and Skyliner to other resorts for a meal or a drink. We especially enjoyed [Disney’s BoardWalk](https://disneyworld.disney.go.com/destinations/boardwalk/) on our last trip.
 
 ### Renting Disney Vacation Club points
 
-The friends we go with are Disney Vacation Club members. Even if you aren’t a member, I’d look into renting points. At Wilderness Lodge, look up [Copper Creek](https://disneyworld.disney.go.com/resorts/copper-creek-villas-and-cabins/) and [Boulder Ridge](https://disneyworld.disney.go.com/resorts/boulder-ridge-villas-at-wilderness-lodge/) and compare what it would cost to have a member book a villa for your dates using their points with what Disney would charge you in cash. The difference can be pretty significant.
+Our friends are Disney Vacation Club members. Even if you aren’t, look into renting points. Compare Disney’s cash rate for a villa at [Copper Creek](https://disneyworld.disney.go.com/resorts/copper-creek-villas-and-cabins/) or [Boulder Ridge](https://disneyworld.disney.go.com/resorts/boulder-ridge-villas-at-wilderness-lodge/) at Wilderness Lodge with having a member book the same dates with points. The savings can be significant.
 
 One thing worth knowing when you’re comparing prices is that renting points gets you the stay. Some of the extras you’ll hear members talk about, like access to certain lounges, are tied to their membership.
 
@@ -54,21 +52,21 @@ I’d try to give each of the four parks a full day. Yes, even Animal Kingdom. W
 - One day we left open to decide which park we wanted more time in.
 - One more day at Magic Kingdom. There’s something about ending the trip there that feels right to me.
 
-We usually skip Park Hopper. I like waking up knowing we’re going to spend the day at EPCOT and getting to take our time walking around World Showcase without trying to figure out when we need to leave to get somewhere else.
+We usually skip Park Hopper. I love having all day to wander World Showcase without checking the time.
 
-If you’ve only got two or three days, I can see where Park Hopper would be helpful. You could spend the morning at Animal Kingdom and the afternoon at Hollywood Studios if you knew exactly what you wanted to do at each one. With two days I’d probably pick the two parks I was most excited about and save the others for another trip.
+For two or three days I can see the appeal of Park Hopper. With a short list you could do Animal Kingdom in the morning and Hollywood Studios that afternoon. With two days I’d probably just pick my two favorite parks.
 
 ### Lightning Lanes
 
 We use [Lightning Lanes](https://disneyworld.disney.go.com/lightning-lane-passes/) for a couple of reasons. One is pretty obvious. How much of my day am I willing to spend in line for TRON or Guardians of the Galaxy?
 
-The other is how important a ride is to somebody in our group. Mickey & Minnie’s Runaway Railway is Luca’s favorite. Having a time on the calendar when we knew we could ride it with him without a long wait was worth a lot to us. And that left us plenty of time to go back and ride it again.
+The other is how much a ride matters to somebody. Mickey & Minnie’s Runaway Railway is Luca’s favorite. Booking a time meant a short wait and plenty of time to ride it again.
 
 ### Dining reservations
 
 If there’s somewhere you really want to eat, try to [make a reservation](https://disneyworld.disney.go.com/dining/) early. If you missed it, don’t panic. People change their plans all the time.
 
-I used [MouseDining](https://mousedining.com/) on our last trip. You tell them where you want to eat, how many people you have and roughly when you’d like to go. They send you an alert when something opens up and then you go book it with Disney. You’ll want to move pretty quickly when you get that notification.
+I gave [MouseDining](https://mousedining.com/) our party size, restaurants and rough times. They send an alert when a table opens up. Move quickly and book it directly with Disney.
 
 We ended up getting everything we were looking for. I was even able to get multiple reservations at [The Beak and Barrel](https://disneyworld.disney.go.com/dining/magic-kingdom/beak-barrel/) when it was the new lounge everybody was trying to get into.
 
@@ -76,7 +74,7 @@ We ended up getting everything we were looking for. I was even able to get multi
 
 I hear people say this is a half-day park all the time. I have no idea how y’all are getting out of here by lunch.
 
-Having spent some time in Africa and Asia, I was really impressed with how much walking around those parts of the park reminded me of being there. I could spend a good bit of the day wandering in and out of the shops and trying things to eat. And on top of everything else, it’s a really great zoo.
+Having spent time in Africa and Asia, I was impressed by how familiar those parts of the park felt. I could spend hours exploring the shops and trying the food. And it’s a great zoo.
 
 ### The animals and shows
 
@@ -91,13 +89,13 @@ I’d make time for [Festival of the Lion King](https://disneyworld.disney.go.co
 
 This was one of the first places on our first trip where I remember thinking, “Oh my gosh, this is a whole different level of theme park.” Even walking around under the trees and past the waterfalls is an experience.
 
-I don’t love heights, so I was a little nervous about [Avatar Flight of Passage](https://disneyworld.disney.go.com/attractions/animal-kingdom/avatar-flight-of-passage/). You’re flying around Pandora on the back of a banshee and at some point you realize you can feel it *breathing* against your legs. Between that and what you’re seeing in 3D, for a few minutes you really do feel like you’re in the movie. If you haven’t seen it, you’ll probably want to when you get home.
+I’m nervous about heights, but I loved [Avatar Flight of Passage](https://disneyworld.disney.go.com/attractions/animal-kingdom/avatar-flight-of-passage/). Flying over Pandora in 3D, you can feel the banshee *breathing* against your legs. For a few minutes you’re in the movie. If you haven’t seen it, you’ll want to.
 
 **Na’vi River Journey** is a much calmer boat ride and it’s absolutely beautiful. There’s so much to look at along the way.
 
 ### Over in Asia
 
-**Expedition Everest** is one of those rides where I love the line. By the time you’ve made your way through all the little details of an expedition through Nepal and the Himalayas, you’re already there in your head. And then the coaster itself is so good.
+I even love the line for **Expedition Everest**. All the little details of an expedition through Nepal put you in the Himalayas before you get on the coaster. And the ride is so good.
 
 **Kali River Rapids** is tucked away over here too. It’s a lot of fun. Plan on getting wet.
 
@@ -120,11 +118,11 @@ And I’m always up for a Dole Whip.
 
 If you’ve ever wanted to walk around inside a Star Wars movie, that’s pretty much how I’d describe [Galaxy’s Edge](https://disneyworld.disney.go.com/destinations/hollywood-studios/star-wars-galaxys-edge/). Even if you’re only mildly interested in Star Wars I think you’ll get a kick out of it.
 
-If you only have time for one ride here, **Rise of the Resistance** is the one. I’d hate to tell you much more about it ahead of time. **Millennium Falcon: Smugglers Run** is a lot of fun, too. Give yourself some time to hang out and take pictures by the Falcon.
+If you only ride one, make it **Rise of the Resistance**. I’ll leave it at that. **Millennium Falcon: Smugglers Run** is a lot of fun, too. Take a few pictures by the Falcon.
 
-Walk through the little shops and look at all the things for sale from around the galaxy. You can build your own lightsaber at Savi’s Workshop or a droid at Droid Depot. Meeting BB-8 was a lot of fun. His old spot at Launch Bay has closed, so check the app to see which characters are out the day you’re there.
+Browse the shops, build a lightsaber at Savi’s Workshop or a droid at Droid Depot. We loved meeting BB-8. His old spot at Launch Bay closed, so check the app for that day’s characters.
 
-The **Ronto Wrap** at [Ronto Roasters](https://disneyworld.disney.go.com/dining/hollywood-studios/ronto-roasters/) is one of my favorite things to eat here. It’s a bit of a hike to the back of the park first thing in the morning but I’d do it for the Ronto Morning Wrap. The Tatooine Sunset is a really good nonalcoholic option, too.
+I’d hike to the back of the park first thing for a Ronto Morning Wrap at [Ronto Roasters](https://disneyworld.disney.go.com/dining/hollywood-studios/ronto-roasters/). The regular **Ronto Wrap** is a favorite, too. Try the Tatooine Sunset for something nonalcoholic.
 
 Try to get a reservation at [Oga’s Cantina](https://disneyworld.disney.go.com/dining/hollywood-studios/ogas-cantina/). A few drinks we’ve liked are the Yub Nub, The Outer Rim, Dagobah Slug Slinger and Jet Juice.
 
@@ -132,9 +130,9 @@ Elsewhere in the park, I still love **Star Tours**. You never know which combina
 
 ### A couple of rides I thought would scare me a lot more than they did
 
-**Rock ’n’ Roller Coaster** is fast and pretty intense. One thing I didn’t appreciate until I rode it was how much easier it is for me to enjoy a roller coaster indoors. I can handle going upside down a whole lot better when I can’t see how far off the ground I am. We rode the Aerosmith version. [The Muppets have since taken over](https://disneyworld.disney.go.com/attractions/hollywood-studios/rock-and-roller-coaster-starring-muppets/).
+**Rock ’n’ Roller Coaster** is fast and intense. Turns out I handle going upside down a lot better indoors where I can’t see how far off the ground I am. We rode the Aerosmith version. [The Muppets have since taken over](https://disneyworld.disney.go.com/attractions/hollywood-studios/rock-and-roller-coaster-starring-muppets/).
 
-**The Twilight Zone Tower of Terror** might be an even better example. By the time you’ve walked through that creepy old hotel, watched the Twilight Zone introduction and felt your elevator start moving *through* the hotel, you’ve already had a pretty incredible ride. And you haven’t even gotten to the drop yet. If you’ve written this one off because you don’t like drop rides, I’d give it a shot.
+Give **The Twilight Zone Tower of Terror** a shot even if you hate drops. Between the creepy hotel, the Twilight Zone intro and the elevator moving *through* the hotel, you’ve had an incredible ride before the first drop.
 
 ### With the boys
 
@@ -159,7 +157,7 @@ I haven’t made it to The Hollywood Brown Derby yet. I’d love to sit out at t
 
 ### How I’d end the day
 
-Stay for [Fantasmic!](https://disneyworld.disney.go.com/entertainment/hollywood-studios/fantasmic/). It’s such a fun way to wrap up a day at Hollywood Studios. One thing I hadn’t taken into consideration when we picked our seats was which way the wind was blowing. On a cold night you’ll be very interested in where all that water they’re spraying into the air ends up.
+Stay for [Fantasmic!](https://disneyworld.disney.go.com/entertainment/hollywood-studios/fantasmic/). On a cold night check which way the wind’s blowing before you pick a seat. You’ll be very interested in where all that water they’re spraying ends up.
 
 ## EPCOT
 
@@ -167,13 +165,13 @@ EPCOT was probably our worst day at Disney World in 2024. It was hot, we left th
 
 In 2026 Luca and I took a break in the middle of the afternoon, did a tour of some greenhouses and went shopping for caramel. We had a much better day.
 
-Of the four parks, this is probably the one where I’d put the most thought into what your kids are going to enjoy. It’s also one of the first places I’d go if I had a day at Disney World by myself or with another adult. I could easily spend an hour wandering around each country in World Showcase. You can see where the scheduling issues come in.
+I’d give the most thought here to what your kids will enjoy. It’s also one of the first parks I’d visit solo or with another adult. I could spend an hour in each country in World Showcase. You can see the scheduling problem.
 
 ### Living with the Land
 
-One of my favorite things about EPCOT is that you get a little glimpse of what people a few decades ago thought the future was going to look like. I love that about [Living with the Land](https://disneyworld.disney.go.com/attractions/epcot/living-with-the-land/). It’s a slow boat ride through the history of farming and then all of a sudden you’re floating through actual working greenhouses.
+[Living with the Land](https://disneyworld.disney.go.com/attractions/epcot/living-with-the-land/) is a glimpse of what people a few decades ago thought the future would look like. A slow boat ride through the history of farming takes you right through working greenhouses.
 
-On our first trip, Luca got all the way to the front of the line and decided he didn’t want to get on the boat. We’d been giving him the option to ride things throughout the trip and letting him sit them out if he wanted to. A cast member came over a few times while he was watching the boats go by, explained how it worked and told him whenever he was ready she’d get him the best seat on the boat.
+On our first trip Luca got to the front of the line and decided to sit this one out. As he watched the boats go by, a cast member kept coming over to explain the ride. Whenever he was ready, she’d get him the best seat on the boat.
 
 A few minutes later he decided he was ready. She took his hand, introduced everybody to her friend Luca and told them how brave he was being. The cast members started cheering for him, then the people in line joined in. They put him on the front row and kept cheering until the boat was out of sight.
 
@@ -181,11 +179,9 @@ When he got back they had a captain’s hat waiting for him and made him honorar
 
 Two years later, while some of our friends were riding Gran Fiesta Tour in Mexico, Luca and I were walking around inside those same greenhouses on the [Behind the Seeds tour](https://disneyworld.disney.go.com/events-tours/epcot/enchanting-extras-collection/behind-the-seeds/).
 
-If you like Living with the Land at all, I’d spring for the tour. We checked in downstairs in The Land pavilion near the ride, walked down a hallway and came out *in the ride*. You’re standing there looking at all the people going by in the boats and they’re looking right back at you.
+If you like Living with the Land, spring for the tour. We checked in downstairs by the ride in The Land pavilion, walked down a hallway and came out *in the ride*. The people floating by are looking right back at you.
 
-We got to walk through the fish farm, see how the aquaponics work and get a good look at the tracks they grow some of the hanging plants on. There’s a whole room where they raise beneficial insects. We even got to taste a little of what they’d grown. I’m pretty sure we had cucumbers.
-
-They introduced us to one plant by name and had us each come over and touch it. Its little leaves folded up as soon as you touched it. I wish I could remember its name.
+We saw the fish farm, aquaponics, hanging plant tracks and a room where they raise beneficial insects. We even tasted some of the produce. Cucumbers, I think. They introduced us to one plant by name and its leaves folded up when we touched it. I wish I remembered its name.
 
 ### A few more things to do with kids
 
@@ -195,15 +191,15 @@ They introduced us to one plant by name and had us each come over and touch it. 
 
 ### Rides I’d go back for
 
-[Guardians of the Galaxy: Cosmic Rewind](https://disneyworld.disney.go.com/attractions/epcot/guardians-of-the-galaxy-cosmic-rewind/) is one of the most fun roller coasters I’ve ever ridden. We rode it twice on our first trip and again on our second. The story feels a little like somebody finished building the coaster and remembered they needed to come up with a reason for us to be on it. I’m fine with that. I’d happily get right back in line.
+[Guardians of the Galaxy: Cosmic Rewind](https://disneyworld.disney.go.com/attractions/epcot/guardians-of-the-galaxy-cosmic-rewind/) is one of the most fun coasters I’ve ridden. Twice our first trip and again our second. The story feels like somebody finished the coaster and remembered they needed a reason for us to be on it. I’d happily get right back in line.
 
-[Remy’s Ratatouille Adventure](https://disneyworld.disney.go.com/attractions/epcot/remys-ratatouille-adventure/) in France is right up there with Mickey & Minnie’s Runaway Railway for me. You really do feel like you’ve shrunk down to the size of a rat and you’re trying to get across a busy kitchen. I’m usually pretty indifferent about 3D, but I actually liked it on this one when we rode it.
+[Remy’s Ratatouille Adventure](https://disneyworld.disney.go.com/attractions/epcot/remys-ratatouille-adventure/) in France is right up there with Mickey & Minnie’s Runaway Railway. I’m usually indifferent about 3D, but I loved feeling like a tiny rat racing across a busy kitchen.
 
 I was a little scared of **Soarin’** the first time we went. Turns out I really enjoy flying as long as I’m inside a building at Disney World. **Test Track** is a lot of fun, too. Somehow we’ve made it through two trips without ever riding Spaceship Earth.
 
 ### World Showcase
 
-I think of EPCOT in two halves. There’s World Showcase and then there’s everything else. Give yourself a good chunk of the day to walk around the lagoon and see what you find when you wander a little farther back into each country. I especially enjoyed China, Japan and France.
+Set aside a good chunk of the day to walk the lagoon. Wander farther back into each country, especially China, Japan and France.
 
 - **Mexico** — We got nachos and a margarita outside by the water at [La Cantina de San Angel](https://disneyworld.disney.go.com/dining/epcot/cantina-de-san-angel/). I’d do that again. Gran Fiesta Tour is still on my list.
 - **China** — I really liked the egg rolls here.
@@ -221,7 +217,7 @@ I’d stay for [Luminous The Symphony of Us](https://disneyworld.disney.go.com/e
 
 ### Still on my EPCOT wish list
 
-I keep a running list of things I want to try at Disney World. Every time I look at the EPCOT section I’m reminded how unreasonable my expectations are for the number of meals I can eat in a day. I haven’t tried these yet, so check the menus before you go looking for any of them.
+My EPCOT wish list says a lot about how many meals I think I can eat in a day. I haven’t tried these yet, so check the menus before you go.
 
 - **Morocco** — [Spice Road Table](https://disneyworld.disney.go.com/dining/epcot/spice-road-table/) is the one I keep missing. Hummus fries, spicy peri-peri shrimp and a blood orange mimosa.
 - **The American Adventure** — I can’t believe I still haven’t gotten a turkey leg. I’d start at Fife & Drum Tavern with one of those and a Blue Moon. I’ve also got a funnel cake on my list and most of the menu at Regal Eagle Smokehouse, particularly the smoked chicken, Memphis ribs, burnt ends fries and onion rings.
@@ -235,23 +231,23 @@ Outside World Showcase, I’ve got my eye on the deviled eggs, hoisin pork belly
 
 ## Magic Kingdom
 
-Every time we come across the water on the boat from Wilderness Lodge, get off and walk out onto Main Street, I get it all over again. There’s the train, Mickey and Minnie, the castle at the end of the street. This is what I pictured when I thought about going to Disney World.
+Every time we step off the Wilderness Lodge boat and walk onto Main Street, I get it all over again. The train, Mickey and Minnie, the castle at the end of the street. Exactly what I pictured.
 
 You could spend a good bit of time right here before you ever got on a ride. Browse the Emporium, get your name embroidered on something or go get a haircut at Harmony Barber Shop.
 
 ### Adventureland
 
-**Pirates of the Caribbean** is one of my favorite rides in any of the parks. I love how completely you get lost in that world for a few minutes. **Jungle Cruise** is old and kitschy and made me laugh, which is pretty much exactly what I was hoping for.
+I love getting lost in **Pirates of the Caribbean**. One of my favorites in any park. **Jungle Cruise** is old and kitschy and made me laugh. Exactly what I hoped for.
 
-Milo and I finally got to see **Walt Disney’s Enchanted Tiki Room** in 2026. I loved getting to see some of those early ideas about what you could do with animatronics. And we’ve climbed the **Swiss Family Treehouse** on both trips. Luca’s always loved it and this time Milo was just as into it.
+Milo and I finally saw **Walt Disney’s Enchanted Tiki Room** in 2026. I loved seeing those early animatronics. We’ve climbed the **Swiss Family Treehouse** both trips. This time Milo loved it as much as Luca.
 
 ### Frontierland
 
-I think Paris has the best **Big Thunder Mountain Railroad**, but I love this one too. It was closed during our 2026 trip. We did get to take Milo on **Tiana’s Bayou Adventure** for the first time. I’d never ridden Splash Mountain so the whole thing was new to me. We had a great time, got a lot less wet than I expected and now I want to go back and see it all lit up at night.
+Paris has my favorite **Big Thunder Mountain Railroad**, but I love this one, too. It was closed on our 2026 trip. We took Milo on **Tiana’s Bayou Adventure** for the first time. I’d never ridden Splash Mountain either. We had a blast, stayed surprisingly dry and now I want to ride at night.
 
 ### Liberty Square
 
-I understood the whole cult following around **Haunted Mansion** about five minutes into riding it. I try to ride it a couple of times every trip so I can pay attention to different things each time. I love that somebody at Disney got to dream up this whole world specifically for a ride.
+Five minutes into **Haunted Mansion** I understood the cult following. Somebody got to dream up this whole world for one ride. I go back a couple of times each trip to catch different details.
 
 I didn’t anticipate how much time I’d spend back home reading about the Imagineers who built it, watching old movies like *House on Haunted Hill* and *The Haunting* and generally rediscovering how much I love fun, spooky stuff. By October of that first year I had a whole [October Spook Club](https://letterboxd.com/joshferrara/list/october-spook-club/) going.
 
@@ -268,11 +264,11 @@ I didn’t anticipate how much time I’d spend back home reading about the Imag
 
 [TRON Lightcycle / Run](https://disneyworld.disney.go.com/attractions/magic-kingdom/tron-lightcycle-run/) might be my favorite roller coaster anywhere. Before that first trip to Disney World I’d have had a hard time imagining myself having a favorite roller coaster.
 
-It starts with the music you can hear outside the pavilion. You get a little closer, watch the bikes come flying by, work your way through the different rooms in the queue and by the time you get on your bike the whole place feels electric. I know people wish the ride was longer. From the second you launch I don’t think I have time to think about anything else.
+The music starts outside the pavilion. You watch bikes fly by, wind through the rooms in the queue and by the time you get on your bike the place feels electric. People wish it were longer. Once we launch I can’t think about anything else.
 
 I’ve ridden it during the day and at night. **Ride it after dark if you can.**
 
-**Space Mountain** is probably the best explanation I can give you for how I ended up loving roller coasters despite my feelings about heights. Put me in the dark and I’m having a great time. I’m also convinced we’re going about twice as fast as we actually are. You can feel every bit of that old track and I still love the effects. If you’ve ridden the one in Anaheim where you sit side by side, here you sit one behind the other.
+**Space Mountain** explains how I fell in love with coasters despite my feelings about heights. Put me in the dark and I’m convinced we’re going twice as fast. You feel every bit of that old track and I still love the effects. You sit single file here, side by side in Anaheim.
 
 We spent a good bit of our last trip trying to convince Luca to ride the [PeopleMover](https://disneyworld.disney.go.com/attractions/magic-kingdom/tomorrowland-transit-authority-peoplemover/). On our last day he finally got on, turned around and asked us, “Why did no one tell me it was this good?”
 
@@ -301,9 +297,9 @@ And at some point you’ve got to get a churro. I don’t think it counts as a D
 
 ### The Beak and Barrel
 
-If you’ve been to Trader Sam’s, imagine putting that whole crew in charge of a pirate tavern. That’ll give you a pretty good idea of what to expect at [The Beak and Barrel](https://disneyworld.disney.go.com/dining/magic-kingdom/beak-barrel/). Somebody orders a drink, the bartender yells something, the lights change and all of a sudden you’re chanting along with everybody else in the room. Between that and the animatronics, I spent a good bit of our time in there looking around to see what was going to happen next.
+Imagine the Trader Sam’s crew running a pirate tavern. That’s [The Beak and Barrel](https://disneyworld.disney.go.com/dining/magic-kingdom/beak-barrel/). Somebody orders a drink, the bartender yells, the lights change and suddenly you’re chanting along with the whole room. I kept watching the animatronics to see what would happen next.
 
-We really liked the little chipotle chicken pockets. Between us we tried three or four drinks and I liked all of them. If you’re picking one, I’d get the **Plunderer’s Punch**. It came in a pirate skull mug that was cool enough that Josh and I each ended up taking one home.
+Get the chipotle chicken pockets. I liked all three or four drinks we tried, but I’d pick **Plunderer’s Punch**. Josh and I each took home the pirate skull mug.
 
 ### Skipper Canteen
 
@@ -311,13 +307,13 @@ If you’ve ever wondered what it would be like to have your Jungle Cruise skipp
 
 I love all the little details in the dining rooms. It feels like you’re eating in a museum full of things the skippers brought home from their travels.
 
-The appetizer we kept ordering was the Mess Hall Fried Rice. It had chili-garlic shrimp on top of pork fried rice and I think we ended up ordering two or three more of them for the table. If you see it on the menu, save yourself some time and start with a couple. I really liked the char siu pork and the Jungle Bird, too.
+Start with a couple orders of Mess Hall Fried Rice if it’s on the menu. Chili-garlic shrimp over pork fried rice. I think we ordered it two or three more times. I loved the char siu pork and the Jungle Bird, too.
 
 ### Where to watch the fireworks
 
 On our last trip we caught [Disney Starlight: Dream the Night Away](https://disneyworld.disney.go.com/entertainment/magic-kingdom/starlight-dream-night-away-parade/) and stayed put for the fireworks. It was our first time seeing a nighttime parade like that and I’d do that again.
 
-We like to be on Main Street, a little ways back from the hub, looking straight down the street at the castle. You’ve got some wiggle room to the left or right. The big thing is lining it up so the fireworks go off right behind the castle. I’d give yourself at least 30 minutes to find a spot. If we’re being picky about where we want to stand, I’d give it 45 minutes to an hour.
+Stand on Main Street a little back from the hub, lined up so the fireworks go off right behind the castle. A little left or right is fine. Allow at least 30 minutes to find a spot, 45 to 60 if you’re picky like we are.
 
 We saw [Happily Ever After](https://disneyworld.disney.go.com/entertainment/magic-kingdom/happily-ever-after-fireworks/) both Magic Kingdom days on our first trip. We still pull it up on YouTube at home sometimes. I cry every time.
 
@@ -325,13 +321,13 @@ We saw [Happily Ever After](https://disneyworld.disney.go.com/entertainment/magi
 
 I love seeing what’s changed for the boys between trips. Something we couldn’t talk one of them into riding last time is suddenly the thing he wants to show us. I’m starting to understand why people keep bringing their kids back year after year.
 
-And I could spend all day paying attention to the music changing as you walk from one land to the next, where they put the trash cans, how they manage to keep that many strollers out of everybody’s way. I realize I’m recommending you go to Disney World and look at the trash cans. But I get a lot of enjoyment out of seeing how much thought went into all the little things that make it so easy to spend a day here.
+I love noticing the music change between lands, where they put trash cans and how they keep that many strollers out of everybody’s way. Yes, I’m recommending you go to Disney World and look at the trash cans. I love seeing how much thought goes into making a day here feel easy.
 
 Then we get to watch the fireworks over the castle, grab a chili dog and get on a boat back to Wilderness Lodge. That’s pretty much exactly how I want a trip to Disney World to end.
 
 ## Disney Springs
 
-My favorite time to go to Disney Springs is the afternoon we fly in. Drop the bags at the hotel, go walk around for a couple of hours, eat dinner and head back to the room. It’s a fun way to feel like you’re already at Disney before you’ve set foot in a park.
+We like going the afternoon we fly in. Drop the bags at the hotel, wander for a couple of hours and grab dinner. You already feel like you’re at Disney before you’ve set foot in a park.
 
 It’s also a good way to spend part of a rest day. I wouldn’t set aside a whole day for it, and if we went a whole trip without making it over there I’d be fine.
 
@@ -358,15 +354,15 @@ World of Disney is great for souvenirs. I like Disney’s Days of Christmas, too
 
 ### Wilderness Lodge
 
-I love sitting outside at [Geyser Point Bar & Grill](https://disneyworld.disney.go.com/dining/wilderness-lodge-resort/geyser-point/). We also got a lot of mileage out of ordering food from our room on the Disney app and having one of us run downstairs to pick it up. Especially helpful for coffee and breakfast before everybody’s ready to leave the room, or a snack when we got back at night.
+I love sitting outside at [Geyser Point Bar & Grill](https://disneyworld.disney.go.com/dining/wilderness-lodge-resort/geyser-point/). For coffee and breakfast before everybody’s ready or a late snack, we’d order from our room on the Disney app and send somebody downstairs for pickup.
 
 ### The Polynesian
 
-[Trader Sam’s Grog Grotto](https://disneyworld.disney.go.com/dining/polynesian-resort/trader-sams-grog-grotto/) is one of my favorite things at Disney World. Period. If you can’t get in, or it’s a particularly pretty afternoon, I really like sitting outside on the Tiki Terrace. You can get a lot of the same drinks out there. But if you’ve got a shot at getting a seat inside, please do it. Being in that little room when somebody orders a drink and the whole place comes to life is half the fun.
+[Trader Sam’s Grog Grotto](https://disneyworld.disney.go.com/dining/polynesian-resort/trader-sams-grog-grotto/) is one of my favorite things at Disney World. Period. Get inside if you can. Half the fun is watching the room come to life when somebody orders a drink. On a pretty afternoon or if you can’t get in, the Tiki Terrace has many of the same drinks.
 
 My picks from the [drink menu](https://disneyworld.disney.go.com/dining/polynesian-resort/trader-sams-tiki-terrace/menus/lounge/) are the Hippopoto-Mai-Tai, Krakatoa Punch and Tiki Tiki Tiki Tiki Tiki Rum.
 
-I’d make a breakfast reservation at [Kona Cafe](https://disneyworld.disney.go.com/dining/polynesian-resort/kona-cafe/). At the very least get the Tonga Toast. If you don’t have time to sit down for breakfast, you can pick up the banana-stuffed French toast at [Capt. Cook’s](https://disneyworld.disney.go.com/dining/polynesian-resort/capt-cooks/menus/breakfast/). And get the POG juice. It’s passion fruit, orange and guava and it’s delicious.
+Book breakfast at [Kona Cafe](https://disneyworld.disney.go.com/dining/polynesian-resort/kona-cafe/) or grab Tonga Toast, the banana-stuffed French toast, at [Capt. Cook’s](https://disneyworld.disney.go.com/dining/polynesian-resort/capt-cooks/menus/breakfast/). Get the POG juice, too. Passion fruit, orange and guava. So good.
 
 Some of my family go to ’Ohana every year. I’ve yet to make it over there for a meal, but I’d love to go.
 
@@ -382,9 +378,9 @@ I’ve gotten the steak a couple of times. I also love the sushi, particularly a
 
 ### From the airport
 
-In 2024 all six of us landed in Orlando together. We booked a private shuttle through [Mears](https://www.mearstransportation.com/). They met us at baggage claim, helped with the luggage and walked us downstairs to the vehicle, away from all the traffic at the curb. It was more expensive than the shared bus we looked at, but splitting it between two families made a lot of sense.
+All six of us landed together in 2024. [Mears](https://www.mearstransportation.com/) met us at baggage claim, helped with luggage and walked us downstairs past the curbside crowds to our private shuttle. Pricier than the shared bus, but worth splitting between two families.
 
-In 2026 it was just the four of us arriving together. We took an Uber both ways and brought a travel restraint for Milo. I’d do that again with a group our size. Unless you’re planning to spend some time off property, I have no idea what we’d have done with a rental car all week.
+In 2026 the four of us took Uber both ways with a travel restraint for Milo. I’d do that again. Unless you’re going off property I’d skip the rental car.
 
 ### Once you’re there
 
@@ -400,13 +396,13 @@ If you’re going to another resort for dinner, look up the route before you dec
 
 One afternoon Luca and I were ready for a break and it looked like the quickest way back to Wilderness Lodge was to walk out the back of EPCOT through International Gateway and catch a ride from [the BoardWalk](https://disneyworld.disney.go.com/destinations/boardwalk/).
 
-We liked the walk enough that we took everybody back that way at the end of the night. By then the shops were all lit up, there was music playing and people were out performing along the water. I’m glad we got to see it both ways.
+That night we took everybody back the same way. The shops were lit up and musicians and performers were out along the water. I’m glad we saw it both ways.
 
-We ordered a [Minnie Van through Lyft](https://disneyworld.disney.go.com/minnie-van/) from there. All six of us fit, our driver was fantastic and the boys got to watch Disney shows on the little screens in the car. It’s a splurge. At the end of a long park day with six people headed to the same place, I’d happily do it again.
+We booked a [Minnie Van through Lyft](https://disneyworld.disney.go.com/minnie-van/). All six of us fit, the driver was fantastic and the boys watched Disney shows on little screens. A splurge I’d happily repeat after a long park day.
 
 ## Disney World with kids
 
-The thing that made the biggest difference for Luca on our second trip was knowing *ahead of time* that he was going to get a break. Around 2 or 3 in the afternoon we’d head back to the resort and give him an hour to rest or take a nap. He’d be ready to go again and we all had a much better shot at enjoying the evening.
+What helped Luca most was knowing *ahead of time* he’d get a break. Around 2 or 3 we’d head back to the resort for an hour of rest or a nap. We all had a better shot at enjoying the evening.
 
 I’d also leave room for a whole day off between park days if you can. We put a lot of thought into picking a hotel we’d love. It’s nice to be there occasionally while we’re awake.
 
@@ -414,13 +410,13 @@ I’d also leave room for a whole day off between park days if you can. We put a
 
 Our boys were 6 and 9 on our last trip and we still rented a double stroller. We used [Kingdom Strollers](https://www.kingdomstrollers.com/) both times and arranged to meet them at the resort for delivery and pickup.
 
-I liked theirs better than the [park rentals](https://disneyworld.disney.go.com/guest-services/stroller-rentals/), but the big selling point for me was getting to keep it when we left the park. At the end of the night, the walk from the gate to the bus stop is exactly when I want to have a stroller.
+I preferred theirs to the [park rentals](https://disneyworld.disney.go.com/guest-services/stroller-rentals/) because we could take it with us. The walk from the gate to the bus stop at night is exactly when I want a stroller.
 
 Practice folding it before you get to the bus stop. You’ll need to fold it up for the bus. On some of the bigger boats we’ve been able to roll it right on.
 
 ### What goes in the backpack
 
-Get a bag that zips all the way shut and slides easily in and out of the basket under the stroller. It’s a lot easier to grab one bag and fold up the stroller than it is to gather up 15 loose things while everybody’s waiting to get on the bus.
+Bring one bag that zips shut and slides out of the stroller basket. Nobody wants to gather up 15 loose things to fold the stroller while everybody’s waiting for the bus.
 
 - A battery pack and a charging cable for your phone.
 - Hand wipes, sunscreen and a couple of Ziploc bags for the half a churro somebody’s going to want again in 20 minutes.
@@ -434,7 +430,7 @@ Wear comfortable shoes. Even the kids in the stroller are going to do a good bit
 
 We’ve gotten pretty comfortable splitting up for a little while. One of us can go do something a kid is excited about while the others go ride something he’d be perfectly happy to skip.
 
-Ask a cast member at the entrance about [Rider Switch](https://disneyworld.disney.go.com/guest-services/accessing-attractions-queues/) before anybody gets in line. Where it’s available, you check in together and one adult can stay out with the kid who isn’t riding. When the first group gets back, the adults trade places and the one who waited gets to ride without doing the whole standby wait again.
+Ask about [Rider Switch](https://disneyworld.disney.go.com/guest-services/accessing-attractions-queues/) at the entrance before getting in line. Where available, check in together. One adult stays with the child who’s sitting out, then trades places with a returning adult and rides without repeating the full standby wait.
 
 [Disability Access Service](https://disneyworld.disney.go.com/guest-services/disability-access-service/) was a big help for our family. If someone in your group has trouble waiting in a conventional queue, I’d read through Disney’s accessibility options before the trip. For guests who qualify, DAS lets you request a return time comparable to the standby wait and spend that time elsewhere.
 

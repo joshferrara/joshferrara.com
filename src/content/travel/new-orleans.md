@@ -14,13 +14,9 @@ photos:
 lastUpdated: 2026-12-16
 ---
 
-I’ve never lived in New Orleans, but I grew up about 60 miles up the road in Baton Rouge. We’d go down there every now and then when I was a kid. Once I was old enough to start going to concerts, it was a different story. New Orleans got a lot more shows than Baton Rouge, and I can’t tell you how many nights I spent at the House of Blues on Decatur with my dad or a group of friends.
+Growing up 60 miles up the road in Baton Rouge, I went from the occasional family trip to New Orleans to spending more nights than I can count at the House of Blues on Decatur with my dad or friends.
 
-When Gabi and I started dating, we’d drive down for a show, make a dinner reservation somewhere fun, or go spend a Saturday walking around. I think New Orleans was the first place we realized how much we loved being in a city. We could spend a whole day downtown walking from one place to the next or hopping on a streetcar.
-
-A few years later we got engaged in Jackson Square in front of St. Louis Cathedral. And then we got married at the Audubon Zoo.
-
-For my money, the three great cities in the US are New York, San Francisco and New Orleans. I can’t think of another place in the country quite like any of those three.
+When Gabi and I started dating, we’d drive down for dinner, a show or a Saturday wandering downtown on foot and by streetcar. I think it’s where we realized how much we loved being in a city. A few years later we got engaged in Jackson Square in front of St. Louis Cathedral and married at the Audubon Zoo. For my money, the three great cities in the US are New York, San Francisco and New Orleans. I can’t think of another place in the country quite like any of those three.
 
 ## One weekend in New Orleans
 
@@ -38,7 +34,7 @@ Head back to the hotel, get dressed up a little and go to Arnaud’s. Afterwards
 
 ### Sunday
 
-Start at Molly’s Rise and Shine or Mother’s, then spend some time browsing the galleries in the French Quarter. This is probably when I’d talk you into getting in an Uber and going over to [Parkway](#sandwiches) for a po’ boy. If you’ve got a dinner reservation that night, split the Surf & Turf. You’ll be glad you did.
+Start at Molly’s Rise and Shine or Mother’s, browse the galleries in the Quarter, then grab an Uber to [Parkway](#sandwiches) for a po’ boy. If you’ve got dinner plans, split the Surf & Turf. You’ll be glad you did.
 
 At some point over the weekend you’re going to be walking down the street and hear a band playing through the open windows of a bar. If you like what you hear, go in and hang out for a little while. That’s why I’d leave some room on the calendar.
 
@@ -158,33 +154,29 @@ If you do rent a car, check what your hotel charges for valet. Otherwise, be pre
 
 ## When to visit
 
-**December is one of my favorite times to be in New Orleans.** Going down around Christmas has become a bit of a tradition for our family. If you can spend a night at the Roosevelt, do it. Even if you’re staying somewhere else, walk through the lobby to see the decorations. Then spend an evening at [Celebration in the Oaks](https://neworleanscitypark.org/event/celebration-in-the-oaks/) in City Park.
+**December is one of my favorite times to be in New Orleans.** It’s a family tradition now. Stay a night at the Roosevelt if you can, or at least walk through the lobby for the decorations. Spend an evening at [Celebration in the Oaks](https://neworleanscitypark.org/event/celebration-in-the-oaks/) in City Park.
 
 From May through the end of September, I promise it’s more humid than you’re expecting. It’s hard to plan a full day of walking around when it’s that hot. And I wouldn’t be the least bit surprised if it’s still warm on Halloween.
 
 ### Reservations
 
-If there’s a nicer restaurant you’re excited about, I’d make a reservation as soon as you have your dates. But some of the longest lines you’ll see are for a sandwich at Francolini’s or Turkey and the Wolf. Give yourself some time, especially if you’ve got plans right after lunch. Same goes for breakfast at Bearcat.
+Book the nicer dinners as soon as you have dates. Some of the longest waits are for sandwiches at Francolini’s or Turkey and the Wolf, or breakfast at Bearcat. Leave yourself some room afterward.
 
 ### Mardi Gras
 
-I’m hardly a Mardi Gras expert, but I’d start with the [parade schedule and routes](https://www.mardigrasneworleans.com/parades/) and then pick a hotel within walking distance of the parades you want to see. It’s amazing how hard it can be to get across town when there’s a parade running through the middle of it.
+Start with the [parade schedule and routes](https://www.mardigrasneworleans.com/parades/). Stay within walking distance of your favorites. Getting across town during a parade is a mess.
 
-There are parades for weeks leading up to Mardi Gras. Some run in the morning, some in the afternoon, and some of the most fun ones are at night with lights and music. Each krewe has its own history and traditions. You’ve got some very traditional parades and then you’ve got the [Intergalactic Krewe of Chewbacchus](https://chewbacchus.org/), where you’ll see people walking down the street dressed as their favorite Star Wars characters.
+Parades run morning, afternoon and night for weeks. I love the lights and music at night. Each krewe has its own traditions, right down to the Star Wars costumes at the [Intergalactic Krewe of Chewbacchus](https://chewbacchus.org/).
 
-Make yourself a costume, or at least a ridiculous hat. And one really great catch can be a lot more exciting than going home with a whole bag of beads. The things the krewes hand out or toss to the crowd are called throws.
+Make yourself a costume, or at least a ridiculous hat. The things krewes toss to the crowd are called throws. One great catch beats a whole bag of beads.
 
-You’ll see plenty of people walking around with drinks, especially on Bourbon Street. But if your only frame of reference for Mardi Gras is what you’ve seen on TV, I think you’ll be surprised at how much else there is to it.
-
-It’s usually a pretty nice time of year to be outside, too. The tradeoff is that hotels and restaurants fill up. If your main goal is to work your way through a list of restaurants and see the sights, I’d pick another weekend.
+There’s plenty of drinking, especially on Bourbon Street, but TV leaves out a lot of the fun. It’s usually great weather to be outside. Hotels and restaurants fill up, so if you’re coming for the food and sightseeing I’d pick another weekend.
 
 ### Festivals
 
-**[Jazz Fest](https://www.nojazzfest.com/)** is one of the best music festivals in the country. If you’re flying in to see one band, I’d probably tell you to go see them on their own tour. You’ll get a longer set and the whole production. What I love about Jazz Fest is being able to walk from stage to stage, catch a few people I came to see and discover somebody I’ve never heard of.
+**[Jazz Fest](https://www.nojazzfest.com/)** is one of the best music festivals in the country. For one favorite band, you’ll get a longer set and the full production on tour. I love wandering between stages here and discovering somebody I’ve never heard of.
 
-And go hungry. There are people who go to Jazz Fest specifically for the food, and I completely understand why. You can eat some incredible New Orleans food without ever leaving the Fair Grounds.
-
-A few other things I’d keep in mind if you’re going.
+And go hungry. I completely understand the people who come to the Fair Grounds just for the food.
 
 - It can already be pretty warm and humid by Jazz Fest. If it’s been raining, leave your favorite white shoes at home. The Fair Grounds get muddy.
 - I’d be perfectly happy staying downtown or in the Quarter and taking the [Jazz Fest Express](https://www.nojazzfest.com/faq/). If you find a [hotel package](https://www.nojazzfest.com/tickets/) that includes your tickets and transportation, that makes things pretty easy.
