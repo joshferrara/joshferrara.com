@@ -5,6 +5,11 @@ import concert from '../assets/recaps/reunion-show.webp';
 import snow from '../assets/recaps/snow-day.webp';
 import sunset from '../assets/recaps/broadmoor.webp';
 
+import frame2026_899 from '../assets/recaps/2026/899.webp';
+import frame2026_4019 from '../assets/recaps/2026/4019.webp';
+import frame2026_3813 from '../assets/recaps/2026/3813.webp';
+import frame2026_4220 from '../assets/recaps/2026/4220.webp';
+import frame2026_6208 from '../assets/recaps/2026/6208.webp';
 import frame2024_37 from '../assets/recaps/recap-2024-37.webp';
 import frame2024_99 from '../assets/recaps/recap-2024-99.webp';
 import frame2024_86 from '../assets/recaps/recap-2024-86.webp';
@@ -27,11 +32,39 @@ export interface Frame {
   alt: string;
   story: string;
   focus: string;
+  thumbFocus?: string;
 }
 
 // The story IDs come from the corresponding MDX headings, including the
 // double hyphens where an ampersand is removed from the heading.
 export const cameraRolls: Partial<Record<number, Frame[]>> = {
+  2026: [
+    {
+      image: frame2026_899, caption: 'Magic Kingdom',
+      alt: 'Gabi and Milo in his yellow raincoat at Tiana’s Bayou Adventure',
+      story: 'back-to-disney-world-with-josh--alyssa', focus: '50% 20%', thumbFocus: '50% 20%',
+    },
+    {
+      image: frame2026_4019, caption: 'Swimming with Luca',
+      alt: 'Luca swimming underwater with his arms outstretched',
+      story: 'swimming-with-luca', focus: '50% 70%', thumbFocus: '50% 60%',
+    },
+    {
+      image: frame2026_3813, caption: 'The Broadmoor',
+      alt: 'Mountains reflected in the lake at The Broadmoor',
+      story: 'messenger-cup', focus: '50% 48%',
+    },
+    {
+      image: frame2026_4220, caption: 'Audubon Aquarium',
+      alt: 'Looking up through the glass aquarium tunnel',
+      story: 'the-aquarium-and-insectarium-with-the-boys', focus: '50% 75%', thumbFocus: '50% 75%',
+    },
+    {
+      image: frame2026_6208, caption: 'Luca the artist',
+      alt: 'Luca beaming in front of the art display',
+      story: 'luca-the-artist', focus: '50% 6%', thumbFocus: '50% 6%',
+    },
+  ],
   2024: [
     {
       image: frame2024_37, caption: 'Magic Kingdom',

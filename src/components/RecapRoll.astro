@@ -42,7 +42,7 @@ const Heading = preview ? 'h2' : 'h1';
             aria-label={`Show ${frame.caption}`} data-caption={frame.caption}
             data-link={`${href}#${frame.story}`} data-src={frame.url}
             data-srcset={frame.srcset} data-focus={frame.focus} data-alt={frame.alt}>
-            <img alt="" src={frame.thumb} width="104" height="70" />
+            <img alt="" src={frame.thumb} width="104" height="70" style={{ objectPosition: frame.thumbFocus }} />
           </button>
         ))}
       </div>
