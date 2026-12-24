@@ -42,7 +42,7 @@ const prints = await Promise.all(photos.map(async ({ src, alt }) => ({
         {city.data.region && <p class="city-region">{city.data.region}{city.data.country ? `, ${city.data.country}` : ''}</p>}
         {city.data.lastUpdated && <p class="city-updated">Last updated {city.data.lastUpdated.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long' })}</p>}
       </div>
-      {prints.length > 0 && <MediaGallery strip items={prints} title={city.data.title} />}
+      {prints.length > 0 && <MediaGallery strip items={prints} title={city.data.galleryTitle ?? city.data.title} />}
     </header>
     <div class="guide-intro">
       {isDiscoverable(city) && city.data.map && <TravelMap current={city.id} />}

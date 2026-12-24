@@ -7,6 +7,10 @@ highlights:
   - { label: "Coffee at Equator in Mill Valley", section: "a-saturday-morning-downtown" }
   - { label: "Drive up Mount Tam", section: "mount-tam" }
   - { label: "Watch the sunset at Sam’s in Tiburon", section: "tiburon" }
+photos:
+  - { src: "../../assets/travel/marin-1.webp", alt: "The Golden Gate Bridge from the Marin Headlands" }
+  - { src: "../../assets/travel/marin-2.webp", alt: "Family dinner on the patio at Sam’s Anchor Cafe" }
+  - { src: "../../assets/travel/marin-3.webp", alt: "Sunset over the Pacific at Muir Beach Overlook" }
 lastUpdated: 2026-12-16
 ---
 

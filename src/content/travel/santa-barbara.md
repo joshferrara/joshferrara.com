@@ -7,6 +7,10 @@ highlights:
   - { label: "Stay by the beach at Hotel Milo", section: "where-id-stay" }
   - { label: "Go for a run on Stearns Wharf", section: "a-walk-before-work" }
   - { label: "Breakfast at Chad’s", section: "food-and-drinks" }
+photos:
+  - { src: "../../assets/travel/santa-barbara-1.webp", alt: "Palm trees along the Santa Barbara waterfront path at sunrise" }
+  - { src: "../../assets/travel/santa-barbara-2.webp", alt: "A plate of scallops near the wharf" }
+  - { src: "../../assets/travel/santa-barbara-3.webp", alt: "Looking down at the water between the pilings" }
 lastUpdated: 2026-12-20
 ---
 

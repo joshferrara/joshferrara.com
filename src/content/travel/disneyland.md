@@ -7,6 +7,10 @@ highlights:
   - { label: "Ride Radiator Springs Racers", section: "disney-california-adventure" }
   - { label: "Try Space Mountain", section: "disneyland-park" }
   - { label: "Grab a drink at Trader Sam’s", section: "a-couple-of-things-you-can-do-without-a-park-ticket" }
+photos:
+  - { src: "../../assets/travel/disneyland-1.webp", alt: "Sleeping Beauty Castle under a clear California sky" }
+  - { src: "../../assets/travel/disneyland-2.webp", alt: "Dole Whip under the Adventureland sign" }
+  - { src: "../../assets/travel/disneyland-3.webp", alt: "Lightning McQueen and Mater inside Radiator Springs Racers" }
 lastUpdated: 2026-12-20
 ---
 

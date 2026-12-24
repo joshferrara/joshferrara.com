@@ -8,6 +8,10 @@ highlights:
   - { label: "Get the tomato soup at Bistro Jeanty", section: "yountville" }
   - { label: "Tour the caves at Schramsberg", section: "calistoga" }
   - { label: "Visit Ridge at Lytton Springs", section: "healdsburg--geyserville" }
+photos:
+  - { src: "../../assets/travel/napa-valley-1.webp", alt: "Green grapes on the vine at Ridge Vineyards" }
+  - { src: "../../assets/travel/napa-valley-2.webp", alt: "A couple in the hills of Sonoma County" }
+  - { src: "../../assets/travel/napa-valley-3.webp", alt: "Tomato soup under a puff pastry crust at Bistro Jeanty" }
 lastUpdated: 2026-12-16
 ---
 

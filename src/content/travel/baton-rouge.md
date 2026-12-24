@@ -7,6 +7,10 @@ highlights:
   - { label: "Order the combo plate at Albasha", section: "places-we-keep-going-back-to" }
   - { label: "Catch a game at LSU", section: "things-to-do" }
   - { label: "Finish with beignets at Coffee Call", section: "coffee" }
+photos:
+  - { src: "../../assets/travel/baton-rouge-1.webp", alt: "A couple silhouetted against the sunset by the Mississippi River bridge" }
+  - { src: "../../assets/travel/baton-rouge-2.webp", alt: "Purple and gold in the stands at Tiger Stadium" }
+  - { src: "../../assets/travel/baton-rouge-3.webp", alt: "Beignets and coffee at Coffee Call" }
 lastUpdated: 2026-12-15
 ---
 

@@ -10,7 +10,7 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
 ---
 {media.length > 0 && <div class:list={["gallery", {"photo-strip": strip}]} data-gallery>
   <div class="gallery-preview">
-    {previews.map(({item, index}) => <button type="button" data-view={index} aria-label={`View ${title}, photo ${index + 1}`}><img src={item.thumb ?? photoUrl(item.src ?? '', 720)} alt={item.alt ?? `${title}, photo ${index + 1}`} width="720" height="540" loading="lazy" decoding="async" /></button>)}
+    {previews.map(({item, index}) => <button type="button" class:list={{ portrait: strip && (item.height ?? 0) > (item.width ?? 0) }} data-view={index} aria-label={`View ${title}, photo ${index + 1}`}><img src={item.thumb ?? photoUrl(item.src ?? '', 720)} alt={item.alt ?? `${title}, photo ${index + 1}`} width="720" height="540" loading="lazy" decoding="async" /></button>)}
   </div>
   <button type="button" hidden={strip && media.length <= previews.length} class="gallery-open text-link" data-open data-view={media.length === 1 ? 0 : undefined}>{media.length === 1 ? 'View photo' : `See all ${media.length} photos`}{media.some(i => i.type === 'video' || i.type === 'stream') ? ' & videos' : ''} <span aria-hidden="true">↗</span><span class="sr-only"> from {title}</span></button>
   <dialog aria-labelledby={`${id}-title`} data-dialog>
@@ -130,5 +130,7 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
   .photo-strip .gallery-preview button:nth-child(3) { transform:rotate(-2deg); }
   .photo-strip .gallery-preview button:only-child { width:clamp(150px,18vw,200px); transform:rotate(3deg); }
   .photo-strip .gallery-preview button:only-child img { aspect-ratio:16/9; object-fit:cover; }
+  .photo-strip .gallery-preview button.portrait:only-child { width:120px; }
+  .photo-strip .gallery-preview button.portrait:only-child img { aspect-ratio:3/4; }
   .photo-strip .gallery-preview button:is(:hover,:focus-visible) { transform:translateY(-4px); z-index:1; }
 </style>

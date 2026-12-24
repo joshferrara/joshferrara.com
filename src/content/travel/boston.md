@@ -7,6 +7,9 @@ highlights:
   - { label: "Start the day at Thinking Cup", section: "my-favorite-walk-in-boston" }
   - { label: "Browse Harvard Square", section: "across-the-river" }
   - { label: "Catch a game at Fenway", section: "catch-a-game-at-fenway" }
+photos:
+  - { src: "../../assets/travel/boston-1.webp", alt: "The Teammates statue outside Fenway Park" }
+  - { src: "../../assets/travel/boston-2.webp", alt: "Friends in the afternoon sun outside the ballpark" }
 lastUpdated: 2026-12-20
 ---
 

@@ -7,6 +7,10 @@ highlights:
   - { label: "Dinner at SW Steakhouse", section: "whats-worth-leaving-the-cosmo-for" }
   - { label: "Order the Verbena at The Chandelier", section: "cocktails" }
   - { label: "See O at Bellagio", section: "go-see-a-show" }
+photos:
+  - { src: "../../assets/travel/las-vegas-1.webp", alt: "The lights of the Strip across the Bellagio fountains" }
+  - { src: "../../assets/travel/las-vegas-2.webp", alt: "The counter at Eggslut in the Cosmopolitan" }
+  - { src: "../../assets/travel/las-vegas-3.webp", alt: "The Strip and the Bellagio lake by day" }
 lastUpdated: 2026-12-20
 ---
 

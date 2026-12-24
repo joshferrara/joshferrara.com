@@ -7,6 +7,10 @@ highlights:
   - { label: "Ride Big Thunder Mountain twice", section: "the-two-i-kept-going-back-to" }
   - { label: "Try Crush’s Coaster", section: "disney-adventure-world" }
   - { label: "Stop by Skyline Bar", section: "where-we-stayed" }
+photos:
+  - { src: "../../assets/travel/disneyland-paris-1.webp", alt: "Sleeping Beauty Castle lit up in blue and pink" }
+  - { src: "../../assets/travel/disneyland-paris-2.webp", alt: "Four friends posing together at Disneyland Paris" }
+  - { src: "../../assets/travel/disneyland-paris-3.webp", alt: "The rocky peaks of Big Thunder Mountain seen through the trees" }
 lastUpdated: 2026-12-17
 ---
 

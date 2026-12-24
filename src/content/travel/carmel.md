@@ -7,8 +7,11 @@ highlights:
   - { label: "Walk down to Carmel Beach", section: "a-day-in-carmel-by-the-sea" }
   - { label: "Take your time on 17-Mile Drive", section: "pebble-beach" }
   - { label: "Visit the Monterey Bay Aquarium", section: "monterey-and-pacific-grove" }
+galleryTitle: "Pebble Beach"
 photos:
   - { src: "../../assets/recaps/recap-2023-476.webp", alt: "Pebble Beach alongside the Pacific" }
+  - { src: "../../assets/travel/carmel-1.webp", alt: "Two golfers on the green overlooking the Pacific at Pebble Beach" }
+  - { src: "../../assets/travel/carmel-2.webp", alt: "Looking out from the patio at The Bench at Pebble Beach" }
 lastUpdated: 2026-12-20
 ---
 

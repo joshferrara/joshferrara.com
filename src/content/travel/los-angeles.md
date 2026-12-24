@@ -7,6 +7,10 @@ highlights:
   - { label: "Walk Abbot Kinney in Venice", section: "venice" }
   - { label: "Pasta at Fritto Misto", section: "santa-monica" }
   - { label: "Hike up to Griffith Observatory", section: "hollywood-and-the-hills" }
+photos:
+  - { src: "../../assets/travel/los-angeles-1.webp", alt: "The Ferris wheel lighting up the water at Santa Monica Pier" }
+  - { src: "../../assets/travel/los-angeles-2.webp", alt: "A lifeguard tower on a foggy morning at Venice Beach" }
+  - { src: "../../assets/travel/los-angeles-3.webp", alt: "Chicken and waffles with syrup at Roscoe’s" }
 lastUpdated: 2026-12-20
 ---
 

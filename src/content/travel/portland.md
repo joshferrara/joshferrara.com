@@ -8,6 +8,10 @@ highlights:
   - { label: "Breakfast at Pine State Biscuits", section: "breakfast-and-coffee" }
   - { label: "Get lost in Powell’s City of Books", section: "a-day-in-portland" }
   - { label: "Hike to Wahclella Falls", section: "out-in-the-columbia-river-gorge" }
+photos:
+  - { src: "../../assets/travel/portland-1.webp", alt: "A red streetcar passing under autumn leaves near Powell’s" }
+  - { src: "../../assets/travel/portland-2.webp", alt: "Biscuit sandwiches on a wooden table at Pine State Biscuits" }
+  - { src: "../../assets/travel/portland-3.webp", alt: "The colorful counter at Voodoo Doughnut" }
 lastUpdated: 2026-12-20
 ---
 

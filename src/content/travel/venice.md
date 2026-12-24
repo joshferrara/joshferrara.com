@@ -8,6 +8,8 @@ highlights:
   - { label: "Take a water taxi from the airport", section: "getting-there" }
   - { label: "Find dinner off the main streets", section: "getting-a-little-lost" }
   - { label: "Make time for a gondola ride", section: "a-few-things-id-make-time-for" }
+photos:
+  - { src: "../../assets/travel/venice-1.webp", alt: "Josh and Gabi riding a gondola on their honeymoon in Venice" }
 lastUpdated: 2026-12-21
 ---
 

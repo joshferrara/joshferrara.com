@@ -9,6 +9,8 @@ highlights:
   - { label: "Save TRON for after dark", section: "tomorrowland" }
 photos:
   - { src: "../../assets/recaps/recap-2024-37.webp", alt: "Cinderella Castle from Main Street, U.S.A." }
+  - { src: "../../assets/travel/walt-disney-world-1.webp", alt: "The timber beams and tall windows inside Wilderness Lodge" }
+  - { src: "../../assets/travel/walt-disney-world-2.webp", alt: "Looking out the boat window near Magic Kingdom" }
 lastUpdated: 2026-12-20
 ---
 

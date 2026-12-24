@@ -7,6 +7,10 @@ highlights:
   - { label: "Order your burrito dorado at La Taqueria", section: "a-few-of-my-favorites" }
   - { label: "Photograph the bridge from Battery Spencer", section: "where-to-take-photos" }
   - { label: "Have a drink at Smuggler’s Cove", section: "drinks" }
+photos:
+  - { src: "../../assets/travel/san-francisco-1.webp", alt: "Saturday market stalls in front of the Ferry Building clock tower" }
+  - { src: "../../assets/travel/san-francisco-2.webp", alt: "Fog drifting past a tower of the Golden Gate Bridge" }
+  - { src: "../../assets/travel/san-francisco-3.webp", alt: "The skyline framed by palms at Dolores Park" }
 lastUpdated: 2026-12-16
 ---
 

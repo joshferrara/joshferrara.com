@@ -7,6 +7,10 @@ highlights:
   - { label: "Go shopping in SoHo", section: "shopping" }
   - { label: "Spend an afternoon at AIRE", section: "aire-ancient-baths" }
   - { label: "Get the Naughty Pie at Prince Street", section: "prince-street-pizza" }
+photos:
+  - { src: "../../assets/travel/new-york-city-1.webp", alt: "Lower Manhattan and One World Trade Center at night" }
+  - { src: "../../assets/travel/new-york-city-2.webp", alt: "Bundled up on a bridge in Central Park" }
+  - { src: "../../assets/travel/new-york-city-3.webp", alt: "A pepperoni square from Prince Street Pizza" }
 lastUpdated: 2026-12-17
 ---
 

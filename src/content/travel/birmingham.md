@@ -7,6 +7,10 @@ highlights:
   - { label: "Sushi at Bamboo on 2nd", section: "dinner-drinks-and-a-second-dinner" }
   - { label: "Grab a drink at The Collins Bar", section: "dinner-drinks-and-a-second-dinner" }
   - { label: "End the night at Al’s Deli & Grill", section: "dinner-drinks-and-a-second-dinner" }
+photos:
+  - { src: "../../assets/travel/birmingham-1.webp", alt: "The neon sign and sidewalk tables outside Al’s Deli & Grill" }
+  - { src: "../../assets/travel/birmingham-2.webp", alt: "Sliced steak with greens and lime at El Barrio" }
+  - { src: "../../assets/travel/birmingham-3.webp", alt: "A long counter inside Bamboo on 2nd" }
 lastUpdated: 2026-12-20
 ---
 

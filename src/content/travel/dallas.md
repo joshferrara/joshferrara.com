@@ -8,6 +8,10 @@ highlights:
   - { label: "Barbecue at Pecan Lodge", section: "tacos--bbq" }
   - { label: "Walk Main Street in Grapevine", section: "grapevine" }
   - { label: "Explore the Fort Worth Stockyards", section: "fort-worth" }
+photos:
+  - { src: "../../assets/travel/dallas-1.webp", alt: "Glass towers rising above the trees in downtown Dallas" }
+  - { src: "../../assets/travel/dallas-2.webp", alt: "The barbecue pits at Terry Black’s" }
+  - { src: "../../assets/travel/dallas-3.webp", alt: "Trees wrapped in lights at Southlake Town Square" }
 lastUpdated: 2026-12-17
 ---
 

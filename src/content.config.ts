@@ -60,6 +60,7 @@ const travel = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/travel' }),
   schema: ({ image }) => z.object({
     highlights: z.array(z.object({ label: z.string(), section: z.string() })).default([]),
+    galleryTitle: z.string().optional(),
     photos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
     title: z.string(),
     visibility: z.enum(['public', 'unlisted']).default('public'),
