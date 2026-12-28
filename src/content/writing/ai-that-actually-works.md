@@ -1,6 +1,6 @@
 ---
 title: AI That Actually Works
-date: 2026-04-26
+date: 2026-11-09
 growthStage: published
 tags:
   - ai

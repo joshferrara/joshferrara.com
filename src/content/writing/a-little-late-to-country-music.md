@@ -1,6 +1,6 @@
 ---
 title: A Little Late to Country Music
-date: 2026-05-17
+date: 2026-12-02
 growthStage: published
 tags:
   - music

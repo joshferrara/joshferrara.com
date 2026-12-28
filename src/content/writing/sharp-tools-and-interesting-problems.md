@@ -1,6 +1,6 @@
 ---
 title: Sharp Tools and Interesting Problems
-date: 2026-03-29
+date: 2026-12-22
 growthStage: published
 tags:
   - craft

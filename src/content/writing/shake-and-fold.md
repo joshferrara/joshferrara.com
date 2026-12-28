@@ -1,6 +1,6 @@
 ---
 title: Shake and Fold
-date: 2026-04-17
+date: 2026-10-15
 growthStage: published
 tags:
   - habits
