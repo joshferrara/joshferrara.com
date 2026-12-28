@@ -1,24 +1,10 @@
-import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { recapPhotos } from '../../lib/recapPhotos';
 
-const originals = import.meta.glob<ImageMetadata>('../../assets/recaps/2026/*.webp', {
+const photo = await recapPhotos(import.meta.glob<ImageMetadata>('../../assets/recaps/2026/*.webp', {
   eager: true,
   import: 'default',
-});
-
-const images = new Map(await Promise.all(
-  Object.entries(originals).map(async ([path, image]) => {
-    const id = Number(path.split('/').pop()!.replace('.webp', ''));
-    const thumb = await getImage({ src: image, width: 720, format: 'webp', quality: 82 });
-    return [id, { src: image.src, thumb: thumb.src, width: image.width, height: image.height }] as const;
-  }),
-));
-
-function photo(id: number, alt: string) {
-  const image = images.get(id);
-  if (!image) throw new Error(`Missing 2026 recap photo ${id}`);
-  return { ...image, alt };
-}
+}));
 
 export const galleries = {
   miami: {
