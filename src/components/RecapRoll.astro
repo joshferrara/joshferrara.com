@@ -38,7 +38,7 @@ const Heading = preview ? 'h2' : 'h1';
       </div>
       <div class="frames" role="group" aria-label={`Photos from ${year}`} hidden>
         {frames.map((frame,i) => (
-          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}
+          <button type="button" class:list={{ inset: frame.leaveRoomForTitle }} aria-pressed={i === 0 ? 'true' : 'false'}
             aria-label={`Show ${frame.caption}`} data-caption={frame.caption}
             data-link={`${href}#${frame.story}`} data-src={frame.url}
             data-srcset={frame.srcset} data-focus={frame.focus} data-alt={frame.alt}>
@@ -125,6 +125,12 @@ const Heading = preview ? 'h2' : 'h1';
   @media (prefers-reduced-motion:no-preference) {
     button { transition:transform .18s,opacity .18s; }
     button:hover { transform:translateY(-4px) rotate(-2deg); }
+  }
+  @media(min-width:721px) {
+    .has-roll:has(.inset[aria-pressed="true"]) .scene {
+      width:78%;
+      mask-image:linear-gradient(to right, black 76%, transparent);
+    }
   }
   @media(max-width:720px) {
     .has-roll { min-height:clamp(32rem,111vw,40rem); padding:1.3rem; }

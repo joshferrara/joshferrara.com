@@ -5,7 +5,7 @@ import concert from '../assets/recaps/reunion-show.webp';
 import snow from '../assets/recaps/snow-day.webp';
 import sunset from '../assets/recaps/broadmoor.webp';
 
-import frame2026_899 from '../assets/recaps/2026/899.webp';
+import frame2026_1459 from '../assets/recaps/2026/1459.webp';
 import frame2026_4019 from '../assets/recaps/2026/4019.webp';
 import frame2026_3813 from '../assets/recaps/2026/3813.webp';
 import frame2026_4220 from '../assets/recaps/2026/4220.webp';
@@ -33,6 +33,7 @@ export interface Frame {
   story: string;
   focus: string;
   thumbFocus?: string;
+  leaveRoomForTitle?: boolean;
 }
 
 // The story IDs come from the corresponding MDX headings, including the
@@ -40,9 +41,9 @@ export interface Frame {
 export const cameraRolls: Partial<Record<number, Frame[]>> = {
   2026: [
     {
-      image: frame2026_899, caption: 'Magic Kingdom',
-      alt: 'Gabi and Milo in his yellow raincoat at Tiana’s Bayou Adventure',
-      story: 'back-to-disney-world-with-josh--alyssa', focus: '50% 20%', thumbFocus: '50% 20%',
+      image: frame2026_1459, caption: 'Disney World',
+      alt: 'The four of us with friends in front of a Minnie Van after a day at EPCOT',
+      story: 'back-to-disney-world-with-josh--alyssa', focus: '50% 24%', leaveRoomForTitle: true,
     },
     {
       image: frame2026_4019, caption: 'Swimming with Luca',

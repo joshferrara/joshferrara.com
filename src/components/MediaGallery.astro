@@ -94,9 +94,18 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
 </script>
 <style>
   .gallery { margin:1.5rem 0 2.5rem; font-family:var(--font-sans); }
-  .gallery-preview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .gallery-preview { --gap:12px; display:flex; gap:var(--gap); }
+  /* Keep the old two-up row height. Intrinsic ratios also work for legacy photos without dimensions. */
+  .gallery:not(.photo-strip) .gallery-preview { container-type:inline-size; }
+  .gallery:not(.photo-strip) .gallery-preview button:not(:only-child) {
+    max-width:calc((100% - var(--gap)) / 2);
+    height:calc((100cqi - var(--gap)) * .375);
+  }
+  .gallery:not(.photo-strip) .gallery-preview button:not(:only-child) img {
+    width:auto; height:100%; aspect-ratio:auto 4/3;
+  }
   .gallery-preview button { padding:0; border:0; border-radius:6px; overflow:hidden; background:var(--color-bg-subtle); cursor:zoom-in; }
-  .gallery-preview button:only-child { grid-column:1 / -1; }
+  .gallery-preview button:only-child { width:100%; }
   .gallery-preview button:only-child img { aspect-ratio:auto; max-height:65vh; object-fit:contain; }
   .gallery-preview img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin:0!important; border-radius:0!important; }
   .gallery-open { margin-top:12px; padding:8px 0; border:0; background:none; font:inherit; font-size:15px; cursor:pointer; }
@@ -118,7 +127,7 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
   .gallery-viewer figcaption { margin-top:12px; font-size:14px; }
   [hidden] { display:none!important; }
   :global(.gallery-is-open) { overflow:hidden; }
-  @media(max-width:600px) { dialog { padding:16px; } .gallery-preview { gap:8px; } .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:600px) { dialog { padding:16px; } .gallery-preview { --gap:8px; } .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .photo-strip { margin:0; }
   .photo-strip .gallery-preview { display:flex; gap:0; padding:6px; }
   .photo-strip .gallery-preview button {

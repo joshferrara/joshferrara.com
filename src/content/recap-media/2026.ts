@@ -210,8 +210,9 @@ export const galleries = {
   science: {
     title: 'Louisiana Art & Science Museum',
     items: [
+      photo(5718, 'Luca looking back at Milo on the museum stairs'),
       photo(4973, 'Josh and Milo in the museum’s art gallery'),
-      photo(4992, 'The boys exploring the museum with Luca’s class'),
+      photo(4992, 'Milo in his tie-dye shirt climbing the museum stairs'),
     ],
   },
   cardiology: {
@@ -235,7 +236,7 @@ export const galleries = {
     ],
   },
   movieNight: {
-    title: 'Late night movies with Luca',
+    title: 'Movies with Luca',
     items: [
       photo(5944, 'Josh and Luca outside on their movie outing'),
       photo(5947, 'Luca settling into his seat for The Cat in the Hat'),
@@ -285,6 +286,15 @@ export const galleries = {
   christmas: {
     title: 'Christmas',
     items: [
+      photo(7581, 'A Christmas hug in front of the tree'),
+      photo(7550, 'Milo surrounded by gifts on the couch'),
+      photo(7524, 'Milo stretched out beside a glowing toy on Christmas morning'),
+      photo(7543, 'Luca trying out the new swing'),
+      photo(7571, 'Luca showing off his waffle fry pillow'),
+      photo(7593, 'A sampler of four soups at Soupmus'),
+      photo(7596, 'The family opening gifts in the living room'),
+      photo(7603, 'Opening a gift during the Golden Elephant'),
+      photo(7607, 'Presenting the Golden Elephant awards'),
       photo(6447, 'Milo in a red Christmas shirt in front of the tree'),
       photo(6227, 'Admiring the lights on the Christmas tree'),
       photo(6213, 'A handmade ornament hanging on the Christmas tree'),
