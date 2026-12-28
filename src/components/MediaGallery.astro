@@ -5,14 +5,46 @@ interface Props { strip?: boolean; gallery?: { title?: string; description?: str
 const { strip = false, gallery, items, title = gallery?.title ?? 'Photos', description = gallery?.description } = Astro.props;
 const media = items ?? gallery?.items ?? [];
 const id = `gallery-${(gallery?.slug ?? title).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-const photos = media.map((item, index) => ({ item, index })).filter(({item}) => !item.type || item.type === 'image');
-const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index}) => [6,8].includes(index)) : photos.slice(0, strip ? 3 : 2);
+// Travel guides use a short stack of prints. Recaps show the complete gallery in order.
+const previews = media.map((item, index) => ({ item, index }));
+const prints = strip ? previews.filter(({item}) => !item.type || item.type === 'image').slice(0, 3) : [];
 ---
 {media.length > 0 && <div class:list={["gallery", {"photo-strip": strip}]} data-gallery>
-  <div class="gallery-preview">
-    {previews.map(({item, index}) => <button type="button" class:list={{ portrait: strip && (item.height ?? 0) > (item.width ?? 0) }} data-view={index} aria-label={`View ${title}, photo ${index + 1}`}><img src={item.thumb ?? photoUrl(item.src ?? '', 720)} alt={item.alt ?? `${title}, photo ${index + 1}`} width="720" height="540" loading="lazy" decoding="async" /></button>)}
-  </div>
-  <button type="button" hidden={strip && media.length <= previews.length} class="gallery-open text-link" data-open data-view={media.length === 1 ? 0 : undefined}>{media.length === 1 ? 'View photo' : `See all ${media.length} photos`}{media.some(i => i.type === 'video' || i.type === 'stream') ? ' & videos' : ''} <span aria-hidden="true">↗</span><span class="sr-only"> from {title}</span></button>
+  {strip ? <>
+    <div class="gallery-preview">
+      {prints.map(({item, index}) => (
+        <button type="button" class:list={{ portrait: (item.height ?? 0) > (item.width ?? 0) }}
+          data-view={index} aria-label={`View ${title}, photo ${index + 1}`}>
+          <img src={item.thumb ?? photoUrl(item.src ?? '', 720)} alt={item.alt ?? `${title}, photo ${index + 1}`}
+            width="720" height="540" loading="lazy" decoding="async" />
+        </button>
+      ))}
+    </div>
+    {media.length > prints.length && <button type="button" class="gallery-open text-link" data-open>See all {media.length} photos{media.some(i => i.type === 'video' || i.type === 'stream') ? ' & videos' : ''} <span aria-hidden="true">↗</span><span class="sr-only"> from {title}</span></button>}
+  </> : (
+    <div class="filmstrip" role="group" aria-label={title} aria-description="Use the arrow keys to browse, then Enter to open.">
+      <button type="button" class="scroll-button" data-scroll="-1" aria-label="Scroll left" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>
+      </button>
+      <div class="gallery-preview">
+        {previews.map(({item, index}) => {
+          const video = item.type === 'video' || item.type === 'stream';
+          return (
+            <button type="button" data-view={index} tabindex={index === 0 ? 0 : -1} aria-haspopup="dialog"
+              aria-label={`View ${title}, ${video ? 'video' : 'photo'} ${index + 1} of ${media.length}`}>
+              {video ? <span class="video-label">▶ Video</span> : (
+                <img src={item.thumb ?? photoUrl(item.src ?? '', 360)} alt={item.alt ?? ''}
+                  width={item.width ?? 360} height={item.height ?? 270} loading="lazy" decoding="async" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <button type="button" class="scroll-button" data-scroll="1" aria-label="Scroll right" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
+      </button>
+    </div>
+  )}
   <dialog aria-labelledby={`${id}-title`} data-dialog>
     <header><div><h2 id={`${id}-title`}>{title}</h2>{description && <p>{description}</p>}<p data-position aria-live="polite">{media.length} {media.length === 1 ? 'item' : 'items'}</p></div><button type="button" data-close aria-label="Close gallery">×</button></header>
     <div class="gallery-grid" data-grid>
@@ -42,6 +74,44 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
       const viewer = root.querySelector<HTMLElement>('[data-viewer]')!;
       const position = root.querySelector<HTMLElement>('[data-position]')!;
       const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+      const row = root.querySelector<HTMLElement>('.filmstrip .gallery-preview');
+      if (row) {
+        const left = root.querySelector<HTMLButtonElement>('[data-scroll="-1"]')!;
+        const right = root.querySelector<HTMLButtonElement>('[data-scroll="1"]')!;
+        // One tab stop for the whole row, even in galleries with 100+ photos.
+        const frames = [...row.querySelectorAll<HTMLButtonElement>('[data-view]')];
+        row.addEventListener('focusin', event => {
+          if (!(event.target instanceof HTMLButtonElement)) return;
+          const current = row.querySelector<HTMLButtonElement>('[tabindex="0"]');
+          if (current) current.tabIndex = -1;
+          event.target.tabIndex = 0;
+        }, { signal });
+        row.addEventListener('keydown', event => {
+          const index = frames.indexOf(event.target as HTMLButtonElement);
+          if (index < 0 || event.altKey || event.metaKey || event.ctrlKey) return;
+          const destinations: Record<string, number> = {
+            ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: frames.length - 1,
+          };
+          if (!(event.key in destinations)) return;
+          event.preventDefault();
+          frames[destinations[event.key]]?.focus();
+        }, { signal });
+        const update = () => {
+          left.hidden = row.scrollLeft <= 1;
+          right.hidden = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+        };
+        for (const button of [left, right]) {
+          button.addEventListener('click', () => {
+            row.scrollBy({ left: Number(button.dataset.scroll) * row.clientWidth * .85 });
+          }, { signal });
+        }
+        row.addEventListener('scroll', update, { passive: true, signal });
+        // Imported photos get their true aspect ratios as they load.
+        row.addEventListener('load', update, { capture: true, signal });
+        const observer = new ResizeObserver(update);
+        observer.observe(row);
+        cleanups.push(() => observer.disconnect());
+      }
       let active = 0;
       let trigger: HTMLElement | null = null;
       let touchX = 0;
@@ -93,21 +163,34 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
   document.addEventListener('astro:before-swap', () => cleanup());
 </script>
 <style>
-  .gallery { margin:1.5rem 0 2.5rem; font-family:var(--font-sans); }
-  .gallery-preview { --gap:12px; display:flex; gap:var(--gap); }
-  /* Keep the old two-up row height. Intrinsic ratios also work for legacy photos without dimensions. */
-  .gallery:not(.photo-strip) .gallery-preview { container-type:inline-size; }
-  .gallery:not(.photo-strip) .gallery-preview button:not(:only-child) {
-    max-width:calc((100% - var(--gap)) / 2);
-    height:calc((100cqi - var(--gap)) * .375);
-  }
-  .gallery:not(.photo-strip) .gallery-preview button:not(:only-child) img {
-    width:auto; height:100%; aspect-ratio:auto 4/3;
-  }
+  .gallery { margin:1rem 0 2rem; font-family:var(--font-sans); }
+  .gallery-preview { display:flex; }
   .gallery-preview button { padding:0; border:0; border-radius:6px; overflow:hidden; background:var(--color-bg-subtle); cursor:zoom-in; }
-  .gallery-preview button:only-child { width:100%; }
-  .gallery-preview button:only-child img { aspect-ratio:auto; max-height:65vh; object-fit:contain; }
-  .gallery-preview img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin:0!important; border-radius:0!important; }
+  .gallery-preview img { display:block; margin:0!important; border-radius:0!important; }
+  .filmstrip { position:relative; }
+  .filmstrip .gallery-preview {
+    gap:8px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none;
+    scroll-snap-type:x proximity; scroll-padding-inline:44px;
+  }
+  .filmstrip .gallery-preview::-webkit-scrollbar { display:none; }
+  .filmstrip [data-view] { flex:none; height:clamp(86px,10vw,112px); scroll-snap-align:start; }
+  .filmstrip img { width:auto; height:100%; max-width:none; }
+  .filmstrip .video-label {
+    display:grid; place-items:center; height:100%; aspect-ratio:4/3;
+    background:var(--color-accent-bg); color:var(--color-accent); font-size:.9rem;
+  }
+  .filmstrip [data-view]:hover { filter:brightness(.92); }
+  .filmstrip [data-view]:focus-visible { outline:3px solid white; outline-offset:-5px; }
+  .scroll-button {
+    position:absolute; top:50%; transform:translateY(-50%); z-index:1;
+    width:36px; height:36px; padding:8px; border:0; border-radius:50%;
+    background:#fffaf0; color:#062f24; box-shadow:0 1px 6px #04171155; cursor:pointer;
+  }
+  .scroll-button:first-child { left:5px; }
+  .scroll-button:last-child { right:5px; }
+  .scroll-button:hover { background:#ffcb46; }
+  .scroll-button svg { display:block; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  @media(prefers-reduced-motion:no-preference) { .filmstrip .gallery-preview { scroll-behavior:smooth; } }
   .gallery-open { margin-top:12px; padding:8px 0; border:0; background:none; font:inherit; font-size:15px; cursor:pointer; }
   dialog { width:min(1000px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:24px; border:1px solid var(--color-border); border-radius:10px; background:var(--color-bg); color:var(--color-text); }
   dialog::backdrop { background:rgb(0 0 0 / .75); }
@@ -127,9 +210,10 @@ const previews = gallery?.slug === 'snow-in-baton-rouge' ? photos.filter(({index
   .gallery-viewer figcaption { margin-top:12px; font-size:14px; }
   [hidden] { display:none!important; }
   :global(.gallery-is-open) { overflow:hidden; }
-  @media(max-width:600px) { dialog { padding:16px; } .gallery-preview { --gap:8px; } .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:600px) { dialog { padding:16px; } .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .photo-strip { margin:0; }
-  .photo-strip .gallery-preview { display:flex; gap:0; padding:6px; }
+  .photo-strip .gallery-preview { padding:6px; }
+  .photo-strip .gallery-preview img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
   .photo-strip .gallery-preview button {
     width:clamp(85px, 12vw, 145px); border:4px solid #fffdf6; border-radius:2px;
     transform:rotate(-5deg); box-shadow:0 2px 7px #24160830;

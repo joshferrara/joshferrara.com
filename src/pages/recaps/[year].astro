@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prose from '../../components/Prose.astro';
+import RecapHeading from '../../components/RecapHeading.astro';
 import RecapRoll from '../../components/RecapRoll.astro';
 import { chapterId, isDiscoverable } from '../../lib/editorial';
 import { cameraRolls } from '../../lib/recapRoll';
@@ -20,7 +21,7 @@ const years = (await getCollection('recaps', isDiscoverable)).sort((a,b) => b.da
     <RecapRoll year={recap.data.year} />
     <div class="recap-layout">
       <aside data-pagefind-ignore><nav aria-label="Chapters in this recap"><span class="eyebrow">In this year</span>{chapters.map(title => <a href={`#${chapterId(title)}`}>{title}</a>)}</nav></aside>
-      <div class="recap-body"><Prose><Content /></Prose></div>
+      <div class="recap-body"><Prose><Content components={{ h3: RecapHeading }} /></Prose></div>
     </div>
   </article>
   <nav class="other-years" aria-label="More annual recaps"><a href="/recaps/">← All recaps</a><div>{years.filter(r => r.id !== recap.id).map(r => <a href={`/recaps/${r.data.year}/`}>{r.data.year} →</a>)}</div></nav>

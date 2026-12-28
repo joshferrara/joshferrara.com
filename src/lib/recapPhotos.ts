@@ -5,7 +5,7 @@ export async function recapPhotos(originals: Record<string, ImageMetadata>) {
   const images = new Map(await Promise.all(
     Object.entries(originals).map(async ([path, image]) => {
       const id = Number(path.split('/').pop()!.replace('.webp', ''));
-      const thumb = await getImage({ src: image, width: 720, format: 'webp', quality: 82 });
+      const thumb = await getImage({ src: image, width: 360, format: 'webp', quality: 82 });
       return [id, { src: image.src, thumb: thumb.src, width: image.width, height: image.height }] as const;
     }),
   ));

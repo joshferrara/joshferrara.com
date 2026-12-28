@@ -1,0 +1,56 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<h3 id={id}>
+  <span><slot /></span><a href={`#${id}`} class="permalink" data-pagefind-ignore
+    title="Link to this entry" aria-label="Link to this entry">
+    <span aria-hidden="true">#</span>
+    <span class="feedback" role="status"></span>
+  </a>
+</h3>
+
+<script>
+  function initPermalinks() {
+    document.querySelectorAll<HTMLAnchorElement>('.recap-body a.permalink').forEach(link => {
+      const heading = link.previousElementSibling!.textContent!.trim();
+      const canCopy = !!navigator.clipboard?.writeText;
+      link.title = canCopy ? 'Copy link to this entry' : 'Link to this entry';
+      link.setAttribute('aria-label', (canCopy ? 'Copy link to ' : 'Link to ') + heading);
+      if (!canCopy) return;
+      const feedback = link.querySelector<HTMLElement>('.feedback')!;
+      let timer: number;
+      link.onclick = async event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        // Leave the native anchor in charge of navigation, even if copying is blocked.
+        try {
+          await navigator.clipboard.writeText(link.href);
+          feedback.textContent = 'Copied!';
+        } catch {
+          feedback.textContent = 'Link in address bar';
+        }
+        clearTimeout(timer);
+        timer = window.setTimeout(() => feedback.textContent = '', 2000);
+      };
+    });
+  }
+  document.addEventListener('astro:page-load', initPermalinks);
+</script>
+
+<style>
+  h3 a.permalink {
+    position:relative; display:inline-grid; place-items:center; vertical-align:middle;
+    width:1.9rem; height:1.9rem; color:var(--color-text-muted);
+    font:500 1.15rem/1 var(--font-sans); text-decoration:none; border-radius:5px;
+  }
+  .permalink > span:first-child { opacity:.74; }
+  h3 a.permalink:is(:hover,:focus-visible), h3:target a.permalink {
+    background:var(--color-accent-bg); color:var(--color-accent);
+  }
+  .permalink:is(:hover,:focus-visible) > span, h3:target .permalink > span { opacity:1; }
+  .feedback:not(:empty) {
+    position:absolute; right:0; bottom:100%; padding:.4rem .6rem;
+    font-size:.8rem; white-space:nowrap; border-radius:5px;
+    background:var(--color-text); color:var(--color-bg); pointer-events:none;
+  }
+</style>
