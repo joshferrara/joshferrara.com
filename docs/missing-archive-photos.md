@@ -1,6 +1,13 @@
 # Missing WordPress photos
 
-The 52 original files below and their matching `thumb.` files returned HTTP 404 on the old site on December 28, 2026. The old repository and the local copies checked did not contain them. These posts still have their original image references in the Markdown source.
+On December 28, 2026, the old site returned HTTP 404 for 52 WordPress photos and their thumbnails. Two posts now have photos again. The 50 posts below still need images.
+
+## Photos added December 29, 2026
+
+- [Now You Know](../src/content/archive/now-you-know.md) uses the original iPhone attachment sent to the blog, saved as `20080930-124901-1.jpg`.
+- [Epic Youth](../src/content/archive/epic-youth.md) uses a likely match saved as `20080416-193302-1.jpg`. The MMS arrived 34 seconds after the timestamp in the filename and shows a youth gathering. The original image remains unverified.
+
+## Still missing
 
 To restore a photo, put the verified original under `public/wp-photos/` with the listed filename. A thumbnail named `thumb.<filename>` is optional. Rebuild the site. The archive renderer will pick up the original and fall back to it when there is no thumbnail.
 
@@ -25,7 +32,6 @@ To restore a photo, put the verified original under `public/wp-photos/` with the
 | `20080316-224302-1.jpg` | [the-rules](../src/content/archive/the-rules.md) |
 | `20080331-131001-1.jpg` | [thats-right](../src/content/archive/thats-right.md) |
 | `20080405-193302-1.jpg` | [the-motivation-behind-it-all](../src/content/archive/the-motivation-behind-it-all.md) |
-| `20080416-193302-1.jpg` | [epic-youth](../src/content/archive/epic-youth.md) |
 | `20080417-161502-1.jpg` | [econ-test-3](../src/content/archive/econ-test-3.md) |
 | `20080421-130602-1.jpg` | [clay-fueled-by-vault](../src/content/archive/clay-fueled-by-vault.md) |
 | `20080428-131702-1.jpg` | [chris-birthday](../src/content/archive/chris-birthday.md) |
@@ -57,4 +63,3 @@ To restore a photo, put the verified original under `public/wp-photos/` with the
 | `20080721-162901-1.jpg` | [not-coming-home](../src/content/archive/not-coming-home.md) |
 | `20080721-213701-1.jpg` | [houston-to-btr](../src/content/archive/houston-to-btr.md) |
 | `20080802-192702-1.jpg` | [good-weather-for-a-concert](../src/content/archive/good-weather-for-a-concert.md) |
-| `20080930-124901-1.jpg` | [now-you-know](../src/content/archive/now-you-know.md) |

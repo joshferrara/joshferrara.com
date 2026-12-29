@@ -65,7 +65,7 @@ If the apex fails, detach the new custom domain and restore the saved proxied Gi
 
 The original tree produced 1,276 paths after accounting for Jekyll output, including 264 dated posts and 264 Markdown versions. The live archive had 65 URLs whose dates differed from their filenames. [The mapping](../src/data/legacy-posts.json) preserves both sets of dates and four additional WordPress paths. [The query map](../src/data/wordpress-links.json) comes from the original `wordpress_url` fields. The empty `/test/` page only loaded a localhost script and now redirects to Projects. Goals stays unlisted. The original Twitter viewer and monthly data remain at `/twitter/` alongside the new `/tweets/` collection.
 
-The old `/public/` URLs live in `public/public/`, including the compiled stylesheet downloaded from the live domain. The original verification file is unchanged, including its two pre-existing Pinterest footer links. The updated S.E.A. site and the new site's favicon take precedence. [52 photos](missing-archive-photos.md) were already missing on the old domain. The original source references remain available for recovery.
+The old `/public/` URLs live in `public/public/`, including the compiled stylesheet downloaded from the live domain. The original verification file is unchanged, including its two pre-existing Pinterest footer links. The updated S.E.A. site and the new site's favicon take precedence. The old domain was missing 52 WordPress photos. Two posts now have images again, leaving [50 photos to find](missing-archive-photos.md).
 
 The seven projects contributed 93 more public files. Other Pages repositories with their own custom domains were left alone.
 
