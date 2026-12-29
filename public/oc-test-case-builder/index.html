@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://joshferrara.com/oc-test-case-builder/" />
+    <title>Image Cleanup Test Case Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .add-test-case-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-size: 14px;
+        }
+
+        select {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        select:hover {
+            border-color: #3498db;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .dropdown-thumbnail {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 3px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .add-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-button:hover {
+            background: #2980b9;
+        }
+
+        .test-cases-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .run-all-button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .run-all-button:hover {
+            background: #229954;
+        }
+
+        .test-cases-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .test-cases-table thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .test-cases-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #34495e;
+            font-size: 14px;
+        }
+
+        .test-cases-table td {
+            padding: 20px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: middle;
+        }
+
+        .test-cases-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .image-cell {
+            text-align: center;
+        }
+
+        .image-placeholder {
+            width: 120px;
+            height: 120px;
+            background: #ecf0f1;
+            border: 2px dashed #bdc3c7;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #95a5a6;
+            font-size: 12px;
+            margin: 0 auto;
+        }
+
+        .image-placeholder.original {
+            background: #e8f5e9;
+            border-color: #81c784;
+        }
+
+        .image-placeholder.processed {
+            background: #e3f2fd;
+            border-color: #64b5f6;
+        }
+
+        .image-placeholder.mockup {
+            background: #fff3e0;
+            border-color: #ffb74d;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-processing {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-pending {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-run {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-run:hover {
+            background: #2980b9;
+        }
+
+        .btn-edit {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #7f8c8d;
+        }
+
+        .btn-retry {
+            background: #e67e22;
+            color: white;
+        }
+
+        .btn-retry:hover {
+            background: #d35400;
+        }
+
+        .location-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #34495e;
+            font-family: monospace;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .batch-progress {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .batch-progress.active {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #3498db;
+            transition: width 0.3s;
+            width: 0%;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image Cleanup Test Case Builder</h1>
+            <p class="subtitle">Internal tool for evaluating image cleanup and mockup creation API endpoints</p>
+        </header>
+
+        <div class="add-test-case-form">
+            <h2 class="form-title">Add A Test Case</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="artwork">Artwork</label>
+                    <select id="artwork">
+                        <option value="">Select artwork...</option>
+                        <option value="artwork1">🖼️ Logo Design A</option>
+                        <option value="artwork2">🖼️ Logo Design B</option>
+                        <option value="artwork3">🖼️ Logo Design C</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product">Product (Hat)</label>
+                    <select id="product">
+                        <option value="">Select hat...</option>
+                        <option value="hat1">🧢 FWT-130</option>
+                        <option value="hat2">🧢 FWT-131</option>
+                        <option value="hat3">🧢 FWT-132</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <select id="location">
+                        <option value="">Select location...</option>
+                        <option value="front_left">front_left</option>
+                        <option value="front_center">front_center</option>
+                        <option value="front_right">front_right</option>
+                        <option value="back_left">back_left</option>
+                        <option value="back_center">back_center</option>
+                        <option value="back_right">back_right</option>
+                        <option value="left_wear">left_wear</option>
+                        <option value="right_wear">right_wear</option>
+                    </select>
+                </div>
+            </div>
+            <button class="add-button">Add Test Case</button>
+            <div class="note">
+                <strong>Note:</strong> Adding a test case only saves the configuration; processing happens when you click "Run".
+            </div>
+        </div>
+
+        <div class="test-cases-section">
+            <div class="section-header">
+                <h2 class="section-title">Test Cases</h2>
+                <button class="run-all-button">Run All Test Cases</button>
+            </div>
+
+            <div class="batch-progress">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Processing batch: <strong>Test Case #2</strong> (2 of 3)</span>
+                    <span class="status-badge status-processing">
+                        <span class="loading-spinner"></span>Processing...
+                    </span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 66%;"></div>
+                </div>
+            </div>
+
+            <table class="test-cases-table">
+                <thead>
+                    <tr>
+                        <th>Original Artwork</th>
+                        <th>Cleaned Up Artwork</th>
+                        <th>Product Mockup</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="image-cell">
+                            <div class="image-placeholder original">Original Logo</div>
+                        </td>
+                        <td class="image-cell">
+                            <div class="image-placeholder processed">Processed Logo</div>
+                        </td>
+                        <td class="image-cell">
+                            <div class="image-placeholder mockup">Hat Mockup</div>
+                        </td>
+                        <td>
+                            <span class="location-badge">front_center</span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-success">Success</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-run">Run</button>
+                                <button class="btn btn-edit">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="image-cell">
+                            <div class="image-placeholder original">Original Logo</div>
+                        </td>
+                        <td class="image-cell">
+                            <div class="image-placeholder processed">
+                                <span class="loading-spinner"></span>
+                            </div>
+                        </td>
+                        <td class="image-cell">
+                            <div class="image-placeholder mockup">Processing...</div>
+                        </td>
+                        <td>
+                            <span class="location-badge">front_left</span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-processing">
+                                <span class="loading-spinner"></span>Processing...
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-run" disabled>Run</button>
+                                <button class="btn btn-edit">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="image-cell">
+                            <div class="image-placeholder original">Original Logo</div>
+                        </td>
+                        <td class="image-cell">
+                            <div class="image-placeholder processed">Processed Logo</div>
+                        </td>
+                        <td class="image-cell">
+                            <div class="image-placeholder mockup">Hat Mockup</div>
+                        </td>
+                        <td>
+                            <span class="location-badge">back_center</span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-error">Error</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-retry">Retry</button>
+                                <button class="btn btn-edit">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="image-cell">
+                            <div class="image-placeholder original">Original Logo</div>
+                        </td>
+                        <td class="image-cell">
+                            <div class="image-placeholder processed">—</div>
+                        </td>
+                        <td class="image-cell">
+                            <div class="image-placeholder mockup">—</div>
+                        </td>
+                        <td>
+                            <span class="location-badge">right_wear</span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-pending">Not Run</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-run">Run</button>
+                                <button class="btn btn-edit">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

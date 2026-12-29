@@ -26,7 +26,7 @@ const start = (page - 1) * PER_PAGE;
 const pageTweets = tweets.slice(start, start + PER_PAGE);
 ---
 
-<BaseLayout title={`Tweets — Page ${page}`}>
+<BaseLayout title={`Tweets — Page ${page}`} description={`Josh Ferrara’s tweets from ${pageTweets.at(-1)?.date.slice(0, 10)} to ${pageTweets[0].date.slice(0, 10)}. Page ${page} of ${totalPages}.`}>
   <h1>Tweets</h1>
   <p class="page-description">Page {page} of {totalPages}</p>
 

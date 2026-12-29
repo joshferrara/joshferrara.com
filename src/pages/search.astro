@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 export const prerender = true;
 ---
-<BaseLayout title="Search" description="Find writing, projects, recommendations, and memories from Josh Ferrara.">
+<BaseLayout noindex title="Search" description="Find writing, projects, recommendations, and memories from Josh Ferrara.">
   <header class="page-intro"><p class="eyebrow">Find something good</p><h1>Search the site.</h1><p>Essays, projects, places, and things I've collected along the way.</p></header>
   <section class="search-page" data-search>
     <form role="search"><div><label for="query">What are you looking for?</label><input id="query" name="q" type="search" placeholder="Try AI, packing, or New York…" autocomplete="off" /></div><div><label for="scope">Look in</label><select id="scope" name="type"><option value="current">Writing & collections</option><option value="all">Everything, including archives</option>{['Writing','Projects','Guides','Travel','Recaps','Favorites','Archive','Tweets'].map(t => <option value={t}>{t === 'Projects' ? 'Building' : t}</option>)}</select></div><button class="search-submit" type="submit">Search</button></form>

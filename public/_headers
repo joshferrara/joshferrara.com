@@ -1,0 +1,37 @@
+# Production and preview deploys share the same files.
+https://:worker.joshferrara.workers.dev/*
+  X-Robots-Tag: noindex
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
+/twitter/*
+  X-Robots-Tag: noindex
+
+/jeeves/*
+  X-Robots-Tag: noindex
+
+/path/*
+  X-Robots-Tag: noindex
+
+/oc-test-case-builder/*
+  X-Robots-Tag: noindex
+
+/pinterest-f8f2c
+  X-Robots-Tag: noindex
+
+/wordle/js
+  Content-Type: application/javascript; charset=utf-8
+
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+/UniGlo/appcast.xml
+  Cache-Control: public, max-age=300
+
+/UniGlo/releases/appcast.xml
+  Cache-Control: public, max-age=300
+
+/hard-linker/appcast.xml
+  Cache-Control: public, max-age=300

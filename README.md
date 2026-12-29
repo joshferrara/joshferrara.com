@@ -1,5 +1,12 @@
 # joshferrara.com
 
+## Launch and URL compatibility
+
+Follow the [domain switch and rollback checklist](docs/launch.md). Run
+`npm run build` and then `npm run check:launch` to check the built Worker.
+Pass `-- ../joshferrara.github.com` to the second command to include the
+original GitHub Pages tree.
+
 ## Travel map
 
 For new Swarm exports, remembered trips, and other check-ins, follow the

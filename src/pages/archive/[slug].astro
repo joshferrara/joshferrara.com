@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { excerpt } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prose from '../../components/Prose.astro';
 
@@ -23,7 +24,8 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', { timeZone: 'UT
 });
 ---
 
-<BaseLayout title={post.data.title}>
+<BaseLayout title={post.data.title} type="article" date={post.data.date}
+  description={excerpt(post.body) || `${post.data.title} — a post from Josh Ferrara’s archive, ${formattedDate}.`}>
   <article class="archive-post">
     <header class="archive-post__header">
       <time datetime={post.data.date.toISOString()}>{formattedDate}</time>

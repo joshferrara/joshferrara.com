@@ -1,0 +1,26 @@
+# UniGlo gh-pages also published build tools and Swift sources. Keep their exact URLs pinned to that revision.
+/UniGlo/Package.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Package.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/AppDelegate.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/AppDelegate.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/AppState.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/AppState.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/Logger.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/Logger.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/MainView.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/MainView.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/Models.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/Models.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/Networking/UniFiControllerClient.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/Networking/UniFiControllerClient.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/Persistence/KeychainHelper.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/Persistence/KeychainHelper.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/Persistence/PersistenceController.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/Persistence/PersistenceController.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/Scheduling/SchedulerService.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/Scheduling/SchedulerService.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/Views/DevicesView.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/Views/DevicesView.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/Views/SchedulesView.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/Views/SchedulesView.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/Views/SettingsView.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/Views/SettingsView.swift 301
+/UniGlo/Sources/UniFiLEDControllerApp/main.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Sources/UniFiLEDControllerApp/main.swift 301
+/UniGlo/Tests/UniFiLEDControllerAppTests/UniFiLEDControllerAppTests.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/Tests/UniFiLEDControllerAppTests/UniFiLEDControllerAppTests.swift 301
+/UniGlo/UniGlo.code-workspace https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/UniGlo.code-workspace 301
+/UniGlo/build_app.sh https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/build_app.sh 301
+/UniGlo/docs/commit.md https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/docs/commit.md 301
+/UniGlo/docs/plan.md https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/docs/plan.md 301
+/UniGlo/docs/spec.md https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/docs/spec.md 301
+/UniGlo/package-lock.json https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/package-lock.json 301
+/UniGlo/package.json https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/package.json 301
+/UniGlo/screenshot.js https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/screenshot.js 301
+/UniGlo/serve.js https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/serve.js 301
+/UniGlo/tools/SnapshotRunner.swift https://raw.githubusercontent.com/joshferrara/UniGlo/2d15dc1f25e2887c7d357074fd85e3e3db16e9f1/tools/SnapshotRunner.swift 301

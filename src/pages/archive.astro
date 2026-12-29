@@ -11,16 +11,18 @@ const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueO
 // Group by year
 const postsByYear = new Map<number, typeof posts>();
 for (const post of posts) {
-  const year = post.data.date.getFullYear();
+  const year = post.data.date.getUTCFullYear();
   if (!postsByYear.has(year)) postsByYear.set(year, []);
   postsByYear.get(year)!.push(post);
 }
 const years = [...postsByYear.keys()].sort((a, b) => b - a);
+const first = years.at(-1);
+const last = years[0];
 ---
 
-<BaseLayout title="Blog archive" description="Blog posts from the college era (2006–2012).">
+<BaseLayout title="Blog archive" description={`Josh Ferrara’s blog archive, with ${posts.length} posts from ${first} to ${last}.`}>
   <SectionIntro art="pen" title="Blog archive"><p>
-    250 posts from 2006 to 2012. Written at LSU, mostly
+    {posts.length} posts from {first} to {last}. Written at LSU, mostly
     on WordPress, migrated through several platforms. Preserved here as-is.
   </p></SectionIntro>
 

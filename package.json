@@ -13,7 +13,8 @@
     "generate-types": "wrangler types",
     "recap:media": "node scripts/recap-media.js",
     "recap:notion-media": "node scripts/import-notion-recap-media.js",
-    "travel:maps": "node scripts/travel-maps.js"
+    "travel:maps": "node scripts/travel-maps.js",
+    "check:launch": "node scripts/check-launch.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.1.6",
@@ -30,6 +31,8 @@
     "vite": "^7"
   },
   "devDependencies": {
+    "miniflare": "4.20260329.0",
+    "parse5": "^7.3.0",
     "playwright-core": "1.63.0"
   }
 }

@@ -1,7 +1,7 @@
 ---
 title: Perfect Popcorn
 description: "Josh's buttered ranch popcorn recipe"
-url: /popcorn
+url: /popcorn/
 status: active
 category: fun
 tags: [food, fun]

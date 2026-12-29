@@ -1,55 +1,36 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-
 import { readdirSync, readFileSync } from 'node:fs';
-
-const unlistedPaths = ['travel','guides','favorites'].flatMap(collection =>
-  readdirSync(`src/content/${collection}`).filter(name => /\.mdx?$/.test(name)).filter(name => /visibility: unlisted/.test(readFileSync(`src/content/${collection}/${name}`, 'utf8'))).map(name => `/${collection}/${name.replace(/\.mdx?$/, '')}/`)
-);
-
-// Preserve the known blog and dated WordPress URLs using the imported dates.
-const legacyRedirects = Object.fromEntries(['writing','archive'].flatMap(collection =>
-  readdirSync(`src/content/${collection}`).filter(name => /\.mdx?$/.test(name) && !name.startsWith('_')).flatMap(name => {
-    const slug = name.replace(/\.mdx?$/, '');
-    const date = readFileSync(`src/content/${collection}/${name}`, 'utf8').match(/^date:\s*["']?(\d{4})-(\d{2})-(\d{2})/m);
-    const target = `/${collection}/${slug}/`;
-    return [[`/blog/${slug}/`,target], ...(date ? [[`/${date[1]}/${date[2]}/${date[3]}/${slug}/`,target]] : [])];
-  })
-));
-
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
+import { legacyRedirects } from './scripts/legacy-redirects.mjs';
+import { archiveMedia } from './scripts/archive-media.mjs';
 
-// https://astro.build/config
+const site = 'https://joshferrara.com';
+const unlistedPaths = ['travel','guides','favorites'].flatMap(collection =>
+  readdirSync(`src/content/${collection}`).filter(name => /\.mdx?$/.test(name)).filter(name => /visibility: unlisted/.test(readFileSync(`src/content/${collection}/${name}`, 'utf8'))).map(name => `/${collection}/${name.replace(/\.mdx?$/, '')}/`)
+);
+const excluded = new Set([...unlistedPaths, '/goals/', '/search/']);
+
+// Include public standalone sites, which Astro does not discover in public/.
+const projectPages = [
+  'Trust-Check', 'Trust-Check/privacy', 'Trust-Check/support', 'Trust-Check/terms',
+  'UniGlo', 'UniGlo/get-started', 'ghostwriter', 'hard-linker',
+  'puzzle-points', 'puzzle-points/privacy', 'puzzle-points/support',
+  'ai-week', 'plex', 'popcorn', 'sea', 'tmux',
+];
+
 export default defineConfig({
-  site: 'https://joshferrara.com',
-  integrations: [mdx(), sitemap({ filter: page => !unlistedPaths.includes(new URL(page).pathname) && !new URL(page).pathname.startsWith('/search') })],
+  site,
+  markdown: { remarkPlugins: [archiveMedia] },
+  integrations: [mdx(), legacyRedirects(), sitemap({
+    customPages: projectPages.map(path => `${site}/${path}/`),
+    filter: page => !excluded.has(new URL(page).pathname),
+  })],
   adapter: cloudflare({
-    // Optimize <Image> at build time into static /_astro assets. The v13
-    // default ('cloudflare-binding') needs a Cloudflare Images binding we
-    // don't provision, so its runtime /_image endpoint 404s on Workers.
+    // Compile images at build time. This Worker has no Images binding.
     imageService: 'compile',
   }),
-  // Prefetch internal links on hover/focus so navigation feels instant.
-  prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'hover',
-  },
-  redirects: Object.fromEntries(Object.entries({
-    ...legacyRedirects,
-    '/blog/': '/writing/',
-    '/2022/': '/recaps/2022/',
-    '/2023/': '/recaps/2023/',
-    '/2024/': '/recaps/2024/',
-    '/2025/': '/recaps/2025/',
-
-    '/feed/': '/feed.xml',
-    '/library/': '/reading/',
-    '/favorites/podcasts/': '/podcasts/',
-    '/favorites/things-i-loved-in-2022/': '/recaps/2022/',
-    '/favorites/things-i-loved-in-2023/': '/recaps/2023/',
-    '/favorites/things-i-loved-in-2024/': '/recaps/2024/',
-    '/favorites/things-i-loved-in-2025/': '/recaps/2025/',
-  }).flatMap(([from, to]) => [[from, to], [from.replace(/\/$/, ''), to]])),
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });

@@ -1,7 +1,7 @@
 ---
 title: S.E.A. Archives
 description: "Disney's Society of Explorers and Adventurers"
-url: /sea
+url: /sea/
 status: active
 category: fun
 tags: [disney, web]
