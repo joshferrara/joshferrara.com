@@ -61,11 +61,9 @@ All 21 destinations on the [Notion travel index](https://joshferrara.notion.site
 
 ## The shortcut after launch
 
-Keep the existing rule during the [main domain change](launch.md). After verifying the new site on the apex, make a separate change for `lists.joshferrara.com`.
+On January 1, 2027, the [production Lists page](https://joshferrara.com/lists/) passed its link and canonical checks. After the [main domain switch](launch.md), the exact Lists host passed a temporary redirect test and then switched to a 301. HTTP and HTTPS both go to `https://joshferrara.com/lists/`, including requests with paths. The query string is preserved. The old Notion rule was saved privately for rollback.
 
-1. Verify that `https://joshferrara.com/lists/` returns the new landing page with all four links and the correct canonical URL.
-2. Save the old rule for rollback. Check the destination on production, then test a temporary redirect for the exact lists host. Test HTTP as well as HTTPS because the old site links to the HTTP address. Check a path and query string too. Make it permanent once verified.
-3. Keep the old public Notion links available during the transition. Add links to the new equivalents for anyone who bookmarked a Notion URL directly. Those requests never hit the lists subdomain.
+Keep the original public Notion links available for direct bookmarks. Requests to Notion itself bypass the Lists shortcut.
 
 ## Coverage
 
