@@ -28,8 +28,8 @@ const { Content } = await render(favorites!);
 episodes.sort((a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf());
 ---
 
-<BaseLayout title="Podcasts" description="Podcast episodes Josh Ferrara has been listening to.">
-  <SectionIntro art="record" title="Podcasts"><p>Shows I enjoy and keep coming back to.</p></SectionIntro>
+<BaseLayout title="Podcasts" description="Josh Ferrara’s current and older favorite podcasts, including TBPN, Acquired and The Layover.">
+  <SectionIntro art="record" title="Podcasts"><p>One of my favorite things about running errands is getting to put my headphones in and catch up on podcasts.</p></SectionIntro>
 
   <Prose><Content /></Prose>
   {episodes.length > 0 && (

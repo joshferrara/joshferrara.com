@@ -69,8 +69,15 @@ try {
       ['Justin Timberlake', 'Taylor Swift', 'Garth Brooks']);
     await page.goto(origin + '/favorites/mac-apps/');
     const fragments = await page.locator('main a[href^="#"]').evaluateAll(nodes => nodes.map(a => a.hash));
-    assert.equal(fragments.length, 6);
+    assert.deepEqual(fragments.sort(), [
+      '#figma', '#home-control', '#ia-writer', '#mutedeck', '#notion',
+      '#plexamp', '#rex', '#stream-deck', '#t3-code',
+    ]);
     for (const hash of fragments) assert.equal(await page.locator('main ' + hash).count(), 1, hash);
+    await fits();
+    await page.goto(origin + '/favorites/iphone-apps/');
+    await fits();
+    await page.goto(origin + '/guides/');
     await clickLink('/guides/automated-shipment-tracking/');
     assert.deepEqual(errors, []);
     await page.close();

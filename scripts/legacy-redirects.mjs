@@ -21,6 +21,7 @@ const directories = {
   '/feed/': '/feed.xml',
   '/library/': '/reading/',
   '/test/': '/projects/',
+  '/favorites/ipad-apps/': '/favorites/',
   '/favorites/podcasts/': '/podcasts/',
 };
 for (const year of [2022, 2023, 2024, 2025, 2026]) {

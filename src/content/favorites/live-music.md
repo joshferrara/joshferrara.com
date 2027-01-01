@@ -1,29 +1,35 @@
 ---
 title: "Live Music"
 category: "Favorites"
-lastUpdated: 2024-10-09
+lastUpdated: 2027-01-01
 ---
 
-### My Top 10 Concerts
+<div id="my-top-10-concerts"></div>
 
-### A really difficult list to make
+### Top Concerts
 
-I’ve thrown around the phrase “that was one of my favorite shows ever”, so now it’s time to actually make that list. Once again, these are my favorites, not necessarily the objective best.
+<p id="a-really-difficult-list-to-make">I’ve said “that was one of my favorite shows ever” enough times that I figured I should probably write them down. Here they are in the order I saw them.</p>
 
-1. Coldplay
-1. The Killers
-1. Snow Patrol
-1. U2 / Muse
-1. MuteMath
-1. John Mayer
-1. Taylor Swift
-1. Switchfoot
-1. Beyoncé
-1. Kanye West
+1. **Better Than Ezra** at Groovin’ on the Grounds (2005)
+2. **P.O.D.** at Cornerstone (2006)
+3. **The Killers** at Baton Rouge River Center (2007)
+4. **The Police** at New Orleans Arena (2007)
+5. **Snow Patrol & Death Cab** at BR River Center (2008)
+6. **Muse & U2** at Reliant Stadium (2009)
+7. **Coldplay** at The Woodlands (2009)
+8. **Mutemath** at Chelsea’s Cafe (2011)
+9. **Angels & Airwaves** at Avalon L.A. (2012)
+10. **Jay-Z & Beyoncé** at AT&T Stadium (2014)
+11. **Kanye** at American Airlines Center (2016)
+12. **Beyoncé** at AT&T Stadium (2016)
+13. **The 1975** at Bill Graham Auditorium (2019)
+14. **Deadmau5** at Red Rocks (2021)
+15. **John Mayer** at MSG (2022)
+16. **Paramore & Taylor Swift** at La Défense Arena (2024)
 
 ### The Wishlist
 
-There are still a few acts I would love to see, and I have a suspicion some of them would end up on the top 10 list.
+I have a feeling a few of these could end up on the list above.
 
 - [x] Justin Timberlake
 - [ ] Lil Wayne
@@ -34,3 +40,9 @@ There are still a few acts I would love to see, and I have a suspicion some of t
 - [x] Taylor Swift
 - [ ] Kendrick Lamar
 - [x] Garth Brooks
+- [ ] Kacey Musgraves
+- [ ] Ella Langley
+- [ ] Dua Lipa
+- [ ] Gracie Abrams
+- [ ] Childish Gambino
+- [ ] Bilmuri

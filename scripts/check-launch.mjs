@@ -76,6 +76,8 @@ for (const [from, to] of Object.entries(posts)) {
 for (const [from, to] of Object.entries({
   '/feed': '/feed.xml', '/feed/': '/feed.xml', '/feed/index.xml': '/feed.xml',
   '/blog/': '/writing/', '/sitemap.xml': '/sitemap-index.xml', '/2025': '/recaps/2025/',
+  '/favorites/ipad-apps': '/favorites/', '/favorites/ipad-apps/': '/favorites/',
+  '/favorites/ipad-apps/index.html': '/favorites/',
 })) assert.equal(redirects.get(from), to, from);
 
 const sitemap = new Set([...read('/sitemap-0.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
@@ -83,6 +85,8 @@ assert(read('/robots.txt').includes(origin + '/sitemap-index.xml'));
 assert(read('/sitemap-index.xml').includes(origin + '/sitemap-0.xml'));
 assert(read('/feed.xml').includes('<link>' + origin + '/</link>'));
 assert(sitemap.has(origin + '/lists/'));
+assert(!sitemap.has(origin + '/favorites/ipad-apps/'));
+assert(!read('/favorites/index.html').includes('/favorites/ipad-apps'));
 for (const path of temporary) assert(!sitemap.has(origin + path), path);
 const canonicals = new Map();
 const sources = new Map();

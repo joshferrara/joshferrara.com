@@ -2,14 +2,14 @@
 
 December 29, 2026 · [Existing shortcut](https://lists.joshferrara.com/) · [Notion landing page](https://joshferrara.notion.site/) · [Preview directory](https://v9.joshferrara.workers.dev/explore/)
 
-All 15 populated Notion entries have a destination on the new site. The changes below are in the local build as of December 31, 2026. The preview links in the tables show the last deployed version.
+Of the 15 populated Notion entries, 14 have dedicated pages. The retired iPad Apps URL redirects to Favorites. The changes below are in the local build as of December 31, 2026. The preview links in the tables show the last deployed version.
 
 ## Before retiring the Notion redirect
 
 - [x] **[Josh’s Lists](../src/pages/lists.astro)** links to Travel, Favorites, Guides and Annual Recaps. Explore and the site menu link back to Lists.
 - [x] **Hospitals** has all 19 items from Josh’s screenshots. The four groups and individual items can be checked off. Progress stays in the current tab.
 - [x] **Live Music** marks Justin Timberlake, Taylor Swift and Garth Brooks as seen.
-- [x] **Mac Apps** links to Automated Shipment Tracking and six entries within the list. The invitation to read the unfinished Notion guide is removed.
+- [x] **Mac Apps** links to nine entries within the list. The original Automated Shipment Tracking guide remains in Guides and describes the older Deliveries workflow.
 - [x] **Guides** describes the three available articles.
 - [x] **Placeholders** stay out of the build, search and sitemap. Their old URLs temporarily redirect to the parent section. When a page is ready, replace the notes with finished content and remove `visibility: placeholder`. Set `growthStage: published` for a finished guide.
 - [ ] Check `/lists/` and the four destination pages on the deployed preview and then on the production domain before updating the shortcut.
@@ -18,14 +18,14 @@ All 15 populated Notion entries have a destination on the new site. The changes 
 
 | Notion page | New site | Review notes |
 | --- | --- | --- |
-| [Cameras](https://joshferrara.notion.site/Cameras-42daedfb8eb0480fb4d9565ed425c7f2) | [`/favorites/cameras/`](https://v9.joshferrara.workers.dev/favorites/cameras/) | Gear list is present. Confirm the everyday kit is still current. |
-| [iPad Apps](https://joshferrara.notion.site/iPad-Apps-6caa17f04ff04aca88ed52730edd6eee) | [`/favorites/ipad-apps/`](https://v9.joshferrara.workers.dev/favorites/ipad-apps/) | August 2023. Review the current app list, including Tweetbot and Pocket. |
-| [iPhone Apps](https://joshferrara.notion.site/iPhone-Apps-9e632078eacd4ff7b915d3684c9dc00c) | [`/favorites/iphone-apps/`](https://v9.joshferrara.workers.dev/favorites/iphone-apps/) | March 2022. Review Dark Sky, Tweetbot and Pocket against the latest recap. |
-| [Live Music](https://joshferrara.notion.site/Live-Music-c4b642b21759401190730a82918da4f1) | [`/favorites/live-music/`](https://v9.joshferrara.workers.dev/favorites/live-music/) | All nine wishlist entries retain their status. |
-| [Mac Apps](https://joshferrara.notion.site/Mac-Apps-9319381b93114c76a256798e3998aee5) | [`/favorites/mac-apps/`](https://v9.joshferrara.workers.dev/favorites/mac-apps/) | All 57 external destinations are present. Seven internal links are restored. |
-| [Podcasts](https://joshferrara.notion.site/Podcasts-6d255c73b2514d078d34784de0e078ef) | [`/podcasts/`](https://v9.joshferrara.workers.dev/podcasts/) | All 20 shows are present. Readers can send recommendations by email. |
-| [Tech Things](https://joshferrara.notion.site/Tech-Things-428867055133457ba992bdbc8a5ae1ac) | [`/favorites/tech-things/`](https://v9.joshferrara.workers.dev/favorites/tech-things/) | December 2023. Check whether the iPhone 12 Pro and desk gear are still current. |
-| [TV Shows](https://joshferrara.notion.site/TV-Shows-109b90a3a06d49df9965d07edf3d8e43) | [`/favorites/tv-shows/`](https://v9.joshferrara.workers.dev/favorites/tv-shows/) | The list is present. Explain the asterisks or drop them. |
+| [Cameras](https://joshferrara.notion.site/Cameras-42daedfb8eb0480fb4d9565ed425c7f2) | [`/favorites/cameras/`](https://v9.joshferrara.workers.dev/favorites/cameras/) | Reviewed January 1, 2027. Confirmed the Canon and Leica kits. Everyday Camera is hidden for now. |
+| [iPad Apps](https://joshferrara.notion.site/iPad-Apps-6caa17f04ff04aca88ed52730edd6eee) | [`/favorites/ipad-apps/`](https://v9.joshferrara.workers.dev/favorites/ipad-apps/) | Retired during review. The old URL permanently redirects to `/favorites/`. |
+| [iPhone Apps](https://joshferrara.notion.site/iPhone-Apps-9e632078eacd4ff7b915d3684c9dc00c) | [`/favorites/iphone-apps/`](https://v9.joshferrara.workers.dev/favorites/iphone-apps/) | Updated January 1, 2027. The six reviewed categories include 39 apps, with Paprika and Mela grouped together. |
+| [Live Music](https://joshferrara.notion.site/Live-Music-c4b642b21759401190730a82918da4f1) | [`/favorites/live-music/`](https://v9.joshferrara.workers.dev/favorites/live-music/) | The revised list covers 16 concerts from 2005 to 2024. The wishlist keeps the original nine entries and their checkmarks, plus six new artists. |
+| [Mac Apps](https://joshferrara.notion.site/Mac-Apps-9319381b93114c76a256798e3998aee5) | [`/favorites/mac-apps/`](https://v9.joshferrara.workers.dev/favorites/mac-apps/) | Reviewed 17 top recommendations, 23 general purpose apps, seven development entries, five hardware picks and three honorable mentions. Plexamp is the primary music app. Rex and T3 Code link back to their top recommendations. |
+| [Podcasts](https://joshferrara.notion.site/Podcasts-6d255c73b2514d078d34784de0e078ef) | [`/podcasts/`](https://v9.joshferrara.workers.dev/podcasts/) | Reviewed January 1, 2027. The original 20-show list is now 9 current favorites and 10 older favorites. Readers can still send recommendations by email. |
+| [Tech Things](https://joshferrara.notion.site/Tech-Things-428867055133457ba992bdbc8a5ae1ac) | [`/favorites/tech-things/`](https://v9.joshferrara.workers.dev/favorites/tech-things/) | Reviewed January 1, 2027. Kept Main Gear and Supporting Gear and removed Accessories. |
+| [TV Shows](https://joshferrara.notion.site/TV-Shows-109b90a3a06d49df9965d07edf3d8e43) | [`/favorites/tv-shows/`](https://v9.joshferrara.workers.dev/favorites/tv-shows/) | Reviewed January 1, 2027. Kept 48 shows and removed the unexplained asterisks. |
 | [Clothing](https://joshferrara.notion.site/Clothing-828f670cee7344f89bd78ceeeb9ef83f) | [Placeholder source](../src/content/favorites/clothing.md) | Empty in Notion. |
 | [Everyday Carry](https://joshferrara.notion.site/Everyday-Carry-6f6bfaff68e84152a1d3ec54db1055e8) | [Placeholder source](../src/content/favorites/everyday-carry.md) | Empty in Notion. |
 | [Household Items](https://joshferrara.notion.site/Household-Items-a544686d798647fc813ff523ac02d636) | [Placeholder source](../src/content/favorites/household-items.md) | Empty in Notion. |

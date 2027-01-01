@@ -1,7 +1,7 @@
 ---
 title: "TV Shows"
 category: "Favorites"
-lastUpdated: 2023-12-19
+lastUpdated: 2027-01-01
 ---
 
 ### Top List
@@ -23,7 +23,6 @@ lastUpdated: 2023-12-19
 - Frasier
 - 24
 - CSI Miami
-- Star Trek
 - Bob's Burgers
 - 30 Rock
 - Arrested Development
@@ -35,15 +34,23 @@ lastUpdated: 2023-12-19
 - Sherlock
 - Band of Brothers
 - John Adams
-- Chernobyl*
+- Chernobyl
 - Gotham
 - Smash
 - This Is Us
 - Parenthood
-- The Queen's Gambit*
+- The Queen's Gambit
 - Silicon Valley
 - Schitt's Creek
-- Wandavision*
 - Space Force
 - For All Mankind
 - The Crown
+- Severance
+- Andor
+- Pluribus
+- Star City
+- The Studio
+- Shrinking
+- Widow’s Bay
+- The Bear
+- The White Lotus

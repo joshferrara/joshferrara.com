@@ -1,25 +1,25 @@
 ---
 title: "Tech Things"
 category: "Favorites"
-lastUpdated: 2023-12-19
+lastUpdated: 2027-01-01
 ---
 
 ### Main Gear
 
-- Macbook Pro 16"
-- iPad Pro 11"
-- iPhone 12 Pro
+- 16-inch MacBook Pro
+- MacBook Neo
+- M4 Mac mini
+- iPhone 16 Pro Max
+- Raspberry Pi 5
 
 ### Supporting Gear
 
-- Custom Keyboard(s)
--  Magic Trackpad
-- Streamdeck
-- Sony RX100V
-
-### Accessories
-
-- Phone magsafe stand
-- [standdesk.co](http://standdesk.co) desk
-- Fully Jarvis dual monitor arm
-- Elgato camera stand
+- Custom mechanical keyboards
+- RAMA WORKS U80-A
+- Apple Magic Trackpad
+- Elgato Stream Deck
+- Elgato Stream Deck Pedal
+- Elgato Prompter
+- Sony RX100 V (my webcam)
+- AirPods Pro 3
+- UniFi Travel Router
