@@ -15,7 +15,7 @@ const segments = Astro.url.pathname.split('/').filter(Boolean);
 const section = segments[0] || '';
 const labels: Record<string,string> = { writing:'Writing', travel:'Travel', guides:'Guides', favorites:'Favorites', recaps:'Recaps', archive:'Archive', tweets:'Tweets', projects:'Projects' };
 const detail = ['writing','travel','guides','favorites','recaps','archive'].includes(section) && segments.length === 2;
-const standalone = ['projects','about','now','reading','watching','listening','podcasts'].includes(section);
+const standalone = ['projects','about','now','lists','reading','watching','listening','podcasts'].includes(section);
 const indexed = searchable && !noindex && (detail || standalone || section === 'tweets');
 const searchType = labels[section] || 'Elsewhere';
 ---

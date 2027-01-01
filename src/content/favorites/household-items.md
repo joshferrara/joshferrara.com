@@ -1,5 +1,5 @@
 ---
-visibility: unlisted
+visibility: placeholder
 title: "Household Items"
 category: "Favorites"
 lastUpdated: 2023-12-19

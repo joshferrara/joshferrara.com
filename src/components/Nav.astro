@@ -11,7 +11,7 @@ const links = [
 ];
 const path = Astro.url.pathname;
 const active = (href: string) => href === '/explore/'
-  ? /^\/(explore|travel|guides|favorites|recaps|reading|watching|listening|podcasts|now)(\/|$)/.test(path)
+  ? /^\/(explore|lists|travel|guides|favorites|recaps|reading|watching|listening|podcasts|now)(\/|$)/.test(path)
   : path.startsWith(href);
 ---
 <header class="site-header" data-pagefind-ignore>

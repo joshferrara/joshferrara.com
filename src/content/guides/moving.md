@@ -1,5 +1,5 @@
 ---
-visibility: unlisted
+visibility: placeholder
 title: "Moving"
 date: 2022-03-10
 description: "A reminder for a future moving guide."

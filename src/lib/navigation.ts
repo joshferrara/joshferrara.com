@@ -1,6 +1,6 @@
 export const sections = [
   { title: 'About Josh', links: [
-    ['About me', '/about/'], ['Now', '/now/'], ['Travel', '/travel/'], ['Annual recaps', '/recaps/'],
+    ['About me', '/about/'], ['Now', '/now/'], ['Lists', '/lists/'], ['Travel', '/travel/'], ['Annual recaps', '/recaps/'],
   ] },
   { title: 'Writing & work', links: [
     ['Writing', '/writing/'], ['Building', '/projects/'], ['Guides', '/guides/'], ['Talks', '/talks/'],

@@ -4,7 +4,7 @@ export function formatDate(date: Date, options: Intl.DateTimeFormatOptions = { m
 }
 
 export function isDiscoverable(entry: { id: string; data: { visibility?: string } }) {
-  return !entry.id.startsWith('_') && entry.data.visibility !== 'unlisted';
+  return !entry.id.startsWith('_') && (entry.data.visibility ?? 'public') === 'public';
 }
 
 export function readingTime(body = '') {

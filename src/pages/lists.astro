@@ -1,0 +1,19 @@
+---
+import Collections from '../components/Collections.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Josh’s Lists" description="My favorite places to eat, apps I use, guides I share with friends and the things I loved each year.">
+  <header>
+    <h1 class="with-flourish">Josh’s Lists</h1>
+    <p>For years I’ve kept lists like these on my phone. After copying and pasting the same ones into texts to friends a few times, I figured it might be easier to send a link. :)</p>
+  </header>
+  <Collections />
+</BaseLayout>
+
+<style>
+  h1 { font-weight:720; letter-spacing:-.045em; }
+  p { margin: .65rem 0 2rem; max-width: 55ch; font-size: 1.08rem; line-height: 1.55; color: var(--color-text-muted); }
+</style>

@@ -8,7 +8,8 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const favorites = await getCollection('favorites');
-  return favorites.filter((f) => !f.id.startsWith('_') && !f.id.startsWith('things-i-loved-in-') && f.id !== 'podcasts').map((fav) => ({
+  return favorites.filter(f => f.data.visibility !== 'placeholder' && !f.id.startsWith('_')
+    && !f.id.startsWith('things-i-loved-in-') && f.id !== 'podcasts').map((fav) => ({
     params: { slug: fav.id },
     props: { fav },
   }));
@@ -33,6 +34,10 @@ const { Content } = await render(fav);
 </BaseLayout>
 
 <style>
+  article :global(.contains-task-list) { list-style: none; padding: 0; }
+  article :global(.task-list-item input) { accent-color: var(--color-accent); margin-right: .45rem; }
+  article :global(.task-list-item:has(:checked)) { text-decoration: line-through; color: var(--color-text-muted); }
+  article :global(a[id]:target) { color: var(--color-text-heading); background: var(--color-warm-bg); }
   .fav-header { margin-bottom: var(--space-6); }
   .fav-category { font-size: var(--text-sm); color: var(--color-accent); font-variant-caps: all-small-caps; letter-spacing: 0.06em; font-weight: 600; }
   .fav-header h1 { font-size: var(--text-3xl); margin-top: var(--space-1); }

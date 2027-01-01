@@ -14,6 +14,7 @@ Check the complete redirect chain and the installed app's update check after the
 
 ## Before changing traffic
 
+- [ ] After building, run `node scripts/test-lists.js` with Playwright Chromium installed. Check the [Lists audit](notion-lists-audit.md) before changing the shortcut separately after launch.
 - [ ] Run `npm ci`, then `npm run build` and `npm run check:launch -- ../joshferrara.github.com`. Use Node 22.12 or later. Without a sibling checkout, `npm run check:launch` still checks the built Worker and its assets. The three fallback warnings during this test are deliberate simulations of bad upstream feeds.
 - [ ] Check for new commits to the old site and the seven projects in the table below. Refresh any changed public pages and downloads. Include the new files in the deployment commit. Check `git status` for unrelated changes first.
 - [ ] Deploy the reviewed revision to the existing v9 preview. Match the successful Workers Build to its commit and check the preview response, including the new `X-Robots-Tag: noindex`. Check a full-size photo in Travel and Recaps, the reading and listening data, search results, and the URLs below. The launch changes must reach v9 before routing the domain.
@@ -45,6 +46,8 @@ Check the complete redirect chain and the installed app's update check after the
 | --- | --- |
 | `http://joshferrara.com/archive/?ref=test` and `https://www.joshferrara.com/archive/?ref=test` | 301 to `https://joshferrara.com/archive/?ref=test` |
 | `/`, `/projects/`, `/archive/` | 200, new site, self-canonical HTTPS URL |
+| `/lists/` | 200 with links to Travel, Favorites, Guides and Annual Recaps |
+| `/guides/hospitals/#my-hospital-packing-list` | Four groups and 19 items. Check a few and return in the same tab to confirm they stay checked. |
 | `/2009/05/06/interesting-thoughts/` and `/2009/05/05/interesting-thoughts/` | Both 301 to `/archive/interesting-thoughts/` |
 | `/?p=16&ref=test` | 301 to `/archive/red/?ref=test` |
 | `/feed/` and `/feed/index.xml` | 301 to valid RSS at `/feed.xml` |

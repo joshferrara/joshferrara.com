@@ -7,6 +7,7 @@ This site aggregates both hand-authored content (essays, notes, projects) and ex
 ## Content
 
 - Explore: /explore/ — A guide to the site
+- Lists: /lists/ — Travel, favorites, guides and annual recaps
 
 - Writing: /writing/ — Blog posts, essays, long-form pieces (2012–present)
 - Projects: /projects/ — Side projects and tools

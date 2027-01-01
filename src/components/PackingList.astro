@@ -1,0 +1,68 @@
+---
+interface Props {
+  groups: Record<string, string[]>;
+}
+const { groups } = Astro.props;
+---
+
+<packing-list>
+  {Object.entries(groups).map(([group, items]) => (
+    <fieldset data-key={`packing:${Astro.url.pathname}:${group}`}>
+      <legend>
+        <label><input type="checkbox" hidden />{group}</label>
+      </legend>
+      {items.map(item => (
+        <label><input type="checkbox" value={item} /><span>{item}</span></label>
+      ))}
+    </fieldset>
+  ))}
+</packing-list>
+
+<script>
+  class PackingList extends HTMLElement {
+    connectedCallback() {
+      // Keep each visitor’s progress in this tab, including across Astro navigation.
+      this.querySelectorAll('fieldset').forEach(group => {
+        const all = group.querySelector<HTMLInputElement>('legend input')!;
+        const items = Array.from(group.querySelectorAll<HTMLInputElement>(':scope > label input'));
+        // During an Astro page swap location can still point at the previous page.
+        const key = group.dataset.key!;
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(key) ?? '[]');
+          for (const item of items) item.checked = saved.includes(item.value);
+        } catch { /* Checkboxes also work with browser storage disabled. */ }
+
+        const sync = () => {
+          const packed = items.filter(item => item.checked);
+          all.checked = packed.length === items.length;
+          all.indeterminate = packed.length > 0 && !all.checked;
+          return packed.map(item => item.value);
+        };
+        sync();
+        all.hidden = false;
+        group.onchange = event => {
+          if (event.target === all) {
+            for (const item of items) item.checked = all.checked;
+          }
+          const packed = sync();
+          try {
+            if (packed.length) sessionStorage.setItem(key, JSON.stringify(packed));
+            else sessionStorage.removeItem(key);
+          } catch { /* Storage is optional. */ }
+        };
+      });
+    }
+  }
+  customElements.define('packing-list', PackingList);
+</script>
+
+<style>
+  packing-list { display: block; font: 1.05rem/1.45 var(--font-sans); }
+  fieldset { border: 0; min-inline-size: 0; }
+  fieldset + fieldset { margin-top: 1.25rem; }
+  legend { font-size: 1.2rem; font-weight: 700; }
+  label { display: flex; align-items: center; gap: .8rem; cursor: pointer; min-height: 44px; padding: .35rem 0; }
+  fieldset > label { margin-left: 1.5rem; }
+  input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--color-accent); cursor: pointer; }
+  input:checked + span { text-decoration: line-through; color: var(--color-text-muted); }
+</style>

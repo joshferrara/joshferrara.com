@@ -25,20 +25,12 @@ I’ve thrown around the phrase “that was one of my favorite shows ever”, so
 
 There are still a few acts I would love to see, and I have a suspicion some of them would end up on the top 10 list.
 
-Justin Timberlake
-
-Lil Wayne
-
-Drake
-
-Adele
-
-Rihanna
-
-Incubus
-
-Taylor Swift
-
-Kendrick Lamar
-
-Garth Brooks
+- [x] Justin Timberlake
+- [ ] Lil Wayne
+- [ ] Drake
+- [ ] Adele
+- [ ] Rihanna
+- [ ] Incubus
+- [x] Taylor Swift
+- [ ] Kendrick Lamar
+- [x] Garth Brooks

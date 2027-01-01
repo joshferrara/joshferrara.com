@@ -81,7 +81,7 @@ const guides = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/guides' }),
   schema: z.object({
     title: z.string(),
-    visibility: z.enum(['public', 'unlisted']).default('public'),
+    visibility: z.enum(['public', 'unlisted', 'placeholder']).default('public'),
     date: z.coerce.date(),
     description: z.string().optional(),
     tags: z.array(z.string()).default([]),
@@ -93,7 +93,7 @@ const favorites = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/favorites' }),
   schema: z.object({
     title: z.string(),
-    visibility: z.enum(['public', 'unlisted']).default('public'),
+    visibility: z.enum(['public', 'unlisted', 'placeholder']).default('public'),
     category: z.string(),
     lastUpdated: z.coerce.date().optional(),
   }),

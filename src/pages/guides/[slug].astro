@@ -9,7 +9,7 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
-  return guides.filter((g) => !g.id.startsWith('_')).map((guide) => ({
+  return guides.filter(g => !g.id.startsWith('_') && g.data.visibility !== 'placeholder').map((guide) => ({
     params: { slug: guide.id },
     props: { guide },
   }));

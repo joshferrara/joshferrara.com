@@ -14,20 +14,20 @@ If you only check out a few apps on this list, these are my top recommendations.
   - You should be using a password manager. The one built into your phone or computer is okay, but using a dedicated app is a huge way you can bump up your security. I’ve been using 1Password for over a decade, and I can tell you they are the best.
 - [Deliveries](https://deliveries.app/)
   - The greatest package tracking app. You’ll want this on Mac and iOS.
+  - Here’s how I [automatically add tracking numbers from Gmail](/guides/automated-shipment-tracking/).
 - [Drafts](https://getdrafts.com/)
   - This is my scratch note pad all day long. Syncs between Mac and iPhone. Has actions to send a note to other places (for example: a text, an email, a tweet, etc). To quote their marketing material: This is where all of my text starts.
 - [Hand Mirror](https://handmirror.app/)
   - If you’re on video calls throughout your day, this is a quick way to see your camera before you jump into a call. Check your hair or surroundings, avoid embarrassment.
-- [Home Control](https://apps.apple.com/us/app/homecontrol-menu-for-homekit/id1547121417?mt=12)
+- <a id="home-control" href="https://apps.apple.com/us/app/homecontrol-menu-for-homekit/id1547121417?mt=12">Home Control</a>
   - If you use Apple HomeKit to control any smart devices in your home, this little app lets you trigger smart devices from your Mac, with keyboard shortcuts.
-  - Pro tip: Pair this with a StreamDeck to have a physical control center for devices all around your house.
+  - Pair this with a [Stream Deck](#stream-deck) to have a physical control center for devices all around your house.
 - [Hazel](https://www.noodlesoft.com/)
   - Automate file organization tasks on your Mac. Move screenshots to the trash after 5 minutes. Delete downloads older than 30 days. Organize photos from your camera into sorted folders by date. This little workflow tool is extremely powerful.
 - [Loom](https://www.loom.com/)
   - We live in an asynchronous world, but not all communication is best through text. I use this tool to send quick video messages, and even screen share to clearly explain an idea as quickly as possible.
-- [Notion](https://www.notion.so/)
+- <a id="notion" href="https://www.notion.so/">Notion</a>
   - I subscribe to the idea that our brains are best used to solve problems, not remembering data. This app is truly an extension of my brain, it’s where I store so much data. Family details, household projects, hobbies, side work, travel plans... Truly all parts of my life are stored here. If you’ve ever wanted a single place to keep up with your life, this can be that place. If you can’t tell, I’m passionate about this app.
-  - Pro tip: Check out my guide for a deeper dive.
 - [Paprika](https://www.paprikaapp.com/)
   - Keep up with your recipes, build grocery lists, scale to serve more guests. If you cook, this app is a game-changer. Get it on iOS too and sync between platforms!
 - [Raycast](https://www.raycast.com/)
@@ -50,8 +50,8 @@ This is a long list, I get it. But I think these are all useful and worth checki
 - [Calcbot](https://tapbots.com/calcbot/mac/)
   - I wish this was the calculator that shipped with the Mac. A simple calculator, with a running history of your calculations to quickly jump back to, and a unit conversion tool. I’ve been using this one for more than a decade and it’s still one of my favs.
 - [Choosy](https://www.choosyosx.com/)
-  - If you use multiple web browsers, this app lets you specific which links open in which browser. Think “Chrome for my work sites, Safari for personal”. Set up rules to auto-route your links, or have Choosy ask you when you click a new link.
-  - Pro tip: You can also use this to route things like Spotify, Figma, or Notion links to open in their app instead of in a browser.
+  - If you use multiple web browsers, this app lets you specify which links open in which browser. Think “Chrome for my work sites, Safari for personal”. Set up rules to auto-route your links, or have Choosy ask you when you click a new link.
+  - You can also have [Spotify](#spotify), [Figma](#figma) and [Notion](#notion) links open directly in their apps.
 - [CleanMyMac X](https://macpaw.com/cleanmymac)
   - Clean up junk on your Mac to keep things running smoothly. No matter how tidy you think you are, your computer needs a deep clean from time to time. This is the app.
 - [CloudApp](https://www.getcloudapp.com/)
@@ -65,11 +65,11 @@ This is a long list, I get it. But I think these are all useful and worth checki
   - If you find yourself wanting to stream or capture video from your computer, this is a powerful option. Streaming to Twitch, YouTube, Facebook etc, are all easy with this. You’ll have the option to switch between cameras, screen shares and other content.
 - [Mmhmm](https://www.mmhmm.app/)
   - If you give presentations over video calls, this app lets you incorporate on-screen slides and images in some really fun and engaging ways. A nice upgrade from screen-sharing a deck.
-- [Figma](https://www.figma.com/)
+- <a id="figma" href="https://www.figma.com/">Figma</a>
   - The future of design tools, built as a web app for live collaboration and sharing. I fell in love with this tool at work, and now I use it for nearly all design work.
 - [HandBrake](https://handbrake.fr/)
   - If you need to grab or convert video files from one format to another, this is the tool you want.
-- [iA Writer](https://ia.net/writer)
+- <a id="ia-writer" href="https://ia.net/writer">iA Writer</a>
   - My preferred writing app when I need to zone in and focus. With a nearly blank screen, everything fades away leaving nothing but your text on screen. Very refreshing.
 - [iStat Menus](https://bjango.com/mac/istatmenus/)
   - A helpful menu bar app that gives you insights into your computer health. Battery, power consumption, memory usage, available storage, network traffic, and more. Very helpful.
@@ -100,7 +100,7 @@ This is a long list, I get it. But I think these are all useful and worth checki
 - [Transmission](https://transmissionbt.com/)
   - My favorite bit torrent client. Lightweight and simple, supports magnet links, and allows you to set up automations as well. If you’re in this world, this is the best.
 - [Ulysses](https://ulysses.app/)
-  - My favorite app for long-form writing. Similar focus tools to IA Writer, with the addition of great organization of outline tools. Build chapter structure, organize the sections of a talk or presentation, or even structure future blog post roadmaps. Sync w/ their iOS apps to access your writing wherever you are.
+  - My favorite app for long-form writing. It has similar focus tools to [iA Writer](#ia-writer), plus some great outlining tools. Build chapter structure, organize the sections of a talk or presentation, or even structure future blog post roadmaps. Sync w/ their iOS apps to access your writing wherever you are.
 - [Via](https://www.caniusevia.com/)
   - Via let’s me configure my custom keyboards however I want. Create macros, function layers, and more.
 - [Vidl](https://omz-software.com/vidl/)
@@ -129,11 +129,11 @@ These are most useful in software development, but you may find use for them in 
 These accompany a hardware device, which I also recommend.
 
 - [Sonos](https://www.sonos.com/)
-  - Wireless speaker system for your home or office. Connect the speakers to your wife network, and then control what’s playing. Move speakers around your house easily.
+  - Wireless speaker system for your home or office. Connect the speakers to your Wi-Fi network, and then control what’s playing. Move speakers around your house easily.
   - Pro tip: Get a Sonos soundbar for your TV and now you’ve got a wireless surround sound system.
-- [Stream Deck](https://www.elgato.com/en/stream-deck)
+- <a id="stream-deck" href="https://www.elgato.com/en/stream-deck">Stream Deck</a>
   - A customizable control deck for your computer. Originally used by video game streamers to control their camera shots and streams, now it’s useful for controlling anything on your computer. I use mine to mute/unmute on calls, turn on my camera, turn on the lamps around my office, and even control my music.
-  - Pro tip: Pair this with HomeControl to trigger commands on your HomeKit-enabled smart home devices.
+  - Pair this with [Home Control](#home-control) to trigger commands on your HomeKit-enabled smart home devices.
 
 ### 🏅 Honorable Mentions
 
@@ -143,7 +143,7 @@ These need no introduction, but they’re here for completeness.
   - The OGs. Editing photos, audio, or video, designing graphics, creating motion graphics, etc. This suite of tools is the standard in make creative fields. Lots of alternatives, but I just can’t quit Adobe fully.
 - [Slack](https://slack.com/)
   - A team chat tool that lets you break up conversations by topic. Lots of apps do it, but Slack does it best.
-- [Spotify](https://www.spotify.com/)
+- <a id="spotify" href="https://www.spotify.com/">Spotify</a>
   - My music app of choice. There are many ways I wish it was better, but it is unfortunately still better than the competition.
 - [Zoom](https://zoom.us/)
   - We all know what Zoom is. Here’s the thing… it’s not a great app, it has some things that could use improving. But it’s where the majority of people are, so it’s worth having on your computer.

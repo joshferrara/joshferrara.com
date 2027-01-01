@@ -29,12 +29,12 @@ Of course, podcasts are as diverse as the people listening to them, so this is o
 1. [The Tim Ferriss Show](http://fourhourworkweek.com/podcast/) — A show about “deconstructing world-class performers”. I always walk away with something to work on.
 1. [StartUp](https://gimletmedia.com/show/startup/)  — A show about what it’s really like to start a business.
 1. [Serial](https://serialpodcast.org/)  — No list of podcasts is complete without this one; the literal most popular podcast ever. A modern spin on the classic radio mystery show.
-1. [Conan O’Brien Needs A Friend](https://www.earwolf.com/show/conan-obrien/) —
-1. [Armchair Expert w/ Dax Shephard](https://armchairexpertpod.com/) —
+1. [Conan O’Brien Needs a Friend](https://www.earwolf.com/show/conan-obrien/)
+1. [Armchair Expert with Dax Shepard](https://armchairexpertpod.com/)
 1. [The Daily](https://www.nytimes.com/column/the-daily) — A 20-minute daily podcast from The New York Times. Diving in to current cultural events in quick, bite-sized way.
 1. [This Cultural Moment](https://thisculturalmoment.com/) — A podcast about following Jesus in the post-Christian world.
 1. [Extremities](https://anchor.fm/extremities) — Why and how people live in earth's most isolated and extreme locations.
 
 ---
 
-What are your favorite podcasts? I’m always looking for new shows, so post a comment below, or let me know [on Twitter](https://twitter.com/joshbob)!
+What are your favorite podcasts? I’m always looking for new shows, so [send me a few](mailto:joshferrara@gmail.com)!

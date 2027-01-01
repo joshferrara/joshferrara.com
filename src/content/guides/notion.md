@@ -1,5 +1,5 @@
 ---
-visibility: unlisted
+visibility: placeholder
 title: "Notion"
 date: 2024-12-06
 description: "A reminder for a future Notion guide."

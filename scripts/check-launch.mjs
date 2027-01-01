@@ -16,6 +16,7 @@ const read = path => readFileSync(client + path, 'utf8');
 const posts = json('src/data/legacy-posts.json');
 const wordpress = json('src/data/wordpress-links.json');
 const paths = new Set([
+  '/lists/', '/favorites/', '/guides/', '/travel/', '/recaps/', '/podcasts/',
   '/', '/goals/', '/twitter/', '/twitter/tweets.csv', '/feed.xml', '/feed.md', '/index.md',
   '/blog.md', '/archive.md', '/sitemap-index.xml', '/sitemap-0.xml', '/robots.txt', '/llms.txt',
   '/pagefind/pagefind.js', '/pinterest-f8f2c.html', '/keybase.txt', '/public/styles/main.css',
@@ -48,11 +49,17 @@ if (process.argv[2]) {
 }
 
 const redirects = new Map();
+const temporary = new Set();
 for (const line of read('/_redirects').split('\n')) {
   if (!line.trim() || line.startsWith('#')) continue;
   const [from, to, status] = line.split(/\s+/);
   assert(!redirects.has(from), `Duplicate redirect ${from}`);
-  assert.equal(status, '301', from);
+  if (status === '302') {
+    const placeholder = from.match(/^(\/(?:favorites|guides)\/)([^/]+)(?:\/(?:index\.html)?)?$/);
+    assert(placeholder, `Unexpected temporary redirect: ${from}`);
+    assert.equal(to, placeholder[1], from);
+    temporary.add(from);
+  } else assert.equal(status, '301', from);
   redirects.set(from, to);
   if (to.startsWith('/')) paths.add(to);
 }
@@ -75,6 +82,8 @@ const sitemap = new Set([...read('/sitemap-0.xml').matchAll(/<loc>([^<]+)<\/loc>
 assert(read('/robots.txt').includes(origin + '/sitemap-index.xml'));
 assert(read('/sitemap-index.xml').includes(origin + '/sitemap-0.xml'));
 assert(read('/feed.xml').includes('<link>' + origin + '/</link>'));
+assert(sitemap.has(origin + '/lists/'));
+for (const path of temporary) assert(!sitemap.has(origin + path), path);
 const canonicals = new Map();
 const sources = new Map();
 function track(ref, page) {
@@ -114,7 +123,11 @@ for (const file of readdirSync(client, { recursive: true, withFileTypes: true })
   const path = resolve(file.parentPath, file.name).slice(client.length);
   if (path.endsWith('.html')) {
     const page = path.replace(/index\.html$/, '');
-    visit(parse(read(path)), page);
+    const body = read(path);
+    if (/^\/(guides|favorites)\//.test(page)) {
+      assert.doesNotMatch(body, /TODO:|not available from the public crawl/, page);
+    }
+    visit(parse(body), page);
     paths.add(page);
     html++;
   } else if (path.endsWith('.css')) {
@@ -160,7 +173,7 @@ async function check(path) {
   try {
     const response = await request(path);
     if (redirects.has(path)) {
-      assert.equal(response.status, 301);
+      assert.equal(response.status, temporary.has(path) ? 302 : 301);
       assert.equal(new URL(response.headers.get('location'), origin).href, new URL(redirects.get(path), origin).href);
       return;
     }

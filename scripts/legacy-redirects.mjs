@@ -1,4 +1,5 @@
 import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
+import yaml from 'js-yaml';
 
 // Keep existing aliases. GitHub Pages published some posts a day later than
 // the filename date, so the captured archive URLs below take precedence.
@@ -39,6 +40,19 @@ const files = {
   '/sitemap.xml': '/sitemap-index.xml',
 };
 
+// Placeholder notes stay in the repo. Their URLs should work again as soon
+// as the author removes the placeholder flag, so never cache a permanent move.
+const placeholders = Object.fromEntries(['favorites', 'guides'].flatMap(collection =>
+  readdirSync(`src/content/${collection}`).flatMap(name => {
+    if (!/\.mdx?$/.test(name) || name.startsWith('_')) return [];
+    const source = readFileSync(`src/content/${collection}/${name}`, 'utf8');
+    const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!frontmatter || yaml.load(frontmatter[1])?.visibility !== 'placeholder') return [];
+    const slug = name.replace(/\.mdx?$/, '');
+    return [[`/${collection}/${slug}/`, { destination: `/${collection}/`, status: 302 }]];
+  })
+));
+
 // Astro treats /slug and /slug/ as one route. Workers matches each literal
 // request path separately, including links to the old index.html files.
 export function legacyRedirects() {
@@ -46,7 +60,7 @@ export function legacyRedirects() {
     name: 'legacy-redirects',
     hooks: {
       'astro:config:setup'({ updateConfig }) {
-        updateConfig({ redirects: { ...directories, ...files } });
+        updateConfig({ redirects: { ...directories, ...files, ...placeholders } });
       },
       'astro:build:generated'({ dir }) {
         const rules = {};
@@ -55,6 +69,9 @@ export function legacyRedirects() {
           if (!path.startsWith('/blog/') || path === '/blog/') rules[path + 'index.html'] = target;
         }
         const lines = Object.entries(rules).map(([path, target]) => `${path} ${target} 301`);
+        for (const [path, { destination, status }] of Object.entries(placeholders)) {
+          lines.push(`${path.slice(0, -1)} ${destination} ${status}`, `${path}index.html ${destination} ${status}`);
+        }
         appendFileSync(new URL('_redirects', dir), '\n' + lines.join('\n') + '\n');
       },
     },
