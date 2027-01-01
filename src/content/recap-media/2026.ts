@@ -300,4 +300,18 @@ export const galleries = {
       photo(6213, 'A handmade ornament hanging on the Christmas tree'),
     ],
   },
+  louisianaLights: {
+    title: 'Christmas lights at Burden',
+    items: [
+      photo(7701, 'All five of us in front of the big red letters at Louisiana Lights'),
+      photo(7707, 'Luca and Milo sharing a glowing yellow swing'),
+      photo(7702, 'White birds made of lights in the branches of a live oak'),
+      photo(7703, 'Josh and Milo under a tunnel of twinkling lights'),
+      photo(7705, 'Milo stepping across circles of colored light'),
+      photo(7706, 'Luca curled up in a glowing green swing'),
+      photo(7708, 'Walking together under the blue and green lights in the trees'),
+      photo(7704, 'A selfie in the middle of the blue and purple lights'),
+      photo(7709, 'Gabi and Milo hugging under the lights'),
+    ],
+  },
 };
