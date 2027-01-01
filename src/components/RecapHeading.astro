@@ -2,7 +2,7 @@
 interface Props { id: string }
 const { id } = Astro.props;
 ---
-<h3 id={id}>
+<h3 id={id} class="entry-title">
   <span><slot /></span><a href={`#${id}`} class="permalink" data-pagefind-ignore
     title="Link to this entry" aria-label="Link to this entry">
     <span aria-hidden="true">#</span>
@@ -38,6 +38,11 @@ const { id } = Astro.props;
 </script>
 
 <style>
+  :global(.prose) .entry-title {
+    font-size:calc(var(--text-xl) + .125rem);
+    font-weight:690;
+    margin-bottom:var(--space-2);
+  }
   h3 a.permalink {
     position:relative; display:inline-grid; place-items:center; vertical-align:middle;
     width:1.9rem; height:1.9rem; color:var(--color-text-muted);

@@ -32,4 +32,5 @@ const { title, defaultOpen = false } = Astro.props;
   summary:is(:hover,:focus-visible) svg { background:var(--color-accent); color:var(--color-bg); }
   .chapter[open] .vertical { display:none; }
   .chapter summary + :global(:is(h3,blockquote)) { margin-top:0; }
+  .chapter > :global(h3:not(:first-of-type)) { margin-top:var(--space-12); }
 </style>
