@@ -1,59 +1,53 @@
 ---
 title: "Automated Shipment Tracking"
 date: 2021-08-31
-description: "A Gmail and Deliveries workflow for automatically adding package tracking numbers to your shipment tracker."
+description: "How I get tracking numbers from my inbox into Parcel automatically, plus my old setup with Gmail and Deliveries."
 tags: [email, automation, shipping]
 growthStage: published
 ---
 
-## Overview
+*Updated January 1, 2027*
 
-This is my current workflow for automatically catching all emails that contain a tracking number and forwarding them to my package tracking app of choice, [Deliveries by Junecloud](https://junecloud.com/).
+<h2 id="overview">How I use Parcel</h2>
 
-[Junecloud](https://junecloud.com/)
+I’ve got a [Grok Bot](https://grok.com/help/products-and-models/what-is-grok-bot) named Triage that sorts my email as it comes in throughout the day. One of the little jobs I’ve given it is to keep an eye out for shipping notices and tracking numbers. When it finds one, it adds the package to [Parcel](https://parcel.app/) for me.
 
-> We make software for iPhone, iPad, Mac, and Web. Deliveries 9 has arrived We've been hard at work on a major update to Deliveries, and we're excited to announce that it's available now. Read our initial announcement, our update with final details, or download it now on the App Store.
+I used Deliveries for years. I switched to Parcel because it does a better job of tracking packages from a few of the shipping companies I use.
 
-I’m a big fan of the Deliveries app, but with this workflow it’s even better because all of your tracking numbers show up in the app automatically! ✨ You can download Deliveries for iPhone, iPad, and on the Mac (which includes a menu bar app for quick access!), and your tracked shipments can be synced across all of your devices. Like I said, I’m a fan.
+If you’re setting this up for yourself, you’ll need a Parcel Premium subscription. You can [generate an API key on the web](https://web.parcelapp.net/). Give your bot access to [Parcel’s Add Delivery API](https://parcel.app/help/api-add-delivery.html) and ask it to send the tracking number, the carrier’s code and a short description of what’s coming.
 
-Here’s the basic workflow you’ll want to setup to get your packages automatically added to Deliveries without any effort on your part:
+One little tip here. Have your bot wait for an actual tracking number. Otherwise, the “We’re getting your order ready” email and the “Your order has shipped” email can look an awful lot alike.
 
----
+<h2 id="notes--bonus-tips">A note about tracking updates</h2>
 
-## 1. Create a new filter in your Google email account.
+Getting the tracking number into the app is the easy part these days. Shipping companies have slowly started [limiting the tracking information they share with apps](https://junecloud.com/journal/mac/the-future-of-deliveries.html). If you’ve ever tapped on a package in your tracking app and ended up on the carrier’s website, that’s probably why.
 
-First you’ll need to create a new filter in your GMail or GSuite email account. You can do this in the Settings menu (top right if you’re on desktop).
+For services tracking lots of packages, that data can get expensive, too. [USPS now charges some third-party services a monthly fee](https://www.usps.com/business/api-access.htm) to access tracking data. You can still look up your own package on the USPS website for free.
 
-For the search query, you’ll want to leave all fields blank, except for the `Has the words` field, into which you’ll copy and paste the following snippet:
+## My old setup with Gmail and Deliveries
+
+If you’d prefer to do this without AI, here’s how I originally set it up in 2021. I used a Gmail filter to pick out shipping emails and forward them to [Deliveries](https://junecloud.com/software/iphone/deliveries.html).
+
+<h3 id="3-enable-junecloud-sync-in-the-deliveries-app">1. Get your Mail to Deliveries address</h3>
+
+You’ll need a Deliveries subscription for this. Enable Junecloud sync in Deliveries, then choose **Turn on Mail to Deliveries** in the sync settings. [Junecloud will give you an email address](https://junecloud.com/support/deliveries-ios/mail-to-deliveries.html) to forward your shipping emails to. Keep that address to yourself. Anybody who has it can add packages to your account.
+
+<h3 id="1-create-a-new-filter-in-your-google-email-account">2. Find your shipping emails in Gmail</h3>
+
+Open Gmail on your computer, click the search options icon in the search bar and paste this into the **Has the words** field.
 
 ```
 { "tracking number" "tracking numbers" "tracking no" "track my" "track package" "track shipment" "track your order" "track your package" "track your shipment" "track the status" "tracking link" "tracking id" "tracking information" "shipping information" "shipment tracking" "shipment status" "shipping confirmation" "shipment from" "shipped by" "priority tracking" subject:"order AROUND 2 shipped" } -{ subject:"[confidential]" subject:(bank account) subject:banking }
 ```
 
-*The basic goal of this gibberish is to grab all emails that sound like they are providing you with a tracking number. The last section removes emails that contain sensitive info like banking details or that are flagged as “confidential”. Feel free to modify as you see fit.*
+Click **Search** and take a look at what comes up. You’ll probably want to tweak this a bit. An email that says “your shipping information is coming soon” will match even though there’s nothing to track yet.
 
-Once you’ve pasted this into your filter options, click **Continue**.
+I like to [create a filter](https://support.google.com/mail/answer/6579?hl=en) that applies a `tracking` label to these emails. I’d let it run for a few days before turning on forwarding. Gmail will forward the entire email, so if you’re seeing anything in there you wouldn’t want to share, narrow the search to the stores you order from.
 
-## 2. Forward filtered mail to Deliveries app.
+<h3 id="2-forward-filtered-mail-to-deliveries-app">3. Forward the matches to Deliveries</h3>
 
-For the next step, you’ll want to forward all mail that gets filtered with this rule to Junecloud to add to your Deliveries app. You'll need to [follow their instructions](https://junecloud.com/support/deliveries-ios/mail-to-deliveries.html) on the specifics of setting up the forwarding, but it's quick and easy, and you'll only need to do it once.
+In [Gmail’s forwarding settings](https://support.google.com/mail/answer/10957?hl=en), add your Mail to Deliveries address. Junecloud should send Gmail’s confirmation email back to you so you can verify the address. Leave forwarding turned off for the inbox as a whole.
 
-You can also apply other actions on the GMail filter at this point. I like to apply a tag of `tracking` so I can easily see them in my inbox. You could also choose to archive the messages if you prefer.
+Go back to **Filters and Blocked Addresses** in Gmail, edit your filter and click **Continue**. Check **Forward it to**, select your Mail to Deliveries address and click **Update filter**.
 
-## 3. Enable Junecloud Sync in the Deliveries app
-
-Now the you’ve got all email messages that contain a tracking number getting forwarded to Junecloud, the last step is to make sure your Deliveries app is using Junecloud Sync so you’ll see your tracking numbers show up automatically. It’s a little different in each version of the app, but you’ll see the option to log in to your Junecloud Sync account in the Settings section of the app.
-
-Once you’ve got this enabled, you should start seeing your tracking numbers flowing through!
-
----
-
-## Notes & Bonus Tips
-
-- This guide assumes you’re using a GMail or GSuite account for your email. I’m sure this can be done with other email providers, but you would just need to modify steps 1 and 2 to fit the settings of your preferred email system.
-
-- Occasionally the filter rules will catch a false positive. An email that says something like “your shipping information is coming soon” would get caught in this filter and added to your Deliveries app. Just delete these as they come through, it’s usually pretty rare.
-
-- Amazon orders tend to use their own Amazon tracking system. If you log into your Amazon account, Deliveries can pull tracking info for these packages as well.
-
-- If you sign up for an account with FedEx or UPS, you can have them automatically email you any time a package gets shipped to your address within their system. And of course, those notifications would get caught with our filter and added to Deliveries. This is great for packages where you might not normally get an email notifying you that it was shipped. Shipments from a friend or family member are common examples where this is helpful.
+The next time a shipping email matches your filter, Junecloud will look for a tracking number and add the package to Deliveries. You can also forward the occasional email yourself if the filter misses one.

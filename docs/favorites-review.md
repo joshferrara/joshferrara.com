@@ -9,7 +9,7 @@ Start with the two Mac links below. The rest of the link repairs can happen inde
 | Page | Finding | Proposed change |
 | --- | --- | --- |
 | [Mac Apps](../src/content/favorites/mac-apps.md) | The Divvy and Shush URLs on this page served Jojobet gambling content on two checks, both with HTTP 200. | Updated [Divvy](https://apps.apple.com/us/app/divvy-window-manager/id413857545?mt=12) to its Mac App Store listing. Removed Shush and its link. |
-| Mac Apps | CloudApp’s old domain failed to resolve. Caffeine returned 500 repeatedly and 200 once. | Removed CloudApp during the review. Leave Caffeine unlinked until [its site](https://intelliscapesolutions.com/apps/caffeine/) is reliable. |
+| Mac Apps | CloudApp’s old domain failed to resolve. Caffeine returned 500 repeatedly and 200 once. | Removed CloudApp during the review. Kept Caffeine and linked to [the developer’s latest release](https://github.com/IntelliScape/caffeine/releases/latest). |
 | [Tech Things](../src/content/favorites/tech-things.md) | The StandDesk store returns 404, including over HTTPS. | Resolved January 1, 2027. Removed the link along with the Accessories section. |
 | [Podcasts](../src/content/favorites/podcasts.md) | The old Stuff You Should Know link returned 404. Three other links went to unavailable or unrelated pages. | Fixed January 1, 2027. Link [Stuff You Should Know](https://www.iheart.com/podcast/1119-stuff-you-should-know-26940277/) to iHeart. The other three shows are no longer on the list. |
 
@@ -34,9 +34,9 @@ The [2023 recap](../src/content/recaps/2023.mdx) and a historical tweet link to 
 - [x] **Development Apps** — Kept Paw / Postman, Sublime Text and Transmit. Added Helm and Devin, and linked Rex and T3 Code to their top recommendations. Removed ImageOptim and Tower.
 - [x] **Hardware Required** — Kept Sonos and Stream Deck. Added UniFi, Elgato Prompter and Elgato Stream Deck Pedal. Linked the pedal to MuteDeck.
 - [x] **Honorable Mentions** — Kept Slack, added Linear and Google Meet, and removed Adobe Creative Suite, Spotify and Zoom. Plexamp is the primary music app on both lists.
-- [ ] Update [Paw to RapidAPI for Mac](https://paw.cloud/api/v2/updates/4.0.0/webview) if it’s still a recommendation.
-- [ ] Drop the $7 monthly figure. [Backblaze](https://www.backblaze.com/cloud-backup/personal) lists $9 at review time. Remove the Google-only claim for [Superhuman Mail](https://help.superhuman.com/hc/en-us/articles/44999410406029-Troubleshooting-Login-Issues). The service supports Microsoft 365 too.
-- [ ] The [2021 Gmail guide](../src/content/guides/automated-shipment-tracking.md) uses Deliveries and Junecloud. Removed its link from the Mac recommendation. Confirm Josh’s current setup before adapting the guide for Parcel.
+- [x] Updated [Paw to RapidAPI for Mac](https://paw.cloud/api/v2/updates/4.0.0/webview).
+- [x] Updated [Backblaze](https://www.backblaze.com/cloud-backup/personal) to $9 per month per computer and included Microsoft 365 support for [Superhuman Mail](https://help.superhuman.com/hc/en-us/articles/44999410406029-Troubleshooting-Login-Issues).
+- [x] Linked Parcel to the updated [shipment guide](../src/content/guides/automated-shipment-tracking.md). It covers Triage and Parcel first and keeps the Gmail and Deliveries option.
 
 ### 2. [iPhone Apps](https://v9.joshferrara.workers.dev/favorites/iphone-apps/)
 

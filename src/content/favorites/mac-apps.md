@@ -30,7 +30,7 @@ If you only check out a few apps on this list, these are my top recommendations.
 - [Paprika](https://www.paprikaapp.com/)
   - Keep up with your recipes, build grocery lists, scale to serve more guests. If you cook, this app is a game-changer. Get it on iOS too and sync between platforms!
 - [Parcel](https://parcel.app/)
-  - I use Parcel to keep up with packages on my Mac and iPhone. It’s nice to be able to see what’s coming without having to dig through my email for a tracking number.
+  - I use Parcel to keep up with packages on my Mac and iPhone. I’ve got [a little automation](/guides/automated-shipment-tracking/) that adds them for me as the shipping emails come in.
 - <a id="plexamp" href="https://www.plex.tv/plexamp/">Plexamp</a>
   - Plexamp is my primary music app. I’ve spent a lot of time recording my vinyl collection and putting it on the Plex server on my Mac mini. Now I can listen to both sides of a record at my desk without getting up to flip it. :)
 - [Raycast](https://www.raycast.com/)
@@ -50,11 +50,11 @@ If you only check out a few apps on this list, these are my top recommendations.
 
 This is a long list, I get it. But I think these are all useful and worth checking out!
 
-- [Backblaze](https://www.backblaze.com/)
-  - You should have an automated off-site backup system on your Mac (or PC!). If you don’t have one already, you should use Backblaze. It’s $7/month and backs up everything on your computer. Computer broken or stolen? They’ll mail you a drive with your files. Seriously, if you don’t already have a backup system in place (and even if you do) you should be using Backblaze.
+- [Backblaze](https://www.backblaze.com/cloud-backup/personal)
+  - You should have an automated off-site backup system on your Mac (or PC!). If you don’t have one already, you should use Backblaze. For $9/month per computer, it backs up your files automatically. Computer broken or stolen? They’ll mail you a drive with your files. Seriously, if you don’t already have a backup system in place (and even if you do) you should be using Backblaze.
 - [Bartender](https://www.macbartender.com/)
   - If you’ve got a lot of apps in your Mac menu bar and the top of your screen is getting cluttered, this app helps you organize (and optionally hide) those apps. Simple quality of life improvement.
-- [Caffeine](https://intelliscapesolutions.com/apps/caffeine)
+- [Caffeine](https://github.com/IntelliScape/caffeine/releases/latest)
   - A one-click app that disables your Mac’s auto-sleep settings. Useful if you want to make sure a download completes or your computer stays awake to finish a task.
 - [Calcbot](https://tapbots.com/calcbot/mac/)
   - I wish this was the calculator that shipped with the Mac. A simple calculator, with a running history of your calculations to quickly jump back to, and a unit conversion tool. I’ve been using this one for more than a decade and it’s still one of my favs.
@@ -89,7 +89,7 @@ This is a long list, I get it. But I think these are all useful and worth checki
 - [Screens](https://edovia.com/en/screens-mac/)
   - If you’ve ever wanted to access your computer remotely, Screens is the easiest way to do it. From your phone, tablet, or another computer, you can access your computer, see the screen, move files, etc. I use this constantly when I’m away from home and Screens makes it super simple to set up.
 - [Superhuman](https://superhuman.com/)
-  - This is my email client of choice (for Mac and iOS). Only for Google email accounts, and honestly only something you should consider if you deal with a larger amount of email. It has a monthly subscription fee, but if you deal with a lot of email, it’s so worth it.
+  - This is my email client of choice on the Mac and iPhone. It works with Google and Microsoft 365 accounts. Honestly, I’d only consider paying for it if you deal with a lot of email, but if you do, it’s so worth it.
 - [Tot](https://tot.rocks/)
   - A small, simple way to quickly edit text. This one is a niche tool, but I find it very useful. It’s a menu bar app that gives you 7 small text scratchpads. You can paste text, edit, remove formatting, all without opening up a full-on text editor. And as a nice bonus, it syncs with the iOS app as well.
 - [Transmission](https://transmissionbt.com/)
@@ -107,9 +107,9 @@ These are most useful in software development, but you may find use for them in 
   - I can hand off a project to Devin and check in on it from my phone. My favorite part is getting a video of the change so I can see how it works and give feedback right there.
 - [Helm](https://helm-app.com/)
   - If you’ve ever had to update App Store screenshots in a handful of languages, you’ll appreciate this one. I use Helm on my Mac and iPhone to manage screenshots, keywords and translations.
-- [Paw](https://paw.cloud/) / [Postman](https://www.postman.com/)
+- [RapidAPI for Mac](https://paw.cloud/) (formerly Paw) / [Postman](https://www.postman.com/)
   - These two apps are your secret weapon in any development tasks that involve HTTP requests. If you’re working with APIs or just a complicated Zapier task, these let you manipulate data and solve problems.
-  - Postman is probably the more powerful for team work, but Paw feels more native to the Mac. I use both, and they’re both great.
+  - I think Postman is better for working with a team, but RapidAPI feels more at home on the Mac. I use both, and they’re both great.
 - [Rex](#rex)
   - Rex replaced Ghostty for me. I can close my laptop in the middle of working on something and pick up the same terminal session on another computer.
 - [Sublime Text](https://www.sublimetext.com/)

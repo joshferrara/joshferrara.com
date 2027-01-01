@@ -9,7 +9,7 @@ Of the 15 populated Notion entries, 14 have dedicated pages. The retired iPad Ap
 - [x] **[Josh’s Lists](../src/pages/lists.astro)** links to Travel, Favorites, Guides and Annual Recaps. Explore and the site menu link back to Lists.
 - [x] **Hospitals** has all 19 items from Josh’s screenshots. The four groups and individual items can be checked off. Progress stays in the current tab.
 - [x] **Live Music** marks Justin Timberlake, Taylor Swift and Garth Brooks as seen.
-- [x] **Mac Apps** links to nine entries within the list. The original Automated Shipment Tracking guide remains in Guides and describes the older Deliveries workflow.
+- [x] **Mac Apps** links to related entries within the list and to the updated shipment tracking guide.
 - [x] **Guides** describes the three available articles.
 - [x] **Placeholders** stay out of the build, search and sitemap. Their old URLs temporarily redirect to the parent section. When a page is ready, replace the notes with finished content and remove `visibility: placeholder`. Set `growthStage: published` for a finished guide.
 - [ ] Check `/lists/` and the four destination pages on the deployed preview and then on the production domain before updating the shortcut.
@@ -38,7 +38,7 @@ For an editorial refresh, use the latest annual recap as a shortlist of candidat
 
 | Notion page | New site | Review notes |
 | --- | --- | --- |
-| [Automated Shipment Tracking](https://joshferrara.notion.site/Automated-Shipment-Tracking-8414872530d84cf9bfe003a4642e6af0) | [`/guides/automated-shipment-tracking/`](https://v9.joshferrara.workers.dev/guides/automated-shipment-tracking/) | The Gmail filter and instructions are present. Retest the 2021 workflow before recommending it today. |
+| [Automated Shipment Tracking](https://joshferrara.notion.site/Automated-Shipment-Tracking-8414872530d84cf9bfe003a4642e6af0) | [`/guides/automated-shipment-tracking/`](https://v9.joshferrara.workers.dev/guides/automated-shipment-tracking/) | Updated January 1, 2027 with Triage and Parcel. Retained the original Gmail filter and clarified how to use it with Mail to Deliveries. |
 | [Group Plans](https://joshferrara.notion.site/Group-Plans-6aa5ee7c99374ceab157314765f3ea1b) | [`/guides/group-plans/`](https://v9.joshferrara.workers.dev/guides/group-plans/) | The full article is present, including both sets of tips. |
 | [Hospitals](https://joshferrara.notion.site/Hospitals-53eb334cad014ca5a1eddb6dc5d92260) | [`/guides/hospitals/`](https://v9.joshferrara.workers.dev/guides/hospitals/) | The six tips and full packing checklist are present. |
 | [Data Backups](https://joshferrara.notion.site/Data-Backups-6486c76d3a9a4fd6b4e87087ead10832) | [Placeholder source](../src/content/guides/data-backups.md) | Only a coming-soon message in Notion. |
