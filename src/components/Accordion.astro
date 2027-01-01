@@ -1,14 +1,35 @@
 ---
 import { chapterId } from '../lib/editorial';
 interface Props { title: string; defaultOpen?: boolean }
-const { title } = Astro.props;
-// Retain the authoring component name so existing annual recaps need no migration.
+const { title, defaultOpen = false } = Astro.props;
 ---
-<section class="chapter" id={chapterId(title)}>
-  <h2>{title}</h2>
+<details class="chapter" id={chapterId(title)} open={defaultOpen}>
+  <summary>
+    <h2>{title}
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14" />
+        <path class="vertical" d="M12 5v14" />
+      </svg>
+    </h2>
+  </summary>
   <slot />
-</section>
+</details>
 <style>
-  .chapter { padding-top:2.5rem; margin-top:2.5rem; scroll-margin-top:6rem; }
-  .chapter > h2 { margin:0 0 1.5rem; font:500 2.2rem/1.2 var(--font-serif); letter-spacing:-.025em; }
+  .chapter { border-top:1px solid var(--color-border); }
+  .chapter:last-child { border-bottom:1px solid var(--color-border); }
+  .chapter[open] { padding-bottom:1rem; }
+  summary { list-style:none; cursor:pointer; padding-block:1.15rem; }
+  summary::-webkit-details-marker { display:none; }
+  .chapter summary h2 {
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    margin:0; font:500 var(--text-2xl)/1.2 var(--font-serif); letter-spacing:-.025em;
+  }
+  svg {
+    width:2rem; height:2rem; flex:none; padding:4px; border-radius:50%;
+    background:var(--color-accent-bg); color:var(--color-accent);
+    stroke:currentColor; stroke-width:2; stroke-linecap:round;
+  }
+  summary:is(:hover,:focus-visible) svg { background:var(--color-accent); color:var(--color-bg); }
+  .chapter[open] .vertical { display:none; }
+  .chapter summary + :global(:is(h3,blockquote)) { margin-top:0; }
 </style>

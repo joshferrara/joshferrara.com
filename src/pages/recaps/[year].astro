@@ -20,23 +20,136 @@ const years = (await getCollection('recaps', isDiscoverable)).sort((a,b) => b.da
     <a class="all-recaps" href="/recaps/" data-pagefind-ignore>← Annual recaps</a>
     <RecapRoll year={recap.data.year} />
     <div class="recap-layout">
-      <aside data-pagefind-ignore><nav aria-label="Chapters in this recap"><span class="eyebrow">In this year</span>{chapters.map(title => <a href={`#${chapterId(title)}`}>{title}</a>)}</nav></aside>
+      <aside data-pagefind-ignore>
+        <button class="chapter-picker" type="button" hidden aria-expanded="false" aria-controls="chapters">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5" /></svg>
+          Jump to section
+          <span class="current" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <nav id="chapters" aria-label="Chapters in this recap">
+          <span class="eyebrow">In this year</span>
+          {chapters.map(title => <a href={`#${chapterId(title)}`}>{title}</a>)}
+        </nav>
+      </aside>
       <div class="recap-body"><Prose><Content components={{ h3: RecapHeading }} /></Prose></div>
     </div>
   </article>
   <nav class="other-years" aria-label="More annual recaps"><a href="/recaps/">← All recaps</a><div>{years.filter(r => r.id !== recap.id).map(r => <a href={`/recaps/${r.data.year}/`}>{r.data.year} →</a>)}</div></nav>
 </BaseLayout>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const picker = document.querySelector<HTMLButtonElement>('.chapter-picker');
+    if (!picker) return;
+    const aside = picker.closest('aside')!;
+    const current = picker.querySelector('.current')!;
+    const links = [...aside.querySelectorAll<HTMLAnchorElement>('nav a')];
+    const chapters = [...document.querySelectorAll<HTMLDetailsElement>('.recap-body details.chapter')];
+    const controller = new AbortController();
+    const { signal } = controller;
+    document.addEventListener('astro:before-swap', () => controller.abort(), { once:true });
+
+    const close = () => picker.setAttribute('aria-expanded', 'false');
+    picker.hidden = false;
+    picker.addEventListener('click', () => {
+      picker.setAttribute('aria-expanded', String(picker.getAttribute('aria-expanded') !== 'true'));
+    });
+    aside.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && picker.getAttribute('aria-expanded') === 'true') {
+        close();
+        picker.focus();
+      }
+    });
+    document.addEventListener('focusin', event => {
+      if (!aside.contains(event.target as Node)) close();
+    }, { signal });
+
+    // Open before the browser or Astro calculates the fragment's scroll position.
+    // This also handles selecting the same chapter again after closing it.
+    document.addEventListener('click', event => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!aside.contains(event.target as Node) || link) close();
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      const chapter = target?.closest<HTMLDetailsElement>('details.chapter');
+      if (chapter) chapter.open = true;
+      if (chapter && target === chapter) {
+        // Move keyboard focus after fragment navigation resets it.
+        requestAnimationFrame(() => chapter.querySelector('summary')?.focus({ preventScroll:true }));
+      }
+    }, { capture:true, signal });
+
+    function revealTarget(event?: HashChangeEvent) {
+      const target = document.querySelector(':target');
+      const chapter = target?.closest<HTMLDetailsElement>('details.chapter');
+      // History may hold a stale scroll position if other chapters have opened.
+      if (target && chapter && (event || !chapter.open)) {
+        chapter.open = true;
+        target.scrollIntoView({ behavior:'instant' });
+      }
+    }
+    revealTarget();
+    window.addEventListener('hashchange', revealTarget, { signal });
+
+    let currentLink: HTMLAnchorElement | undefined;
+    const updateCurrent = () => {
+      const top = (picker.offsetHeight ? picker.getBoundingClientRect().bottom : 96) + 32;
+      const active = chapters.find(chapter => {
+        if (!chapter.open) return false;
+        const rect = chapter.getBoundingClientRect();
+        return rect.top <= top && rect.bottom > top;
+      });
+      const link = active && links.find(link => link.hash === '#' + active.id);
+      if (link === currentLink) return;
+      currentLink?.removeAttribute('aria-current');
+      currentLink = link;
+      currentLink?.setAttribute('aria-current', 'location');
+      current.textContent = currentLink?.textContent ?? '';
+    };
+    window.addEventListener('scroll', updateCurrent, { passive:true, signal });
+    window.addEventListener('resize', updateCurrent, { signal });
+    for (const chapter of chapters) chapter.addEventListener('toggle', updateCurrent);
+    updateCurrent();
+  });
+</script>
 <style>
+  /* A jump past a full year of photos can span dozens of screens. */
+  :global(html:has(.recap-layout)) { scroll-behavior:auto; }
   .all-recaps { display:inline-block; margin-bottom:1.5rem; font-size:1rem; font-weight:650; text-decoration:none; }
   .all-recaps:hover { text-decoration:underline; }
-  .recap-body :global(.chapter h3) { scroll-margin-top:calc(var(--nav-height) + 1.5rem); }
+  .recap-body :global(.chapter), .recap-body :global(.chapter [id]) { scroll-margin-top:var(--chapter-offset, 6rem); }
+  .chapter-picker { display:none; }
   .recap-layout { display:grid; grid-template-columns:180px minmax(0,740px); gap:60px; }
   aside nav { position:sticky; top:6.5rem; display:flex; flex-direction:column; gap:8px; font-size:15px; max-height:calc(100dvh - 8rem); overflow:auto; }
   aside nav .eyebrow { margin-bottom:8px; }
   aside a { padding:3px 0; text-decoration:none; color:var(--color-text-muted); }
+  aside a[aria-current] { color:var(--color-accent); font-weight:700; }
   aside a:hover,aside a:focus-visible { color:var(--color-accent); text-decoration:underline; }
   .recap-body { min-width:0; }
   .other-years { display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; border-top:1px solid var(--color-border); padding-top:24px; margin-top:48px; }
   .other-years div { display:flex; gap:24px; }
-  @media(max-width:800px) { .recap-layout { grid-template-columns:1fr; gap:32px; } aside nav { position:static; display:flex; flex-direction:row; flex-wrap:wrap; gap:8px 20px; max-height:none; } aside .eyebrow { width:100%; } }
+  @media(max-width:800px) {
+    .recap-layout { grid-template-columns:minmax(0,1fr); gap:24px; --chapter-offset:calc(65px + 4rem); }
+    aside nav { position:static; display:grid; grid-template-columns:1fr 1fr; gap:0 12px; max-height:none; }
+    aside nav .eyebrow { grid-column:1 / -1; }
+    aside a { display:flex; align-items:center; min-height:44px; }
+    aside:has(.chapter-picker:not([hidden])) {
+      position:sticky; top:65px; z-index:10; align-self:start; background:var(--color-bg);
+    }
+    .chapter-picker:not([hidden]) {
+      display:flex; align-items:center; gap:.5rem; width:100%; min-height:3rem;
+      border:none; border-bottom:1px solid var(--color-border); background:var(--color-bg);
+      color:var(--color-accent); font-size:1rem; font-weight:650; cursor:pointer;
+    }
+    .current { margin-left:auto; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--color-text-muted); font-size:.875rem; font-weight:500; }
+    .chapter-picker svg { width:1.2rem; height:1.2rem; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+    .chapter-picker[aria-expanded=true] svg:last-child { transform:rotate(180deg); }
+    .chapter-picker:not([hidden]) + nav {
+      position:absolute; inset:100% 0 auto; padding:.5rem 1rem; max-height:calc(100dvh - var(--chapter-offset));
+      background:var(--color-bg-raised); border:1px solid var(--color-border); border-radius:0 0 12px 12px;
+      box-shadow:0 10px 20px #0001;
+    }
+    .chapter-picker:not([hidden]) + nav .eyebrow,
+    .chapter-picker:not([hidden])[aria-expanded=false] + nav { display:none; }
+  }
 </style>
