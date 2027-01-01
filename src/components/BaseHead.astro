@@ -62,6 +62,9 @@ const jsonLd = type === 'article' && date
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 {noindex && <meta name="robots" content="noindex, follow" />}
 <meta name="generator" content={Astro.generator} />
+{Astro.url.pathname === '/' && (
+  <meta name="google-site-verification" content="RMmM_66dQo8nJwgsG6b8otV-Pwrcg9fmY-xNMnUpjN8" />
+)}
 
 <!-- Apply the saved theme before first paint (no flash). Default = follow system. -->
 <script is:inline>
