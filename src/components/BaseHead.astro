@@ -4,7 +4,7 @@ import { ClientRouter } from 'astro:transitions';
 interface Props {
   title: string;
   description?: string;
-  image?: string;
+  image?: string | { src: string; width: number; height: number; type: string; alt: string };
   date?: Date;
   noindex?: boolean;
   type?: 'website' | 'article';
@@ -13,7 +13,10 @@ interface Props {
 const {
   title,
   description = 'Josh Ferrara — a product strategist and builder in Baton Rouge. Writing, projects, and things I love.',
-  image = '/og-default.png',
+  image = {
+    src: '/og-default.png', width: 1200, height: 630, type: 'image/png',
+    alt: 'Josh Ferrara with illustrations for writing, building, listening, watching, reading, and recapping.',
+  },
   date,
   noindex = false,
   type = 'website',
@@ -24,7 +27,7 @@ const markdown = ({
   '/': '/index.md', '/writing/': '/blog.md', '/archive/': '/archive.md',
 } as Record<string, string>)[canonicalURL.pathname] ??
   (/^\/(archive|writing)\/[^/]+\/$/.test(canonicalURL.pathname) ? canonicalURL.pathname.slice(0, -1) + '.md' : undefined);
-const imageURL = new URL(image, Astro.site);
+const imageURL = new URL(typeof image === 'string' ? image : image.src, Astro.site);
 const fullTitle = title === 'Home' ? 'Josh Ferrara' : `${title} — Josh Ferrara`;
 
 const jsonLd = type === 'article' && date
@@ -95,18 +98,20 @@ const jsonLd = type === 'article' && date
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={imageURL} />
-{image === '/og-default.png' && <>
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Josh Ferrara with illustrations for writing, building, listening, watching, reading, and recapping." />
+{typeof image !== 'string' && <>
+  <meta property="og:image:type" content={image.type} />
+  <meta property="og:image:width" content={String(image.width)} />
+  <meta property="og:image:height" content={String(image.height)} />
+  <meta property="og:image:alt" content={image.alt} />
 </>}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={fullTitle} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={imageURL} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
+{typeof image !== 'string' && <meta name="twitter:image:alt" content={image.alt} />}
 
 <!-- RSS -->
 <link rel="alternate" type="application/rss+xml" title="Josh Ferrara" href="/feed.xml" />

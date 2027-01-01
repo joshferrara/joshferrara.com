@@ -5,7 +5,7 @@ import Prose from '../../components/Prose.astro';
 import RecapHeading from '../../components/RecapHeading.astro';
 import RecapRoll from '../../components/RecapRoll.astro';
 import { chapterId, isDiscoverable } from '../../lib/editorial';
-import { cameraRolls } from '../../lib/recapRoll';
+import { recapCard } from '../../lib/recapCards';
 export const prerender = true;
 export async function getStaticPaths() {
   return (await getCollection('recaps')).map(recap => ({ params: { year: String(recap.data.year) }, props: { recap } }));
@@ -15,7 +15,7 @@ const { Content } = await render(recap);
 const chapters = [...(recap.body ?? '').matchAll(/<Accordion\s+title="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'"));
 const years = (await getCollection('recaps', isDiscoverable)).sort((a,b) => b.data.year-a.data.year);
 ---
-<BaseLayout title={recap.data.title} description={recap.data.description} image={cameraRolls[recap.data.year]?.[0]?.image.src} wide>
+<BaseLayout title={recap.data.title} description={recap.data.description} image={recapCard(recap.data.year)} wide>
   <article>
     <a class="all-recaps" href="/recaps/" data-pagefind-ignore>← Annual recaps</a>
     <RecapRoll year={recap.data.year} />

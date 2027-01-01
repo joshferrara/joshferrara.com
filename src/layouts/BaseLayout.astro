@@ -1,15 +1,14 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import PaperEdges from '../components/PaperEdges.astro';
 import BaseHead from '../components/BaseHead.astro';
 import HomeHeader from '../components/HomeHeader.astro';
 import Nav from '../components/Nav.astro';
 import QuickSearch from '../components/QuickSearch.astro';
 import Footer from '../components/Footer.astro';
-interface Props {
-  title: string; description?: string; image?: string; date?: Date;
-  type?: 'website' | 'article'; wide?: boolean; full?: boolean;
-  searchable?: boolean; noindex?: boolean;
-}
+type Props = ComponentProps<typeof BaseHead> & {
+  wide?: boolean; full?: boolean; searchable?: boolean;
+};
 const { title, description, image, date, type, wide = false, full = false, searchable = true, noindex = false } = Astro.props;
 const segments = Astro.url.pathname.split('/').filter(Boolean);
 const section = segments[0] || '';

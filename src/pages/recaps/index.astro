@@ -4,13 +4,14 @@ import { isDiscoverable } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RecapRoll from '../../components/RecapRoll.astro';
 import SectionIntro from '../../components/SectionIntro.astro';
-import { cameraRolls, highlights } from '../../lib/recapRoll';
+import { recapCard } from '../../lib/recapCards';
+import { highlights } from '../../lib/recapRoll';
 
 export const prerender = true;
 const [latest, ...previous] = (await getCollection('recaps', isDiscoverable)).sort((a,b) => b.data.year - a.data.year);
 ---
 <BaseLayout title="Annual Recaps" description="A year-by-year look back at the things I loved."
-  image={latest && cameraRolls[latest.data.year]?.[0]?.image.src} wide>
+  image={recapCard()} wide>
   <SectionIntro art="camera" title="Annual recaps"><p>A year-by-year look back at the things I loved.</p></SectionIntro>
   {latest && <RecapRoll year={latest.data.year} preview />}
   {previous.length > 0 && (

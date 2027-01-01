@@ -12,6 +12,7 @@
     "astro": "astro",
     "generate-types": "wrangler types",
     "recap:media": "node scripts/recap-media.js",
+    "recap:cards": "node scripts/recap-cards.mjs",
     "recap:notion-media": "node scripts/import-notion-recap-media.js",
     "travel:maps": "node scripts/travel-maps.js",
     "check:launch": "node scripts/check-launch.mjs"

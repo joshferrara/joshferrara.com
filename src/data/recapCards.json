@@ -1,0 +1,26 @@
+{
+  "2022": {
+    "alt": "Things I loved in 2022 by Josh Ferrara, surrounded by photos of New Orleans, the aquarium and Milo’s birthday.",
+    "photos": ["recap-2022-506", "recap-2022-518", "recap-2022-522", "recap-2022-509"]
+  },
+  "2023": {
+    "alt": "Things I loved in 2023 by Josh Ferrara, with photos from Tiger Stadium, Pebble Beach, Colorado Springs and a Better Than Ezra concert.",
+    "photos": ["recap-2023-429", "recap-2023-501", "recap-2023-476", "recap-2023-436"]
+  },
+  "2024": {
+    "alt": "Things I loved in 2024 by Josh Ferrara, with photos of the Magic Kingdom, Versailles, LSU baseball and the Eras Tour.",
+    "photos": ["recap-2024-37", "recap-2024-126", "recap-2024-195", "recap-2024-86"]
+  },
+  "2025": {
+    "alt": "Things I loved in 2025 by Josh Ferrara, with photos of a snowy day in Baton Rouge, the beach, a reunion show and the Broadmoor.",
+    "photos": ["snow-day", "watercolor", "reunion-show", "broadmoor"]
+  },
+  "2026": {
+    "alt": "Things I loved in 2026 by Josh Ferrara, framed by photos of Luca swimming, the Broadmoor, the aquarium and Luca’s art display.",
+    "photos": ["2026/4019", "2026/6208", "2026/3813", "2026/4220"]
+  },
+  "index": {
+    "alt": "Annual recaps by Josh Ferrara, surrounded by photos from the aquarium, the beach, the Magic Kingdom and Tiger Stadium.",
+    "photos": ["recap-2022-518", "watercolor", "recap-2024-37", "recap-2023-436"]
+  }
+}
