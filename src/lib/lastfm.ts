@@ -99,8 +99,10 @@ function getCachedArtistImage(name: string, lastfmImage: string) {
 }
 
 // Last.fm counts audiobook chapters as tracks, including alternate punctuation.
+const audiobookAuthors = new Set(['cslewis', 'frankherbert']);
+
 function isMusicArtist(name: string) {
-  return !/^c[.\s]*s[.\s]*lewis$/i.test(name.trim());
+  return !audiobookAuthors.has(name.toLowerCase().replace(/[.\s]/g, ''));
 }
 
 export async function getTopArtists(period = '7day', limit = 5): Promise<Artist[]> {
