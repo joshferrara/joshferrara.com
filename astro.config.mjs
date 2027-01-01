@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
 import { legacyRedirects } from './scripts/legacy-redirects.mjs';
 import { archiveMedia } from './scripts/archive-media.mjs';
+import { siteAnalytics } from './scripts/site-analytics.mjs';
 
 const site = 'https://joshferrara.com';
 const unlistedPaths = ['travel','guides','favorites'].flatMap(collection =>
@@ -24,7 +25,7 @@ const projectPages = [
 export default defineConfig({
   site,
   markdown: { remarkPlugins: [archiveMedia] },
-  integrations: [mdx(), legacyRedirects(), sitemap({
+  integrations: [mdx(), legacyRedirects(), siteAnalytics(), sitemap({
     customPages: projectPages.map(path => `${site}/${path}/`),
     filter: page => !excluded.has(new URL(page).pathname),
   })],
