@@ -1,5 +1,16 @@
 [
   {
+    "id": "2139115342249234483",
+    "text": "Another year, another recap!\n\nhttps://joshferrara.com/2026",
+    "date": "2027-01-01 21:43:35 +0000",
+    "isReply": false,
+    "isRetweet": false,
+    "inReplyTo": null,
+    "urls": [
+      "https://joshferrara.com/2026"
+    ]
+  },
+  {
     "id": "2138686625752482282",
     "text": "@dabit3 @theo Building cloud media asset management for remote video production. \n\nDevin would be incredible for validating and improving all the permutations of remote client and server config.",
     "date": "2026-12-31 17:20:01 +0000",
