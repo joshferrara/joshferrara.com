@@ -17,15 +17,14 @@ export function excerpt(body = '', length = 180) {
   return plain.length > length ? `${plain.slice(0, length).replace(/\s+\S*$/, '')}…` : plain;
 }
 
-export const contactHref = 'mailto:joshferrara@gmail.com';
+export const contactEmail = 'josh@ferrara.co';
+export const contactHref = `mailto:${contactEmail}`;
 
 export const selectedWriting = [
   { id: 'ai-that-actually-works', description: 'What useful AI workflows have in common—and how to build your own.' },
   { id: 'a-little-late-to-country-music', description: 'On changing your mind, finding your taste, and finally hearing what you were missing.' },
   { id: 'sharp-tools-and-interesting-problems', description: 'The tools matter. So does giving good people a problem worth solving.' },
 ];
-
-export const snowPhoto = 'https://images.joshferrara.com/recaps/2025/moments/snow-in-baton-rouge/007-img-4413.jpeg';
 
 /** Original photographs stay remote; Cloudflare serves appropriately sized versions. */
 export function photoUrl(src: string, width = 1000) {

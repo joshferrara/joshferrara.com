@@ -29,4 +29,4 @@ lastUpdated: 2027-01-01
 - [Decoder](https://www.theverge.com/decoder-podcast-with-nilay-patel) — I love hearing Nilay Patel ask the people running big companies how they make decisions.
 - [Search Engine](https://www.searchengine.show/) — PJ Vogt goes looking for answers to some wonderfully specific questions.
 
-What are your favorite podcasts? I’m always looking for new shows, so [send me a few](mailto:joshferrara@gmail.com)!
+What are your favorite podcasts? I’m always looking for new shows, so [send me a few](mailto:josh@ferrara.co)!

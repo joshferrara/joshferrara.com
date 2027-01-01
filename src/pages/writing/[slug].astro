@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { readingTime, excerpt, isDiscoverable } from '../../lib/editorial';
+import { contactHref, readingTime, excerpt, isDiscoverable } from '../../lib/editorial';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prose from '../../components/Prose.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
@@ -60,7 +60,7 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', { timeZone: 'UT
     </Prose>
   </article>
 
-  <p class="post-follow" data-pagefind-ignore>Thanks for reading. <a href="/feed.xml">Follow along with RSS</a>, or <a href="mailto:joshferrara@gmail.com">send me a note</a>.</p>
+  <p class="post-follow" data-pagefind-ignore>Thanks for reading. <a href="/feed.xml">Follow along with RSS</a>, or <a href={contactHref}>send me a note</a>.</p>
   <nav class="post-nav" aria-label="Post navigation">
     <div class="post-nav__item post-nav__prev">
       {prevPost && (
