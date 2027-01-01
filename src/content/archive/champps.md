@@ -4,7 +4,7 @@ date: 2007-04-01
 growthStage: published
 ---
 
-<a href="http://photos1.blogger.com/x/blogger2/1892/135664769298385/1600/z/119884/bm-image-777029.jpg"><img src="http://photos1.blogger.com/x/blogger2/1892/135664769298385/1600/z/119884/bm-image-777029.jpg" style="margin: 0pt 0pt 10px 10px; float: right; cursor: pointer; width: 320px" border="0" /></a>
+<a href="/images/blogger/bm-image-777029.jpg"><img src="/images/blogger/bm-image-777029.jpg" style="margin: 0pt 0pt 10px 10px; float: right; cursor: pointer; width: 320px" border="0" /></a>
 
 Ok, so we were eating at Champps tonight with Ben, <a href="http://jpbrumfield.com">JP</a>, Leah, Sarah... annnd I'm so sorry but I forgot everyone else's names! Anyway, we got into a discussion, and we need your opinion...
 
