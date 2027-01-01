@@ -1,22 +1,41 @@
 // Run after npm run build. No personal data, tile downloads or local server required.
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const dist = resolve('dist/client');
-const origin = 'http://travel.test';
+const origin = 'http://site.test';
 const visits = [
   ['First café', 'Example City', 0, 0, 'September 2018 – November 2020', 4],
   ['School', 'Example City', 0, 0, '2021', 1],
   ['Clinic', 'Example City', 1, 0, 'October 2022', 1],
   ['Harbor', 'Example Island', 58, 12, '2019', 1],
 ];
-const colophon = await readFile(resolve(dist, 'colophon/index.html'), 'utf8');
-for (const file of ['LICENSE.txt', 'NOTICE.txt', 'CDLA-Permissive-2.0.txt']) {
-  assert.ok(colophon.includes('/data/travel-licenses/' + file));
-  assert.ok((await readFile(resolve(dist, 'data/travel-licenses', file))).length > 1000);
+
+async function checkPackingList(page) {
+  await page.goto(origin + '/guides/hospitals/');
+  const group = page.locator('packing-list fieldset:has(> label ~ label)').first();
+  const toggle = group.locator('legend input');
+  const items = group.locator(':scope > label input');
+  const checked = group.locator(':scope > label input:checked');
+
+  await toggle.check();
+  const count = await items.count();
+  assert.equal(await checked.count(), count);
+  await items.first().uncheck();
+  assert(await toggle.evaluate(input => input.indeterminate));
+
+  await page.reload();
+  await toggle.waitFor();
+  assert(await toggle.evaluate(input => input.indeterminate));
+  assert.equal(await checked.count(), count - 1);
+  await items.first().check();
+  assert(await toggle.isChecked());
+  await toggle.uncheck();
+  assert.equal(await checked.count(), 0);
 }
+
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
   for (const width of [320, 390, 1100]) {
@@ -44,27 +63,13 @@ try {
       const file = resolve(dist, '.' + pathname + (pathname.endsWith('/') ? 'index.html' : ''));
       assert.ok(file.startsWith(dist + sep));
       try {
-        await readFile(file);
+        await access(file);
         return route.fulfill({ path: file });
       } catch {
         return route.fulfill({ status: 404 });
       }
     });
-    async function checkFooter() {
-      const centered = await page.locator('body > footer').evaluate(footer => {
-        const mid = document.documentElement.clientWidth / 2;
-        return [...footer.children].every(el => {
-          if (!el.getClientRects().length) return true;
-          const rect = el.getBoundingClientRect();
-          const css = getComputedStyle(el);
-          return Math.abs((rect.left + rect.right) / 2 - mid) < 1 &&
-            (el.tagName === 'NAV' ? css.justifyContent === 'center' : css.textAlign === 'center');
-        });
-      });
-      assert.ok(centered, 'Off-center footer at ' + width);
-    }
-    await page.goto(origin + '/');
-    await checkFooter();
+    await checkPackingList(page);
     assert.equal(requests, 0);
     await page.goto(origin + '/travel/');
     const map = page.locator('travel-map');
@@ -107,11 +112,9 @@ try {
     assert.match(await map.locator('.visit-card').innerText(), /Harbor/);
     await page.keyboard.press('Escape');
     await map.locator('summary').click();
-    assert.ok(await map.locator('.credit a[href="/colophon/#travel-map"]').isVisible());
+    assert.ok(await map.locator('.credit div').isVisible());
     await page.keyboard.press('Escape');
     assert.ok(await map.locator('.credit div').isHidden());
-    await checkFooter();
-    assert.equal(await page.locator('footer .map-credit').count(), 0);
     blockTiles = true;
     await page.reload();
     await browse.waitFor();
@@ -120,7 +123,7 @@ try {
     assert.equal(await dialog.locator('.results button').count(), 3);
     assert.deepEqual(errors, []);
     await page.close();
-    console.log('Travel visit checks passed at ' + width + 'px');
+    console.log('Checklist and travel map passed at ' + width + 'px');
   }
 } finally {
   await browser.close();

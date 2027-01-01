@@ -88,7 +88,7 @@ After review, set `approved` to `true` and run `python3 "$tool" build`. This pat
   ```sh
   cp "$store/candidate.json" public/data/travel-visits.json
   python3 -B scripts/test_travel_import.py
-  npm run build && node scripts/test-travel-visits.js
+  npm run build && node scripts/test-interactions.js
   cmp public/data/travel-visits.json dist/client/data/travel-visits.json
   ```
 

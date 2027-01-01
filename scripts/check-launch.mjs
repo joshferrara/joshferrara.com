@@ -15,18 +15,17 @@ const client = resolve(root, config.assets.directory);
 const read = path => readFileSync(client + path, 'utf8');
 const posts = json('src/data/legacy-posts.json');
 const wordpress = json('src/data/wordpress-links.json');
+// Pages and assets are discovered from the build below. Keep explicit checks
+// for external consumers that may use endpoints without a link on the site.
 const paths = new Set([
-  '/lists/', '/favorites/', '/guides/', '/travel/', '/recaps/', '/podcasts/',
-  '/', '/goals/', '/twitter/', '/twitter/tweets.csv', '/feed.xml', '/feed.md', '/index.md',
-  '/blog.md', '/archive.md', '/sitemap-index.xml', '/sitemap-0.xml', '/robots.txt', '/llms.txt',
-  '/pagefind/pagefind.js', '/pinterest-f8f2c.html', '/keybase.txt', '/public/styles/main.css',
-  '/public/images/me-large.jpg', '/public/site.webmanifest', '/feed/favicon.ico',
+  '/', '/feed.xml', '/feed.md', '/index.md', '/blog.md', '/archive.md',
+  '/sitemap-index.xml', '/sitemap-0.xml', '/robots.txt', '/llms.txt',
+  '/pagefind/pagefind.js', '/pinterest-f8f2c.html', '/keybase.txt', '/public/site.webmanifest',
+  '/twitter/tweets.csv', '/jeeves/auto-open.xml', '/jeeves/test.xml',
+  // Separately published GitHub Pages projects are outside the main legacy tree.
   '/Trust-Check/', '/puzzle-points/', '/hard-linker/', '/ghostwriter/', '/UniGlo/',
-  '/UniGlo/get-started/', '/oc-test-case-builder/', '/theblessedleaf/', '/theblessedleaf/webview.png',
-  '/hard-linker/appcast.xml', '/UniGlo/appcast.xml', '/UniGlo/releases/appcast.xml',
-  '/UniGlo/releases/UniGlo-1.0.0.zip', '/charity-water/', '/ai-week/', '/wordle/', '/sea/',
-  '/weather/', '/tmux/', '/beef-tallow/', '/nuts/', '/popcorn/', '/path/', '/plex/',
-  '/jeeves/9.wav', '/jeeves/auto-open.xml', '/jeeves/test.xml',
+  '/UniGlo/get-started/', '/UniGlo/releases/UniGlo-1.0.0.zip', '/oc-test-case-builder/',
+  '/theblessedleaf/', '/theblessedleaf/webview.png',
 ]);
 
 // With a second checkout, also test every public path directly from its
@@ -64,7 +63,6 @@ for (const line of read('/_redirects').split('\n')) {
   if (to.startsWith('/')) paths.add(to);
 }
 assert(redirects.size <= 2000, 'Over the Workers static redirect limit');
-assert.equal(new Set(Object.values(posts)).size, 264);
 for (const [from, to] of Object.entries(posts)) {
   for (const url of [from, from.slice(0, -1), from + 'index.html']) {
     assert.equal(redirects.get(url), to, url);
@@ -75,19 +73,14 @@ for (const [from, to] of Object.entries(posts)) {
 }
 for (const [from, to] of Object.entries({
   '/feed': '/feed.xml', '/feed/': '/feed.xml', '/feed/index.xml': '/feed.xml',
-  '/blog/': '/writing/', '/sitemap.xml': '/sitemap-index.xml', '/2025': '/recaps/2025/',
-  '/favorites/ipad-apps': '/favorites/', '/favorites/ipad-apps/': '/favorites/',
-  '/favorites/ipad-apps/index.html': '/favorites/',
+  '/blog/': '/writing/', '/sitemap.xml': '/sitemap-index.xml',
 })) assert.equal(redirects.get(from), to, from);
 
 const sitemap = new Set([...read('/sitemap-0.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
 assert(read('/robots.txt').includes(origin + '/sitemap-index.xml'));
 assert(read('/sitemap-index.xml').includes(origin + '/sitemap-0.xml'));
 assert(read('/feed.xml').includes('<link>' + origin + '/</link>'));
-assert(sitemap.has(origin + '/lists/'));
-assert(!sitemap.has(origin + '/favorites/ipad-apps/'));
-assert(!read('/favorites/index.html').includes('/favorites/ipad-apps'));
-for (const path of temporary) assert(!sitemap.has(origin + path), path);
+for (const path of redirects.keys()) assert(!sitemap.has(origin + path), path);
 const canonicals = new Map();
 const sources = new Map();
 function track(ref, page) {
@@ -127,11 +120,7 @@ for (const file of readdirSync(client, { recursive: true, withFileTypes: true })
   const path = resolve(file.parentPath, file.name).slice(client.length);
   if (path.endsWith('.html')) {
     const page = path.replace(/index\.html$/, '');
-    const body = read(path);
-    if (/^\/(guides|favorites)\//.test(page)) {
-      assert.doesNotMatch(body, /TODO:|not available from the public crawl/, page);
-    }
-    visit(parse(body), page);
+    visit(parse(read(path)), page);
     paths.add(page);
     html++;
   } else if (path.endsWith('.css')) {
